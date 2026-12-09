@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MonoMint QuoteMate v1.1 — 1인 사업자·프리랜서 견적서 3초 생성기</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8SMM61311W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8SMM61311W');
+  </script>
+  <style>
+    :root {
+      --bg: #11161d;
+      --surface: #18202a;
+      --surface-2: #1f2936;
+      --border: #2a3646;
+      --text: #eef3f8;
+      --muted: #93a3b8;
+      --mint: #2dd4bf;
+      --mint-hover: #14b8a6;
+      --mint-soft: rgba(45, 212, 191, 0.12);
+      --ok: #34d399;
+      --ok-bg: rgba(52, 211, 153, 0.12);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--mint-soft);
+      border: 1px solid var(--mint); color: var(--mint); font-weight: 800; display: grid; place-items: center;
+    }
+    h1 { margin: 0; font-size: 1.35rem; }
+    .subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .nav-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      font-size: 0.78rem; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+    }
+    .pill.active { background: var(--mint-soft); color: var(--mint); border-color: rgba(45, 212, 191, 0.4); }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    @media (min-width: 820px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+    .card { min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .card h2 { margin: 0 0 12px; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; }
+    .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%; border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px;
+      font-family: inherit; font-size: 0.9rem; background: var(--surface-2); color: var(--text);
+    }
+    textarea { min-height: 130px; resize: vertical; margin-top: 8px; }
+    select:focus, textarea:focus, input:focus { outline: none; border-color: var(--mint); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    button {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 8px 13px; border-radius: 9px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    }
+    button:hover { border-color: var(--mint); }
+    button.primary { background: var(--mint); color: #091318; border-color: var(--mint); }
+    button.primary:hover { background: var(--mint-hover); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .meta { font-size: 0.8rem; color: var(--muted); }
+    .status { margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 0.84rem; display: none; }
+    .status.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .status.warn { display: block; background: var(--warn-bg); color: var(--warn); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .quote-sheet {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px;
+      padding: 14px; white-space: pre-wrap; font-size: 0.9rem; min-height: 220px; word-break: break-word;
+    }
+    details.panel { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 10px; }
+    details.panel summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+    .key-field { margin-top: 8px; }
+    .key-field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 3px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <h1>MonoMint QuoteMate <span class="meta">v1.1</span></h1>
+          <p class="subtitle">MonoMint Lab · 프리랜서·1인 사업자 견적서 &amp; 계약 안내문 3초 작성</p>
+        </div>
+      </div>
+      <div class="nav-pills">
+        <span class="pill active" id="providerBadge">대기 중</span>
+        <span class="pill" id="usageStats">생성 0 · 복사 0</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>
+          <span>1. 작업·금액 정보</span>
+          <span class="meta" id="charCount">0자</span>
+        </h2>
+
+        <div class="opts">
+          <input type="text" id="clientName" placeholder="고객사·의뢰인 이름" />
+          <input type="text" id="totalPrice" placeholder="총 견적 금액 (예: 150만원)" />
+        </div>
+        <div class="opts">
+          <select id="vatMode" aria-label="부가세 포함 여부">
+            <option value="부가세 별도">부가세 별도</option>
+            <option value="부가세 포함">부가세 포함</option>
+            <option value="면세/원천징수 3.3%">프리랜서 3.3% 공제</option>
+          </select>
+          <select id="payRule" aria-label="결제 조건">
+            <option value="선금 50% / 잔금 50%">선금 50% / 잔금 50%</option>
+            <option value="전액 선입금">전액 선입금</option>
+            <option value="완료 후 7일 이내 입금">완료 후 7일 이내</option>
+          </select>
+        </div>
+
+        <textarea id="scopeInput" placeholder="제공할 작업 범위, 납기일, 수정 횟수 등을 편하게 적으세요."></textarea>
+
+        <div class="row">
+          <button type="button" id="sampleBtn">예시 넣기</button>
+          <button type="button" class="primary" id="genBtn">견적서·안내문 만들기</button>
+        </div>
+
+        <div id="statusBox" class="status"></div>
+
+        <details class="panel">
+          <summary>무료 AI 키 설정 (기존 저장 키 자동 공유 · 미입력 시 맛보기)</summary>
+          <div class="key-field">
+            <label for="geminiKey">Google AI Studio 키</label>
+            <input type="password" id="geminiKey" placeholder="AIza... 또는 AQ..." />
+          </div>
+          <div class="key-field">
+            <label for="groqKey">GroqCloud 키</label>
+            <input type="password" id="groqKey" placeholder="gsk_..." />
+          </div>
+          <div class="key-field">
+            <label for="openrouterKey">OpenRouter 키</label>
+            <input type="password" id="openrouterKey" placeholder="sk-or-v1-..." />
+          </div>
+          <div class="row">
+            <button type="button" id="saveKeysBtn">키 저장</button>
+            <span class="meta" id="savedMsg"></span>
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>2. 바로 보내는 견적 안내문</span>
+          <span class="meta" id="usedLabel"></span>
+        </h2>
+
+        <div class="quote-sheet" id="quoteOutput">여기에 카톡·이메일로 바로 보낼 수 있는 깔끔한 견적서 안내문이 생성됩니다.</div>
+
+        <div class="row">
+          <button type="button" class="primary" id="copyQuoteBtn">안내문 복사</button>
+          <button type="button" id="copyExternalBtn">클로드·GPT용 질문 복사</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const K = {
+      gemini: "monomint_clipbrief_gemini",
+      groq: "monomint_clipbrief_groq",
+      openrouter: "monomint_clipbrief_openrouter",
+      stats: "monomint_quotemate_stats"
+    };
+    const $ = (id) => document.getElementById(id);
+
+    function track(ev, detail = {}) {
+      if (typeof gtag === "function") gtag("event", ev, { app: "QuoteMate", ...detail });
+    }
+    function loadStats() {
+      try { return JSON.parse(localStorage.getItem(K.stats) || '{"gen":0,"copy":0}'); }
+      catch { return { gen: 0, copy: 0 }; }
+    }
+    function bumpStat(key) {
+      const s = loadStats(); s[key] = (s[key] || 0) + 1;
+      localStorage.setItem(K.stats, JSON.stringify(s));
+      $("usageStats").textContent = `생성 ${s.gen} · 복사 ${s.copy}`;
+    }
+
+    function showStatus(msg, type = "ok") {
+      const box = $("statusBox"); box.textContent = msg; box.className = `status ${type}`;
+    }
+
+    function buildPrompt(client, price, vat, pay, scope) {
+      return `프리랜서/1인 사업자가 고객에게 카톡·이메일로 보낼 깔끔한 견적 안내문을 작성하세요. 반드시 JSON으로만 답하세요.\n{"doc":"인사 + [견적 요약] + [작업 범위] + [결제·수정 안내] + 맺음말"}\n의뢰인:${client}, 금액:${price}(${vat}), 결제:${pay}, 내용:${scope.slice(0, 1200)}`;
+    }
+
+    function parseJson(raw) {
+      const clean = raw.replace(/```json|```/gi, "").trim();
+      const s = clean.indexOf("{"), e = clean.lastIndexOf("}");
+      if (s === -1 || e === -1) throw new Error("형식 오류");
+      return String(JSON.parse(clean.slice(s, e + 1)).doc || "").trim();
+    }
+
+    async function callGemini(key, prompt) {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, maxOutputTokens: 520 } })
+      });
+      if (!r.ok) throw new Error(`Gemini 오류(${r.status})`);
+      const d = await r.json();
+      return { doc: parseJson(d?.candidates?.[0]?.content?.parts?.[0]?.text || ""), provider: "Gemini" };
+    }
+
+    async function callOpenAI(url, key, model, name, prompt, extra = {}) {
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}`, ...extra },
+        body: JSON.stringify({ model, messages: [{ role: "user", content: prompt }], temperature: 0.3, max_tokens: 520 })
+      });
+      if (!r.ok) throw new Error(`${name} 오류(${r.status})`);
+      const d = await r.json();
+      return { doc: parseJson(d?.choices?.[0]?.message?.content || ""), provider: name };
+    }
+
+    function demoDoc(client, price, vat, pay, scope) {
+      const c = client || "고객님", p = price || "협의 금액";
+      return {
+        doc: `안녕하세요, ${c}님. 요청하신 프로젝트 견적 안내드립니다.\n\n[견적 요약]\n• 총 금액: ${p} (${vat})\n• 결제 조건: ${pay}\n\n[포함 작업 범위]\n${scope}\n\n내용 확인 후 진행 원하시면 회신 부탁드립니다. 감사합니다!`,
+        provider: "맛보기 모드"
+      };
+    }
+
+    async function generate() {
+      const scope = $("scopeInput").value.trim();
+      if (!scope) { showStatus("작업 범위와 내용을 먼저 입력해 주세요.", "warn"); return; }
+      const client = $("clientName").value.trim() || "담당자";
+      const price = $("totalPrice").value.trim() || "별도 협의";
+      const vat = $("vatMode").value, pay = $("payRule").value;
+      const prompt = buildPrompt(client, price, vat, pay, scope);
+      const list = [
+        { k: $("geminiKey").value.trim(), fn: () => callGemini($("geminiKey").value.trim(), prompt) },
+        { k: $("groqKey").value.trim(), fn: () => callOpenAI("https://api.groq.com/openai/v1/chat/completions", $("groqKey").value.trim(), "llama-3.1-8b-instant", "Groq", prompt) },
+        { k: $("openrouterKey").value.trim(), fn: () => callOpenAI("https://openrouter.ai/api/v1/chat/completions", $("openrouterKey").value.trim(), "openrouter/free", "OpenRouter", prompt, { "HTTP-Referer": location.href }) }
+      ].filter((x) => x.k.length > 0);
+
+      $("genBtn").disabled = true;
+      showStatus("견적 안내문을 만들고 있습니다...", "ok");
+      let out = null;
+      const logs = [];
+      for (const item of list) {
+        try { out = await item.fn(); break; }
+        catch (e) { logs.push(e.message); }
+      }
+      if (!out) out = demoDoc(client, price, vat, pay, scope);
+
+      $("quoteOutput").textContent = out.doc;
+      $("usedLabel").textContent = out.provider;
+      $("providerBadge").textContent = out.provider;
+      bumpStat("gen");
+      track("generate_click", { provider: out.provider });
+      showStatus(logs.length ? `${logs.join(" → ")} 후 완료` : `${out.provider} 완료`, logs.length ? "warn" : "ok");
+      $("genBtn").disabled = false;
+    }
+
+    $("scopeInput").addEventListener("input", () => { $("charCount").textContent = `${$("scopeInput").value.length}자`; });
+    $("sampleBtn").addEventListener("click", () => {
+      $("clientName").value = "모노민트 카페";
+      $("totalPrice").value = "80만원";
+      $("scopeInput").value = "네이버 플레이스 소개글 리뉴얼, 메뉴판 디자인 2종, 홍보 이미지 5장 제작 (납기: 착수 후 5일 이내, 무료 수정 2회 포함)";
+      $("charCount").textContent = `${$("scopeInput").value.length}자`;
+    });
+    $("saveKeysBtn").addEventListener("click", () => {
+      localStorage.setItem(K.gemini, $("geminiKey").value.trim());
+      localStorage.setItem(K.groq, $("groqKey").value.trim());
+      localStorage.setItem(K.openrouter, $("openrouterKey").value.trim());
+      $("savedMsg").textContent = "저장 완료 (다른 모노민트 도구와 공유)";
+    });
+    $("genBtn").addEventListener("click", generate);
+    $("copyQuoteBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText($("quoteOutput").textContent);
+      bumpStat("copy");
+      track("copy_click");
+      showStatus("견적 안내문을 복사했습니다.", "ok");
+    });
+    $("copyExternalBtn").addEventListener("click", async () => {
+      const q = `의뢰인(${$("clientName").value.trim() || "고객"})에게 보낼 정중하고 깔끔한 견적 안내문을 써줘. 금액:${$("totalPrice").value.trim()}, ${$("vatMode").value}, 결제:${$("payRule").value}\n작업내용:${$("scopeInput").value.trim()}`;
+      await navigator.clipboard.writeText(q);
+      track("copy_external_prompt");
+      showStatus("클로드·ChatGPT에 바로 붙여넣을 질문을 복사했습니다.", "ok");
+    });
+
+    const initS = loadStats();
+    $("usageStats").textContent = `생성 ${initS.gen} · 복사 ${initS.copy}`;
+    $("geminiKey").value = localStorage.getItem(K.gemini) || "";
+    $("groqKey").value = localStorage.getItem(K.groq) || "";
+    $("openrouterKey").value = localStorage.getItem(K.openrouter) || "";
+  </script>
+</body>
+</html>
