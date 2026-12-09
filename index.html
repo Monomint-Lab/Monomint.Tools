@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MonoMint Tools — 소상공인·1인 사업자를 위한 무료 AI 실무 도구</title>
+  <meta name="description" content="리뷰 답글, 홍보 문구, 견적·제안 안내까지. 설치 없이 바로 쓰는 모노민트 랩 무료 AI 실무 도구 모음." />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8SMM61311W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8SMM61311W');
+  </script>
+  <style>
+    :root {
+      --bg: #11161d;
+      --surface: #18202a;
+      --surface-hover: #1f2936;
+      --border: #263241;
+      --text: #eef2f6;
+      --muted: #94a3b8;
+      --mint: #2dd4bf;
+      --mint-dim: rgba(45, 212, 191, 0.14);
+      --mint-text: #0b1218;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+      flex: 1;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.65);
+    }
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--mint);
+      background: var(--mint-dim);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .hero {
+      margin-bottom: 36px;
+    }
+    .hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .hero h1 span {
+      color: var(--mint);
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 620px;
+    }
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      font-size: 0.9rem;
+    }
+    .status-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+    .status-pill {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+    }
+    .status-pill.off {
+      background: #64748b;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--mint);
+      background: var(--surface-hover);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .card-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--mint);
+      background: var(--mint-dim);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .card-ver {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .card h2 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--mint);
+      color: var(--mint-text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+    .guide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+    .guide-box h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .guide-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .guide-list li strong {
+      color: var(--text);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    footer a {
+      color: var(--mint);
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>MonoMint Tools</span>
+      </div>
+      <span class="badge">MonoMint Lab · 무료 실무 도구</span>
+    </header>
+
+    <section class="hero">
+      <h1>바쁜 사장님·1인 사업자를 위한<br /><span>10초 AI 실무 도구</span></h1>
+      <p>로그인이나 유료 결제 없이 바로 열어 쓸 수 있습니다. 무료 AI 키를 한 번만 넣어두면 모든 도구에서 자동으로 이어서 작동하고, 키가 없어도 ChatGPT·Claude용 맞춤 질문 복사를 바로 쓸 수 있습니다.</p>
+    </section>
+
+    <div class="status-bar">
+      <div class="status-info">
+        <span id="key-dot" class="status-pill off"></span>
+        <span id="key-status">저장된 무료 AI 키 확인 중...</span>
+      </div>
+      <div id="usage-summary" style="color: var(--mint); font-weight: 600;"></div>
+    </div>
+
+    <section class="grid">
+      <a class="card" href="./review_reply.html" onclick="trackTool('review_reply')">
+        <div>
+          <div class="card-top">
+            <span class="card-tag">자영업·매장 운영</span>
+            <span class="card-ver">v1.2</span>
+          </div>
+          <h2>ReviewReply 리뷰 답글</h2>
+          <p>네이버·배민·구글 매장 리뷰를 붙여넣으면 별점과 상황에 맞는 자연스러운 사장님 답글을 3가지 톤으로 바로 만들어 줍니다.</p>
+        </div>
+        <span class="card-cta">리뷰 답글 쓰러 가기 →</span>
+      </a>
+
+      <a class="card" href="./promo_copy.html" onclick="trackTool('promo_copy')">
+        <div>
+          <div class="card-top">
+            <span class="card-tag">마케팅·홍보</span>
+            <span class="card-ver">v1.2</span>
+          </div>
+          <h2>PromoCopy 홍보 문구</h2>
+          <p>인스타그램, 당근마켓, 블로그, 카카오 채널에 바로 올릴 수 있는 신메뉴·할인·오픈 홍보 문구를 한 번에 뽑아 줍니다.</p>
+        </div>
+        <span class="card-cta">홍보 문구 만들러 가기 →</span>
+      </a>
+
+      <a class="card" href="./quote_mate.html" onclick="trackTool('quote_mate')">
+        <div>
+          <div class="card-top">
+            <span class="card-tag">프리랜서·1인 기업</span>
+            <span class="card-ver">v1.1</span>
+          </div>
+          <h2>QuoteMate 견적·응대</h2>
+          <p>프로젝트 금액만 넣으면 정중한 견적 안내문, 무리한 수정 요청 거절, 입금·일정 확인 메시지까지 깔끔하게 정리해 줍니다.</p>
+        </div>
+        <span class="card-cta">견적 문구 작성하기 →</span>
+      </a>
+    </section>
+
+    <section class="guide-box">
+      <h3>처음 쓰실 때 3가지 안내</h3>
+      <ul class="guide-list">
+        <li><strong>1. 한 번만 설정하면 공통 적용:</strong> 3개 도구 중 아무 곳에서나 무료 AI 키를 저장하면 이 브라우저의 다른 도구에도 자동으로 연결됩니다.</li>
+        <li><strong>2. 키가 없어도 바로 사용:</strong> 각 도구 안의 'ChatGPT/Claude용 질문 복사' 버튼을 누르면 무료 웹 채팅에 붙여넣기만 해서 결과를 얻을 수 있습니다.</li>
+        <li><strong>3. 개인정보 보호:</strong> 입력한 매장 정보와 API 키는 외부 서버에 저장되지 않고 내 브라우저 안에만 보관됩니다.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    Made by <strong>MonoMint Lab</strong> · <a href="https://monomint-lab.github.io/Monomint.Web-Arcade/" target="_blank" rel="noopener">MonoMint Web Arcade 보기</a>
+  </footer>
+
+  <script>
+    function trackTool(toolName) {
+      if (typeof gtag === 'function') {
+        gtag('event', 'tool_open', { tool_name: toolName });
+      }
+    }
+
+    (function initStatus() {
+      const gemini = localStorage.getItem('monomint_gemini_key') || '';
+      const groq = localStorage.getItem('monomint_groq_key') || '';
+      const openrouter = localStorage.getItem('monomint_openrouter_key') || '';
+      const active = [];
+      if (gemini) active.push('Gemini');
+      if (groq) active.push('Groq');
+      if (openrouter) active.push('OpenRouter');
+
+      const dot = document.getElementById('key-dot');
+      const status = document.getElementById('key-status');
+      if (active.length > 0) {
+        dot.classList.remove('off');
+        status.textContent = '연결된 무료 AI: ' + active.join(', ');
+      } else {
+        dot.classList.add('off');
+        status.textContent = '저장된 AI 키 없음 (각 도구에서 1회 입력 또는 질문 복사 사용 가능)';
+      }
+
+      const total =
+        (parseInt(localStorage.getItem('monomint_review_count') || '0', 10) || 0) +
+        (parseInt(localStorage.getItem('monomint_promo_count') || '0', 10) || 0) +
+        (parseInt(localStorage.getItem('monomint_quote_count') || '0', 10) || 0);
+      const summary = document.getElementById('usage-summary');
+      if (total > 0) {
+        summary.textContent = '내 브라우저 누적 생성 ' + total + '회';
+      }
+    })();
+  </script>
+</body>
+</html>
