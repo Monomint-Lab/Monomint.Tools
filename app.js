@@ -29,12 +29,6 @@
     if (Math.abs(v) >= 1000) { return num(v) + '만'; }
     return (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, '') + '만';
   }
-  function manShort(n) {
-    var v = (n || 0);
-    if (v >= 100000000) { return (Math.round(v / 10000000) / 10) + '억'; }
-    if (v >= 10000) { return (Math.round(v / 10000)) + '만'; }
-    return num(v);
-  }
   function track(name, params) {
     if (typeof gtag === 'function') { gtag('event', name, params || {}); }
   }
