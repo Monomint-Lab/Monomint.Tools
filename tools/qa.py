@@ -1,0 +1,638 @@
+#!/usr/bin/env python3
+"""MonoMint.Tools (LeakFinder) — one verification run for the whole tool.
+
+    python3 tools/qa.py          # local: serves this folder over http.server
+    python3 tools/qa.py --live   # https://monomint-lab.github.io/Monomint.Tools/
+    python3 tools/qa.py --json   # machine-readable summary
+
+Exit codes: 0 = pass, 1 = a P0 violation (blocking), 2 = the observation failed.
+Needs only Python 3 and Playwright (sync API, Chromium); no other package.
+"""
+
+import argparse
+import functools
+import json
+import os
+import re
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIVE_BASE = "https://monomint-lab.github.io/Monomint.Tools/"
+
+LIB_DIRS = (
+    "/workspace/.libs/usr/lib/x86_64-linux-gnu",
+    "/workspace/tmp/libfix/root/usr/lib/x86_64-linux-gnu",
+)
+
+PAGES = (
+    {"path": "", "label": "/", "pill": "v2.0.0"},
+    {"path": "guide.html", "label": "/guide.html", "pill": "v2.0.0"},
+)
+VIEWPORTS = ((390, 844), (320, 640), (1280, 900))
+MOBILE = (390, 320)
+
+TAB_PATH = "./"
+PRESETS = ("solo", "office", "family")
+
+JS_TAPS = r"""
+() => {
+  const out = [];
+  const sel = 'a, button, summary, [role=button], input[type=button], select';
+  for (const el of document.querySelectorAll(sel)) {
+    if (el.checkVisibility && !el.checkVisibility({checkOpacity: true, checkVisibilityCSS: true})) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) continue;
+    if (r.width >= 44 && r.height >= 44) continue;
+    const tag = el.tagName.toLowerCase();
+    const cs = getComputedStyle(el);
+    const ptag = el.parentElement ? el.parentElement.tagName.toLowerCase() : '';
+    // WCAG 2.5.8 exception: an inline text link inside a sentence.
+    if (tag === 'a' && ['p', 'li', 'td'].indexOf(ptag) >= 0 && cs.display === 'inline') continue;
+    if (r.height >= 44) continue;
+    // a pseudo-element that widens the hit area to 44 high counts as spaced
+    let covered = false;
+    for (const pe of ['::after', '::before']) {
+      const p = getComputedStyle(el, pe);
+      if (p.content === 'none' || p.display === 'none') continue;
+      const w = parseFloat(p.width) || 0, h = parseFloat(p.height) || 0;
+      const top = parseFloat(p.top) || 0, bottom = parseFloat(p.bottom) || 0;
+      if (w >= 44 && h >= 44) covered = true;
+      if (r.width >= 44 && (r.height + Math.abs(Math.min(0, top)) + Math.abs(Math.min(0, bottom))) >= 44) covered = true;
+    }
+    if (covered) continue;
+    out.push({
+      el: el.id ? '#' + el.id
+        : tag + (typeof el.className === 'string' && el.className.trim()
+            ? '.' + el.className.trim().split(/\s+/).join('.') : ''),
+      w: Math.round(r.width * 10) / 10,
+      h: Math.round(r.height * 10) / 10,
+      text: ((el.innerText || el.getAttribute('aria-label') || '') + '').trim().replace(/\s+/g, ' ').slice(0, 28)
+    });
+  }
+  return out;
+}
+"""
+
+JS_PILL = """
+() => { const e = document.querySelector('.mm-pill'); return e ? e.textContent.trim() : null; }
+"""
+
+JS_SCROLL = """
+() => [document.documentElement.scrollWidth, window.innerWidth]
+"""
+
+JS_STATE = """
+() => {
+  const txt = s => { const e = document.querySelector(s); return e ? e.textContent.trim() : null; };
+  const arc = document.getElementById('scoreArc');
+  return {
+    leak: txt('#monthLeak'),
+    score: txt('#scoreNum'),
+    grade: (document.getElementById('gradeBadge') || {}).textContent,
+    gradeName: txt('#gradeName'),
+    sumLeak: txt('#sumLeak'),
+    sumSave: txt('#sumSave'),
+    sumGrade: txt('#sumGrade'),
+    dash: arc ? arc.getAttribute('stroke-dashoffset') : null,
+    tab2: !document.getElementById('panel-2').hidden,
+    tab3: !document.getElementById('panel-3').hidden,
+    rows: document.querySelectorAll('#itemsRoot .item').length,
+    chartPaths: document.querySelectorAll('#growthChart path').length,
+    conv: document.querySelectorAll('#convCards .conv').length,
+    gaugeMine: txt('#gaugeMine'),
+    gaugeWidth: (document.getElementById('gaugeFill') || {}).style ? document.getElementById('gaugeFill').style.width : null,
+    gaugeState: (document.getElementById('gauge') || {}).getAttribute ? document.getElementById('gauge').getAttribute('data-state') : null,
+    plan: document.querySelectorAll('#planList li').length,
+    wizard: document.querySelectorAll('#wizardList .wiz').length,
+    calCells: document.querySelectorAll('#calGrid .cal-cell').length,
+    calPay: document.querySelectorAll('#calGrid .has-pay').length,
+    allRows: document.querySelectorAll('#allList .all-row').length,
+    simRows: document.querySelectorAll('#simBody tr').length,
+    simAmt: txt('#simAmt'),
+    links: Array.prototype.slice.call(document.querySelectorAll('a[href]')).map(a => a.getAttribute('href'))
+  };
+}
+"""
+
+
+class ObservationError(Exception):
+    pass
+
+
+def prepare_env():
+    dirs = [d for d in LIB_DIRS if os.path.isdir(d)]
+    extra = os.environ.get("QA_LD_LIBRARY_PATH", "")
+    dirs += [d for d in extra.split(":") if d and os.path.isdir(d)]
+    if not dirs:
+        return
+    parts = dirs + [p for p in os.environ.get("LD_LIBRARY_PATH", "").split(":") if p]
+    seen, ordered = set(), []
+    for p in parts:
+        if p not in seen:
+            seen.add(p)
+            ordered.append(p)
+    os.environ["LD_LIBRARY_PATH"] = ":".join(ordered)
+
+
+def http_status(url, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": "MonoMint-QA/1.0 (+tools/qa.py)"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, ""
+    except urllib.error.HTTPError as e:
+        return e.code, str(e)
+    except Exception as e:
+        return None, str(e)
+
+
+def sitemap_locs(base, timeout=20):
+    req = urllib.request.Request(base + "sitemap.xml", headers={"User-Agent": "MonoMint-QA/1.0 (+tools/qa.py)"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        text = r.read().decode("utf-8", "replace")
+    return re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text)
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, fmt, *args):
+        pass
+
+
+def start_local_server():
+    handler = functools.partial(QuietHandler, directory=ROOT)
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, "http://127.0.0.1:%d/" % srv.server_address[1]
+
+
+def short_err(msg):
+    return (msg or "").strip().replace("\n", " ")[:180]
+
+
+def parse_ics(path):
+    with open(path, "rb") as f:
+        raw = f.read()
+    text = raw.decode("utf-8")
+    lines = text.split("\r\n")
+    return {
+        "bytes": len(raw),
+        "crlf": raw.count(b"\r\n") > 5 and raw.count(b"\n") == raw.count(b"\r\n"),
+        "events": len(re.findall(r"^BEGIN:VEVENT\r?$", text, re.M)),
+        "alarms": len(re.findall(r"^BEGIN:VALARM\r?$", text, re.M)),
+        "trigger": len(re.findall(r"^TRIGGER:-P3D\r?$", text, re.M)),
+        "rrule": len(re.findall(r"^RRULE:FREQ=MONTHLY", text, re.M)),
+        "calname": "X-WR-CALNAME" in text,
+        "ends": text.rstrip().endswith("END:VCALENDAR"),
+        "long_lines": [len(l) for l in lines if len(l.encode("utf-8")) > 76][:3],
+        "summary": [s.strip() for s in re.findall(r"^SUMMARY:(.*)$", text, re.M)][:3],
+    }
+
+
+def parse_csv(path):
+    with open(path, "rb") as f:
+        raw = f.read()
+    text = raw.decode("utf-8-sig")
+    lines = [l for l in text.split("\r\n") if l.strip()]
+    return {
+        "bom": raw[:3] == b"\xef\xbb\xbf",
+        "lines": len(lines),
+        "header": lines[0].split(",") if lines else [],
+        "first": lines[1][:80] if len(lines) > 1 else "",
+        "total_row": any(l.startswith("합계") or l.startswith("실행 선택 합계") for l in lines),
+    }
+
+
+def run(live=False):
+    started = time.time()
+    failures, warnings, rows = [], [], []
+    detail = {"http": [], "sitemap": [], "states": {}, "ics": {}, "csv": {}, "share": {}}
+
+    def ok(name, extra=""):
+        rows.append((True, name, extra))
+
+    def fail(name, msg):
+        failures.append(name + ": " + msg)
+        rows.append((False, name, msg))
+
+    def warn(name, msg):
+        warnings.append(name + ": " + msg)
+        rows.append((None, name, msg))
+
+    srv = None
+    if live:
+        base = LIVE_BASE
+    else:
+        srv, base = start_local_server()
+
+    try:
+        # 1. HTTP ---------------------------------------------------------
+        for p in PAGES + ({"path": "sitemap.xml", "label": "/sitemap.xml", "pill": None},
+                          {"path": "robots.txt", "label": "/robots.txt", "pill": None}):
+            code, err = http_status(base + p["path"])
+            detail["http"].append({"url": base + p["path"], "status": code, "error": err})
+            if code != 200:
+                fail("HTTP " + p["label"], (str(code) if code else "no response") + " " + short_err(err))
+            else:
+                ok("HTTP " + p["label"], "200")
+        if live:
+            try:
+                locs = sitemap_locs(base)
+                detail["sitemap"] = locs
+                bad = []
+                for u in locs:
+                    code, _ = http_status(u)
+                    if code != 200:
+                        bad.append("%s -> %s" % (u, code))
+                if bad:
+                    fail("sitemap URLs", "; ".join(bad[:3]))
+                else:
+                    ok("sitemap URLs", "%d loc(s) 200" % len(locs))
+            except Exception as e:
+                fail("sitemap.xml", short_err(str(e)))
+
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(args=["--no-sandbox"])
+            for w, h in VIEWPORTS:
+                ctx = browser.new_context(viewport={"width": w, "height": h},
+                                          device_scale_factor=1,
+                                          permissions=["clipboard-read", "clipboard-write"])
+                page = ctx.new_page()
+                console_errors, page_errors, req_failed = [], [], []
+
+                def on_console(msg, _w=w):
+                    if msg.type == "error":
+                        t = msg.text
+                        if "googletagmanager" in t or "analytics" in t or "ERR_BLOCKED" in t:
+                            return
+                        console_errors.append(t)
+
+                def on_pageerror(e, _w=w):
+                    page_errors.append(str(e))
+
+                def on_reqfail(req, _w=w):
+                    u = req.url
+                    if "googletagmanager" in u or "google-analytics" in u:
+                        return
+                    req_failed.append(u + " " + (req.failure or ""))
+
+                page.on("console", on_console)
+                page.on("pageerror", on_pageerror)
+                page.on("requestfailed", on_reqfail)
+
+                page.goto(base, wait_until="load")
+                page.wait_for_timeout(450)
+
+                # sticky bar + tabs visible above the fold
+                st = page.evaluate(JS_STATE)
+                if not st["score"]:
+                    fail("%dpx boot" % w, "score element missing")
+                if st["rows"] < 15:
+                    fail("%dpx boot" % w, "item rows %s" % st["rows"])
+                if st["chartPaths"] < 3:
+                    fail("%dpx chart" % w, "paths %s" % st["chartPaths"])
+                if st["conv"] != 4:
+                    fail("%dpx conv cards" % w, "%s" % st["conv"])
+
+                # horizontal scroll
+                sw, iw = page.evaluate(JS_SCROLL)
+                if sw > iw + 1:
+                    fail("%dpx horizontal scroll" % w, "scrollWidth %d > %d" % (sw, iw))
+                else:
+                    ok("%dpx horizontal scroll" % w, "%d/%d" % (sw, iw))
+
+                # tabs are not clipped
+                tabw = page.evaluate("""() => { const t = document.getElementById('tabs'); return [t.scrollWidth, t.clientWidth]; }""")
+                if tabw[0] > tabw[1] + 1:
+                    fail("%dpx tabs clipped" % w, "%s" % tabw)
+
+                # tap targets
+                if w in MOBILE:
+                    smalls = page.evaluate(JS_TAPS)
+                    if smalls:
+                        warn("%dpx tap targets" % w, "; ".join("%s %sx%s" % (s["el"], s["w"], s["h"]) for s in smalls[:6]))
+                    else:
+                        ok("%dpx tap targets" % w, "all >= 44")
+
+                # pill
+                pill = page.evaluate(JS_PILL)
+                if pill != "v2.0.0":
+                    fail("%dpx version pill" % w, str(pill))
+
+                detail["states"]["%d" % w] = st
+                ctx.close()
+            browser.close()
+
+        # 2. behaviour at 390 --------------------------------------------
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(args=["--no-sandbox"])
+            ctx = browser.new_context(viewport={"width": 390, "height": 844},
+                                      permissions=["clipboard-read", "clipboard-write"],
+                                      accept_downloads=True)
+            page = ctx.new_page()
+            errs, perrs = [], []
+            page.on("console", lambda m: errs.append(m.text) if m.type == "error" and "googletag" not in m.text else None)
+            page.on("pageerror", lambda e: perrs.append(str(e)))
+            page.goto(base + TAB_PATH, wait_until="load")
+            page.wait_for_timeout(400)
+
+            # presets
+            preset_states = {}
+            for key in PRESETS:
+                page.click('.preset[data-preset="%s"]' % key)
+                page.wait_for_timeout(350)
+                s = page.evaluate(JS_STATE)
+                preset_states[key] = s
+                if not s["tab2"]:
+                    fail("preset %s" % key, "report tab not shown")
+                if not s["leak"] or s["leak"] in ("0", "–"):
+                    fail("preset %s" % key, "leak %s" % s["leak"])
+                if s["grade"] not in ("S", "A", "B", "C", "D"):
+                    fail("preset %s" % key, "grade %s" % s["grade"])
+                if s["wizard"] >= 0 and s["dash"] in (None, "352"):
+                    fail("preset %s" % key, "score ring not drawn (%s)" % s["dash"])
+            detail["presets"] = {k: {"leak": v["leak"], "score": v["score"], "grade": v["grade"]} for k, v in preset_states.items()}
+            if len({v["leak"] for v in preset_states.values()}) < 3:
+                fail("presets differ", str({k: v["leak"] for k, v in preset_states.items()}))
+            else:
+                ok("presets 3", json.dumps(detail["presets"], ensure_ascii=False))
+
+            # income -> gauge (the preset lands on the report tab, so go back)
+            page.click("#tab-1")
+            page.wait_for_timeout(200)
+            page.fill("#incomeInput", "3000000")
+            page.wait_for_timeout(300)
+            s = page.evaluate(JS_STATE)
+            if not s["gaugeMine"] or s["gaugeMine"] in ("–", ""):
+                fail("gauge", "no ratio after income")
+            elif s["gaugeState"] not in ("ok", "near", "over"):
+                fail("gauge", "state %s" % s["gaugeState"])
+            else:
+                ok("gauge", "%s / width %s / %s" % (s["gaugeMine"], s["gaugeWidth"], s["gaugeState"]))
+            if not s["gaugeWidth"] or s["gaugeWidth"] == "0%":
+                fail("gauge fill", "width %s" % s["gaugeWidth"])
+
+            # simulator slider
+            page.click("#tab-2")
+            page.wait_for_timeout(200)
+            before = page.inner_text("#simBody")
+            page.eval_on_selector("#simRange", "el => { el.value = 200000; el.dispatchEvent(new Event('input', {bubbles:true})); }")
+            page.wait_for_timeout(200)
+            after = page.inner_text("#simBody")
+            simamt = page.inner_text("#simAmt")
+            if before == after or "200,000" not in simamt:
+                fail("simulator", "table unchanged / amt %s" % simamt)
+            else:
+                ok("simulator", "월 %s 반영" % simamt)
+
+            # tabs
+            page.click("#tab-3")
+            page.wait_for_timeout(200)
+            if not page.evaluate("() => !document.getElementById('panel-3').hidden"):
+                fail("tab 3", "panel not shown")
+            page.click("#tab-1")
+            page.wait_for_timeout(150)
+
+            # custom add
+            rows_before = page.evaluate("() => document.querySelectorAll('#itemsRoot .item').length")
+            page.click("#customAdd summary")
+            page.fill("#customName", "클래스101")
+            page.fill("#customAmount", "39000")
+            page.fill("#customDay", "12")
+            page.click("#customForm button[type=submit]")
+            page.wait_for_timeout(400)
+            s = page.evaluate(JS_STATE)
+            if s["rows"] != rows_before + 1:
+                fail("custom add", "rows %s -> %s" % (rows_before, s["rows"]))
+            elif "클래스101" not in page.inner_text("#itemsRoot"):
+                fail("custom add", "name not rendered")
+            else:
+                ok("custom add", "rows %s, %s" % (s["rows"], s["msg"] if "msg" in s else "ok"))
+            if not page.evaluate("() => !!localStorage.getItem('monomint.leakfinder.v2')"):
+                warn("custom persist", "localStorage key missing")
+
+            # .ics
+            page.click("#tab-3")
+            page.wait_for_timeout(200)
+            with page.expect_download(timeout=8000) as dl:
+                page.click("#icsBtn")
+            d = dl.value
+            p = d.path()
+            ics = parse_ics(p)
+            detail["ics"] = ics
+            if ics["events"] < 3:
+                fail("ics events", str(ics["events"]))
+            elif not ics["crlf"]:
+                fail("ics line endings", "not CRLF")
+            elif not ics["alarms"] or ics["trigger"] < 3:
+                fail("ics alarm", "alarms %s trigger %s" % (ics["alarms"], ics["trigger"]))
+            elif not ics["ends"]:
+                fail("ics end", "no END:VCALENDAR")
+            else:
+                ok("ics", "%d events · %d alarms · %d bytes" % (ics["events"], ics["alarms"], ics["bytes"]))
+
+            # CSV
+            with page.expect_download(timeout=8000) as dl2:
+                page.click("#csvBtn")
+            csvp = dl2.value.path()
+            csvd = parse_csv(csvp)
+            detail["csv"] = csvd
+            if not csvd["bom"]:
+                warn("csv bom", "no BOM (Excel may not read Korean)")
+            if csvd["lines"] < 20:
+                fail("csv rows", str(csvd["lines"]))
+            elif "항목" not in csvd["header"][0]:
+                fail("csv header", str(csvd["header"]))
+            else:
+                ok("csv", "%d lines · %s" % (csvd["lines"], csvd["header"][:4]))
+
+            # share link
+            page.click("#tab-2")
+            page.wait_for_timeout(200)
+            page.click("#copyBtn")
+            page.wait_for_timeout(400)
+            href = page.evaluate("() => location.hash")
+            detail["share"]["hash"] = href[:60] if href else ""
+            if not href.startswith("#s=") or len(href) < 12:
+                fail("share hash", (href or "empty")[:40])
+            else:
+                copy = page.evaluate("() => navigator.clipboard.readText()")
+                if not copy.startswith("http") or "#s=" not in copy:
+                    warn("clipboard", (copy or "")[:50])
+                else:
+                    ok("share link", "%d chars" % len(copy))
+
+            # hash round-trip in a fresh page
+            p2 = ctx.new_page()
+            p2.goto(base + href, wait_until="load")
+            p2.wait_for_timeout(400)
+            s2 = p2.evaluate(JS_STATE)
+            if s2["leak"] != page.evaluate(JS_STATE)["leak"]:
+                fail("share round-trip", "%s vs %s" % (s2["leak"], page.evaluate(JS_STATE)["leak"]))
+            elif "클래스101" not in p2.inner_text("#itemsRoot"):
+                fail("share round-trip custom", "custom item lost")
+            else:
+                ok("share round-trip", s2["leak"])
+
+            # wizard checkbox survives a reload
+            page.click("#tab-3")
+            page.wait_for_timeout(200)
+            has_wiz = page.evaluate("() => document.querySelectorAll('#wizardList .wiz').length")
+            if has_wiz:
+                page.click("#wizardList .wiz:first-child input[data-act=wiz]")
+                page.wait_for_timeout(200)
+                page.reload(wait_until="load")
+                page.wait_for_timeout(500)
+                page.click("#tab-3")
+                page.wait_for_timeout(200)
+                checked = page.evaluate("() => { const c = document.querySelector('#wizardList .wiz:first-child input[data-act=wiz]'); return c ? c.checked : null; }")
+                if checked is not True:
+                    fail("wizard persist", "checkbox %s after reload" % checked)
+                else:
+                    ok("wizard persist", "checked after reload (custom kept: %s)" % ("클래스101" in page.inner_text("#itemsRoot")))
+            else:
+                warn("wizard", "no chosen item to test")
+
+            # simulator reset
+            page.click("#tab-2")
+            page.wait_for_timeout(200)
+            page.click("#simReset")
+            page.wait_for_timeout(250)
+            leak = page.inner_text("#monthLeak").strip()
+            simamt = page.inner_text("#simAmt").strip()
+            if simamt.replace("원", "").replace(",", "") != leak.replace(",", ""):
+                fail("sim reset", "%s vs leak %s" % (simamt, leak))
+            else:
+                ok("sim reset", simamt)
+
+            # reset clears everything back to the page defaults
+            page.click("#tab-1")
+            page.wait_for_timeout(200)
+            page.click("#resetBtn")
+            page.wait_for_timeout(400)
+            s = page.evaluate(JS_STATE)
+            if s["rows"] != 20:
+                fail("reset", "rows %s" % s["rows"])
+            elif "클래스101" in page.inner_text("#itemsRoot"):
+                fail("reset", "custom item survived")
+            elif page.evaluate("() => location.hash"):
+                fail("reset", "hash not cleared")
+            else:
+                ok("reset", "rows %s, hash cleared" % s["rows"])
+
+            # sticky summary on scroll
+            page.evaluate("() => window.scrollTo(0, 2200)")
+            page.wait_for_timeout(300)
+            top = page.evaluate("() => document.getElementById('sumBar').getBoundingClientRect().top")
+            if top < 40 or top > 90:
+                warn("sticky bar", "top %s px after scroll" % round(top))
+            else:
+                ok("sticky bar", "top %s px" % round(top))
+
+            # external links sane
+            links = page.evaluate("() => Array.from(document.querySelectorAll('a[href]')).map(a => a.getAttribute('href'))")
+            bad = [l for l in links if l in ("#", "") or (l.startswith("http") and not l.startswith("https"))]
+            if bad:
+                fail("links", str(bad[:5]))
+            else:
+                ok("links", "%d links" % len(links))
+
+            if errs:
+                fail("console errors", " | ".join(errs[:3]))
+            else:
+                ok("console errors", "0")
+            if perrs:
+                fail("page errors", " | ".join(perrs[:2]))
+            else:
+                ok("page errors", "0")
+
+            # screenshot
+            page.evaluate("() => window.scrollTo(0, 0)")
+            page.wait_for_timeout(200)
+            ctx.close()
+            browser.close()
+
+        # 3. guide page ---------------------------------------------------
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(args=["--no-sandbox"])
+            ctx = browser.new_context(viewport={"width": 390, "height": 844})
+            page = ctx.new_page()
+            gerr = []
+            page.on("pageerror", lambda e: gerr.append(str(e)))
+            page.goto(base + "guide.html", wait_until="load")
+            page.wait_for_timeout(300)
+            ld = page.evaluate("""() => Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(s => s.textContent)""")
+            parsed = 0
+            for s in ld:
+                try:
+                    json.loads(s)
+                    parsed += 1
+                except Exception:
+                    pass
+            if parsed != len(ld):
+                fail("guide JSON-LD", "%d/%d parse" % (parsed, len(ld)))
+            else:
+                ok("guide JSON-LD", "%d block(s)" % parsed)
+            cano = page.evaluate("() => (document.querySelector('link[rel=canonical]')||{}).href || ''")
+            if not cano.endswith("guide.html"):
+                fail("guide canonical", cano)
+            faq = page.evaluate("() => document.querySelectorAll('.faq details').length")
+            body = page.inner_text("body")
+            if faq < 6:
+                warn("guide FAQ", "%d details" % faq)
+            if "v2.0.0" not in body:
+                warn("guide version", "pill not v2.0.0")
+            sw, iw = page.evaluate(JS_SCROLL)
+            if sw > iw + 1:
+                fail("guide 390 horizontal scroll", "%d > %d" % (sw, iw))
+            if gerr:
+                fail("guide page errors", gerr[0])
+            ctx.close()
+            browser.close()
+    finally:
+        if srv:
+            srv.shutdown()
+
+    return failures, warnings, rows, detail, time.time() - started
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--live", action="store_true")
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+    prepare_env()
+    try:
+        failures, warnings, rows, detail, secs = run(args.live)
+    except Exception as e:
+        print("OBSERVATION FAILED: %s" % e)
+        return 2
+    if args.json:
+        print(json.dumps({
+            "mode": "live" if args.live else "local",
+            "pass": not failures,
+            "failures": failures,
+            "warnings": warnings,
+            "seconds": round(secs, 1),
+            "detail": detail,
+        }, ensure_ascii=False, indent=1))
+    else:
+        for good, name, extra in rows:
+            mark = "PASS" if good else ("FAIL" if good is False else "WARN")
+            print("%-4s %-38s %s" % (mark, name, extra))
+        print()
+        print("%s — %d fails, %d warnings, %.1fs (%s)" % (
+            "PASS" if not failures else "FAIL", len(failures), len(warnings), secs,
+            "live" if args.live else "local"))
+        for f in failures:
+            print("  FAIL " + f)
+    return 0 if not failures else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

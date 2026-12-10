@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060809">
-<meta name="description" content="구독·통신비·배달·카페·연회비가 새는 3가지 구조와 실제 금액 계산 사례 3가지, 지금 조합과 바꾼 조합 비교표, 해지 전 체크리스트, 자주 묻는 질문 6개. 2026년 12월 요금 기준.">
+<meta name="description" content="구독·통신비·배달·카페·연회비가 새는 3가지 구조와 실제 금액 계산 사례, 누수 건강 등급 S~D 기준, 예금 3% vs 투자 7% 복리 비교, 서비스별 공식 해지 링크 표, 결제일 .ics 리마인더 사용법, 해지 전 체크리스트, FAQ 9문항. 2026년 12월 요금 기준.">
 <meta name="robots" content="index,follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MonoMint">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="고정비·구독 절약 가이드 — 새는 돈을 찾는 5단계 · MonoMint">
-<meta property="og:description" content="요금 인상과 할인 종료, 자동 갱신, 번들 중복. 2026년 12월 실제 요금으로 계산한 절약 사례 3가지와 FAQ 6문항.">
+<meta property="og:title" content="고정비·구독 절약 가이드 — 등급·공식 해지 링크·결제일 리마인더 · MonoMint">
+<meta property="og:description" content="누수 등급 S~D가 어떻게 계산되는지, 2026년 12월 실제 요금으로 계산한 절약 사례, 서비스별 공식 해지 페이지, .ics 리마인더 사용법까지 정리했습니다.">
 <meta property="og:url" content="https://monomint-lab.github.io/Monomint.Tools/guide.html">
 <meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="고정비·구독 절약 가이드 · MonoMint">
-<meta name="twitter:description" content="새는 돈의 3가지 구조와 실제 금액 계산 사례, 해지 전 체크리스트, FAQ 6문항.">
+<meta name="twitter:description" content="누수 등급 기준, 실제 금액 사례, 공식 해지 링크, 결제일 리마인더, FAQ 9문항.">
 <meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
-<title>고정비·구독 절약 가이드 — 새는 돈을 찾는 5단계 · MonoMint</title>
+<title>고정비·구독 절약 가이드 — 등급·공식 해지 링크·결제일 리마인더 · MonoMint</title>
 <link rel="canonical" href="https://monomint-lab.github.io/Monomint.Tools/guide.html">
 <!-- Structured data: the calculator + the FAQ section below. Each question and
-     answer here is the same text as the visible FAQ in section 06. -->
+     answer here is the same text as the visible FAQ in section 10. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -31,7 +31,7 @@
       "@id": "https://monomint-lab.github.io/Monomint.Tools/#app",
       "name": "LeakFinder 고정비·구독 누수 진단기",
       "url": "https://monomint-lab.github.io/Monomint.Tools/",
-      "description": "구독·통신비·배달·카페 지출·카드 연회비·보험·멤버십을 체크해 월 새는 돈과 1년, 5년·10년 연 7% 복리 기회비용을 계산하는 무료 도구.",
+      "description": "구독·통신비·배달·카페 지출·카드 연회비·보험·멤버십을 체크해 누수 건강 등급과 100점 스코어, 또래 대비 비교, 1년·5년·10년 예금 3% vs 투자 7% 복리 기회비용을 계산하고 공식 해지 링크와 결제일 .ics 리마인더를 제공하는 무료 도구.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any web browser (mobile or desktop)",
       "inLanguage": "ko",
@@ -45,10 +45,34 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "누수 건강 등급은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "100점에서 네 가지를 뺍니다. 구독·고정비 중 줄일 수 있는 비중(최대 52점), OTT·구독이 차지하는 비중(18점), 배달·카페 비중(14점), 휴대폰 요금 수준(8점)입니다. 배달·카페 횟수를 줄이는 것은 등급의 누수율에서 빼고 습관 지출 항목으로 따로 봅니다. 88점 이상 S, 78점 이상 A, 64점 이상 B, 48점 이상 C, 그 아래 D입니다."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "구독을 해지하면 위약금이 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "월 구독은 대부분 위약금 없이 다음 결제일부터 끝납니다. 다만 연간 결제는 남은 기간의 환불 규정이 서비스마다 다르고, 통신·인터넷·렌탈은 약정이 남아 있으면 위약금이나 할인 반환금이 붙습니다. 해지 전에 약정 종료일과 환불 기준을 먼저 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "결제일 리마인더 .ics 파일은 어떻게 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "진단기 3단계에서 내려받은 .ics 파일을 열면 구글 캘린더나 애플 캘린더에 일정으로 들어갑니다. 항목마다 결제일 당일 일정이 12개월치 잡히고, 3일 전 알림이 함께 들어갑니다. 실행할 항목을 골랐다면 결제 3일 전에 해지하기 일정이 한 번 더 생깁니다. 파일은 기기 안에서 만들어지고 서버로 전송되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "예금 3%와 투자 7%는 무슨 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "매달 같은 금액을 연 3% 예금과 연 7% 적립식 투자로 모았다고 가정한 비교값입니다. 10년 동안 매달 10만원을 넣으면 원금 1,200만원, 예금 3%는 약 1,397만원, 투자 7%는 약 1,731만원이 됩니다. 실제 수익률은 보장되지 않고 세금과 물가도 반영하지 않았습니다. 투자 권유가 아니라 아끼지 않을 때 포기하는 금액을 보여주는 기준입니다."
           }
         },
         {
@@ -85,10 +109,10 @@
         },
         {
           "@type": "Question",
-          "name": "7% 복리 가정은 무슨 뜻인가요?",
+          "name": "입력한 금액은 어디에 저장되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "매달 아낀 돈을 연 7%로 운용했다고 가정한 비교값입니다. 실제 수익률은 보장되지 않고 물가 상승률과 세금도 반영하지 않았습니다. 투자 권유가 아니라 지금 아끼지 않으면 얼마를 포기하는지를 보여주는 기준입니다."
+            "text": "브라우저 저장소(localStorage)와 주소 뒤 해시에만 남습니다. 서버로 보내는 요청이 없고 로그인도 없습니다. 공유 링크에는 체크한 항목과 금액만 담기며, 받은 사람은 자기 브라우저에서 같은 조건으로 열어 보게 됩니다. 분석 도구로는 화면 조회와 버튼 클릭 같은 이벤트만 보내고 금액은 보내지 않습니다."
           }
         }
       ]
@@ -104,10 +128,10 @@
   gtag('js', new Date());
   gtag('config', 'G-SLP33NQ8TS');
 </script>
-<link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=1.0.0">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=2.0.0">
 <link rel="apple-touch-icon" href="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-192.png">
-<link rel="stylesheet" href="style.css?v=1.0.0">
-<link rel="stylesheet" href="assets/brand.css?v=1.0.0">
+<link rel="stylesheet" href="style.css?v=2.0.0">
+<link rel="stylesheet" href="assets/brand.css?v=2.0.0">
 </head>
 <body>
 
@@ -128,7 +152,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v1.0.0</span>
+      <span class="mm-pill">v2.0.0</span>
       <a class="mm-navlink mm-navlink--mint" href="./">진단기</a>
     </div>
   </div>
@@ -142,11 +166,12 @@
   <p class="lede">
     고정비는 한 번 정하면 다시 보지 않는 돈입니다. 구독은 자동으로 갱신되고, 통신 할인은 조용히 끝나고,
     배달·카페는 한 번씩이라 세어 본 적이 없습니다. 이 글은 2026년 12월에 확인한 실제 요금으로
-    <b>어디서 얼마가 새는지</b> 계산해 보고, 해지 전에 확인할 것과 자주 하는 질문을 정리했습니다.
+    <b>어디서 얼마가 새는지</b> 계산해 보고, 등급이 나오는 방식과 서비스별 공식 해지 페이지,
+    결제일 리마인더 사용법, 자주 하는 질문을 정리했습니다.
   </p>
 
   <div class="cta-box">
-    <p>내 금액으로 3분 만에 확인하려면</p>
+    <p>내 금액으로 3분 만에 등급까지 확인하려면</p>
     <a class="mm-btn mm-btn--ghost mm-btn--mint" href="./">고정비 누수 진단하기</a>
   </div>
 
@@ -276,7 +301,119 @@
     금액을 확인하세요. 5년은 단순 적립(월 × 60) 기준입니다.
   </p>
 
-  <h2><span class="num">04</span>절감 실행 순서 5단계</h2>
+  <h2><span class="num">04</span>누수 건강 등급 S~D는 이렇게 나옵니다</h2>
+  <p>
+    진단기는 100점에서 네 가지를 뺍니다. 점수가 낮을수록 <b>지금 구조에서 줄일 수 있는 돈이 많다</b>는 뜻이고,
+    소득이나 씀씀이를 평가하는 점수는 아닙니다.
+  </p>
+  <div class="tbl-wrap">
+    <table>
+      <caption>감점 항목 · 진단기 ‘계산 기준’과 같은 값</caption>
+      <thead>
+        <tr><th scope="col">항목</th><th scope="col" class="num">최대 감점</th><th scope="col">계산</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">누수율</th><td class="num">52점</td><td>구독·고정비 중 줄일 수 있는 비중 × 1.1</td></tr>
+        <tr><th scope="row">구독 밀도</th><td class="num">18점</td><td>OTT·구독이 전체에서 차지하는 비중 × 0.6</td></tr>
+        <tr><th scope="row">습관 지출</th><td class="num">14점</td><td>배달·카페 비중 × 0.4</td></tr>
+        <tr><th scope="row">통신비</th><td class="num">8점</td><td>휴대폰 5.5만원 이상 8점 · 4만원 이상 4점</td></tr>
+        <tr class="row-sum"><th scope="row">등급</th><td class="num">S~D</td><td>S 88+ · A 78+ · B 64+ · C 48+ · D 48 미만</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    배달·카페 <b>횟수를 줄이는 것</b>은 누수율에 넣지 않았습니다. 습관 지출은 ‘새는 돈’이라기보다 선택이기 때문에,
+    따로 비중으로만 보고합니다. 반대로 구독 해지·요금제 하향처럼 <b>구조에서 빠지는 돈</b>은 누수율에 그대로 반영됩니다.
+  </p>
+  <p>
+    등급을 한 칸 올리는 가장 빠른 길은 순서가 정해져 있습니다. ① 휴대폰 요금제 하향(감점 8점 + 누수율) →
+    ② 안 보는 OTT 해지(구독 밀도 + 누수율) → ③ 멤버십 연간 결제 전환(누수율). 세 개만 해도 대부분 C에서 B로 올라갑니다.
+  </p>
+
+  <h2><span class="num">05</span>30초 프리셋 3종</h2>
+  <p>
+    첫 화면 위쪽의 프리셋은 빈 입력창을 마주하지 않도록 만든 출발점입니다. 누르면 그 구성으로 값이 채워지고
+    바로 리포트 탭이 열립니다. 숫자는 2026년 12월 요금 기준의 <b>평균적인 조합</b>이지 통계가 아닙니다.
+  </p>
+  <ul>
+    <li><b>1인 자취생</b> — 넷플릭스·유튜브 프리미엄, 휴대폰 3.9만원, 인터넷 2.5만원, 배달 4회·카페 8회, 쿠팡 와우.</li>
+    <li><b>직장인 평균</b> — 넷플릭스·유튜브·티빙(광고형), 휴대폰 5.5만원, 인터넷 3만원, 배달 6회·카페 12회, 쿠팡 와우·네이버 멤버십.</li>
+    <li><b>2~4인 가구</b> — OTT 5종, AI 구독, 휴대폰 11만원(2회선), 인터넷·부가·워치 회선, 배달 8회, 연회비·자동차보험·실손, 헬스.</li>
+  </ul>
+  <div class="callout">
+    프리셋을 누른 뒤 <b>금액만 청구서에 맞게 고치면</b> 등급과 절약액이 바로 다시 계산됩니다.
+    프리셋은 ‘내 값’이 아니라 ‘비슷한 사람의 값’이므로, 결론은 내 청구서 금액으로 다시 확인하세요.
+  </div>
+
+  <h2><span class="num">06</span>예금 3% vs 투자 7% — 같은 돈의 10년</h2>
+  <p>
+    아낀 돈을 그냥 두는 것과 굴리는 것의 차이를 같은 축에 놓고 봅니다. 진단기는 <b>연 3% 예금</b>과
+    <b>연 7% 적립식 투자</b>를 월 복리로 계산하고, 원금(그냥 모으기)을 점선으로 함께 그립니다.
+  </p>
+  <div class="tbl-wrap">
+    <table>
+      <caption>매달 10만원을 10년 넣었을 때 (월 복리 가정)</caption>
+      <thead>
+        <tr><th scope="col">기간</th><th scope="col" class="num">그냥 모으기</th><th scope="col" class="num">예금 3%</th><th scope="col" class="num">투자 7%</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">1년</th><td class="num" data-label="그냥 모으기">1,200,000</td><td class="num" data-label="예금 3%">1,217,000</td><td class="num" data-label="투자 7%">1,239,000</td></tr>
+        <tr><th scope="row">3년</th><td class="num" data-label="그냥 모으기">3,600,000</td><td class="num" data-label="예금 3%">3,762,000</td><td class="num" data-label="투자 7%">3,993,000</td></tr>
+        <tr><th scope="row">5년</th><td class="num" data-label="그냥 모으기">6,000,000</td><td class="num" data-label="예금 3%">6,465,000</td><td class="num" data-label="투자 7%">7,159,000</td></tr>
+        <tr><th scope="row">10년</th><td class="num" data-label="그냥 모으기">12,000,000</td><td class="num" data-label="예금 3%">13,974,000</td><td class="num" data-label="투자 7%">17,308,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    진단기의 환산 카드는 이 금액을 물건으로 바꿔 보여 줍니다. “1년이면 아이패드 몇 대”, “5년이면 유럽 왕복 몇 회”처럼
+    숫자를 생활의 단위로 옮기면 결정이 쉬워집니다. 환산 가격은 2026년 12월 정가·최저가를 반올림한 참고값입니다.
+  </p>
+  <div class="callout">
+    7%는 <b>가정</b>입니다. 실제 수익률은 보장되지 않고, 세금과 물가 상승률도 반영하지 않았습니다.
+    이 숫자는 투자 권유가 아니라 “지금 아끼지 않으면 얼마를 포기하는가”를 보여 주는 비교 기준입니다.
+  </div>
+
+  <h2><span class="num">07</span>결제일 리마인더와 공식 해지 페이지</h2>
+  <p>
+    해지가 미뤄지는 이유는 대부분 ‘어디서 누르는지 몰라서’입니다. 진단기 3단계의 <b>결제일·해지 알림 .ics</b>는
+    항목별 결제일 3일 전 알림을 캘린더에 넣고, 실행할 항목을 골랐다면 결제 3일 전에 해지하기 일정을 따로 잡습니다.
+  </p>
+  <ol>
+    <li>진단기에서 항목을 켜고 <b>결제일</b>을 실제 카드 결제일로 고칩니다(1~28일).</li>
+    <li>3단계 ‘해지 실행 플랜’에서 <b>.ics 받기</b>를 누릅니다. 파일은 브라우저에서 그 자리에서 만들어집니다.</li>
+    <li>내려받은 파일을 열면 구글 캘린더·애플 캘린더에 일정이 등록됩니다. 3일 전 알림은 기본으로 들어 있습니다.</li>
+  </ol>
+  <p>
+    서비스별 공식 페이지는 아래와 같습니다. 2026년 12월 11일에 각 도메인에서 응답을 확인했고,
+    대부분 로그인 후 본인 계정에서만 열립니다.
+  </p>
+  <div class="tbl-wrap">
+    <table>
+      <caption>2026년 12월 11일 확인 · 로그인 후 이용</caption>
+      <thead>
+        <tr><th scope="col">서비스</th><th scope="col">공식 페이지</th><th scope="col">가는 길</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">넷플릭스</th><td><a href="https://www.netflix.com/cancelplan" target="_blank" rel="noopener">netflix.com/cancelplan</a></td><td>로그인 후 해지 확인</td></tr>
+        <tr><th scope="row">유튜브 프리미엄</th><td><a href="https://www.youtube.com/paid_memberships" target="_blank" rel="noopener">youtube.com/paid_memberships</a></td><td>멤버십 관리</td></tr>
+        <tr><th scope="row">티빙</th><td><a href="https://www.tving.com/my" target="_blank" rel="noopener">tving.com/my</a></td><td>마이티빙 → 이용권</td></tr>
+        <tr><th scope="row">웨이브</th><td><a href="https://www.wavve.com/my/ticket" target="_blank" rel="noopener">wavve.com/my/ticket</a></td><td>이용권 관리</td></tr>
+        <tr><th scope="row">디즈니+</th><td><a href="https://www.disneyplus.com/account" target="_blank" rel="noopener">disneyplus.com/account</a></td><td>계정 → 구독</td></tr>
+        <tr><th scope="row">왓챠</th><td><a href="https://watcha.com/" target="_blank" rel="noopener">watcha.com</a></td><td>계정 → 이용권</td></tr>
+        <tr><th scope="row">쿠팡 와우</th><td><a href="https://www.coupang.com/" target="_blank" rel="noopener">coupang.com</a></td><td>마이쿠팡 → 와우 멤버십</td></tr>
+        <tr><th scope="row">네이버 멤버십</th><td><a href="https://nid.naver.com/membership/join" target="_blank" rel="noopener">nid.naver.com/membership</a></td><td>해지·연간 결제 전환</td></tr>
+        <tr><th scope="row">알뜰폰</th><td><a href="https://www.mvnohub.kr/compare" target="_blank" rel="noopener">mvnohub.kr/compare</a></td><td>요금제 비교</td></tr>
+        <tr><th scope="row">통신 3사</th><td><a href="https://www.tworld.co.kr/web/home" target="_blank" rel="noopener">T월드</a> · <a href="https://www.kt.com/" target="_blank" rel="noopener">KT</a> · <a href="https://www.lguplus.com/" target="_blank" rel="noopener">LG U+</a></td><td>요금제 변경·약정 확인</td></tr>
+        <tr><th scope="row">실손보험</th><td><a href="https://cont.insure.or.kr/" target="_blank" rel="noopener">cont.insure.or.kr</a></td><td>내 보험 찾아 중복 확인</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:12px;color:#7f8a87">
+    앱에서 결제했다면 서비스 해지와 별개로 앱스토어 구독을 꺼야 합니다. 카드 연회비는 카드사 앱의 카드 관리에서,
+    보험은 해지보다 중복 보장 정리를 먼저 확인하세요.
+  </p>
+
+  <h2><span class="num">08</span>절감 실행 순서 5단계</h2>
   <ol>
     <li><b>통신부터.</b> 금액이 가장 크고 되돌리기 쉽습니다. 약정 종료일과 위약금을 먼저 확인하고, 남은 기간이 길면 만료 후로 미룹니다.</li>
     <li><b>영상 구독.</b> 안 보는 서비스를 지우고, 남길 것은 광고형이나 묶음 상품으로 낮춥니다.</li>
@@ -285,7 +422,7 @@
     <li><b>습관 지출.</b> 배달·카페는 금액이 아니라 횟수로 목표를 정합니다. "월 6회 → 4회"처럼 줄일 수 있는 숫자로요.</li>
   </ol>
 
-  <h2><span class="num">05</span>해지 전 3분 체크</h2>
+  <h2><span class="num">09</span>해지 전 3분 체크</h2>
   <ul>
     <li><b>남은 이용권·잔여 결제</b> — 연간 결제는 남은 기간의 일할 환불 규정이 서비스마다 다릅니다.</li>
     <li><b>공유 중인 계정</b> — 가족·지인이 함께 쓰면 해지 전에 알리고 대안을 정합니다.</li>
@@ -294,14 +431,26 @@
     <li><b>보험</b> — 해지는 마지막 선택. 중복 보장 정리와 감액을 먼저 봅니다.</li>
   </ul>
   <p>
-    이 다섯 가지는 <a href="./">진단기</a> 아래쪽 체크리스트에서 하나씩 눌러 확인할 수 있습니다.
+    이 다섯 가지는 <a href="./">진단기</a> 3단계에서 하나씩 눌러 확인할 수 있고, 처리한 항목은 체크로 남습니다.
   </p>
 
-  <h2><span class="num">06</span>자주 묻는 질문</h2>
+  <h2><span class="num">10</span>자주 묻는 질문</h2>
   <div class="faq">
+    <details>
+      <summary>누수 건강 등급은 어떻게 계산하나요?</summary>
+      <div class="a"><p>100점에서 네 가지를 뺍니다. 구독·고정비 중 줄일 수 있는 비중(최대 52점), OTT·구독이 차지하는 비중(18점), 배달·카페 비중(14점), 휴대폰 요금 수준(8점)입니다. 배달·카페 횟수를 줄이는 것은 등급의 누수율에서 빼고 습관 지출 항목으로 따로 봅니다. 88점 이상 S, 78점 이상 A, 64점 이상 B, 48점 이상 C, 그 아래 D입니다.</p></div>
+    </details>
     <details>
       <summary>구독을 해지하면 위약금이 있나요?</summary>
       <div class="a"><p>월 구독은 대부분 위약금 없이 다음 결제일부터 끝납니다. 다만 연간 결제는 남은 기간의 환불 규정이 서비스마다 다르고, 통신·인터넷·렌탈은 약정이 남아 있으면 위약금이나 할인 반환금이 붙습니다. 해지 전에 약정 종료일과 환불 기준을 먼저 확인하세요.</p></div>
+    </details>
+    <details>
+      <summary>결제일 리마인더 .ics 파일은 어떻게 쓰나요?</summary>
+      <div class="a"><p>진단기 3단계에서 내려받은 .ics 파일을 열면 구글 캘린더나 애플 캘린더에 일정으로 들어갑니다. 항목마다 결제일 당일 일정이 12개월치 잡히고, 3일 전 알림이 함께 들어갑니다. 실행할 항목을 골랐다면 결제 3일 전에 해지하기 일정이 한 번 더 생깁니다. 파일은 기기 안에서 만들어지고 서버로 전송되지 않습니다.</p></div>
+    </details>
+    <details>
+      <summary>예금 3%와 투자 7%는 무슨 뜻인가요?</summary>
+      <div class="a"><p>매달 같은 금액을 연 3% 예금과 연 7% 적립식 투자로 모았다고 가정한 비교값입니다. 10년 동안 매달 10만원을 넣으면 원금 1,200만원, 예금 3%는 약 1,397만원, 투자 7%는 약 1,731만원이 됩니다. 실제 수익률은 보장되지 않고 세금과 물가도 반영하지 않았습니다. 투자 권유가 아니라 아끼지 않을 때 포기하는 금액을 보여주는 기준입니다.</p></div>
     </details>
     <details>
       <summary>알뜰폰으로 바꾸면 통화 품질이 떨어지나요?</summary>
@@ -320,17 +469,19 @@
       <div class="a"><p>연회비를 실제로 받는 혜택으로 나누면 됩니다. 연회비 15,000원 카드에서 1% 적립을 받는다면 150만원을 써야 본전입니다. 전월 실적 조건(예: 40만원)을 채우지 못하면 혜택이 0이 될 수 있으니, 지난달 명세서에서 실제 받은 할인·적립액을 확인하는 편이 정확합니다.</p></div>
     </details>
     <details>
-      <summary>7% 복리 가정은 무슨 뜻인가요?</summary>
-      <div class="a"><p>매달 아낀 돈을 연 7%로 운용했다고 가정한 비교값입니다. 실제 수익률은 보장되지 않고 물가 상승률과 세금도 반영하지 않았습니다. 투자 권유가 아니라 지금 아끼지 않으면 얼마를 포기하는지를 보여주는 기준입니다.</p></div>
+      <summary>입력한 금액은 어디에 저장되나요?</summary>
+      <div class="a"><p>브라우저 저장소(localStorage)와 주소 뒤 해시에만 남습니다. 서버로 보내는 요청이 없고 로그인도 없습니다. 공유 링크에는 체크한 항목과 금액만 담기며, 받은 사람은 자기 브라우저에서 같은 조건으로 열어 보게 됩니다. 분석 도구로는 화면 조회와 버튼 클릭 같은 이벤트만 보내고 금액은 보내지 않습니다.</p></div>
     </details>
   </div>
 
-  <h2><span class="num">07</span>계산 기준과 가정</h2>
+  <h2><span class="num">11</span>계산 기준과 가정</h2>
   <ul>
     <li><b>요금</b> — 넷플릭스 7,000 / 13,500 / 17,000원, 티빙 5,500 / 9,500 / 13,500 / 17,000원, 웨이브 5,500 / 7,900 / 10,900 / 13,900원, 디즈니+ 7,000 / 11,500 / 16,500원, 유튜브 프리미엄 14,900원(라이트 8,500원), 왓챠 7,900 / 12,900원, 쿠팡 와우 7,890원, 네이버 멤버십 4,900원(연간 결제 시 월 3,900원). 각 서비스 공식 요금 안내를 2026년 12월에 확인한 값입니다.</li>
     <li><b>알뜰폰 평균</b> — 디지털미래연구소 '2026 통신요금지도'(2026년 11월)의 후불 요금제 정상가 평균 32,700원, 이통3사 49,100원.</li>
-    <li><b>기회비용</b> — 매달 같은 금액을 적립하고 연 7% 월 복리로 운용했다고 가정한 미래가치. 세금과 물가를 반영하지 않은 비교용 숫자입니다.</li>
+    <li><b>기회비용</b> — 매달 같은 금액을 적립하고 연 7%(예금 비교는 연 3%) 월 복리로 운용했다고 가정한 미래가치. 세금과 물가를 반영하지 않은 비교용 숫자입니다.</li>
     <li><b>가정 표시</b> — 재약정 하향(−8,000원), 자동차보험 −10%, 실손보험 −15%는 개인 조건에 따라 달라지는 가정값입니다.</li>
+    <li><b>결제일</b> — 기본값은 예시입니다. 카드 명세서의 실제 결제일로 고쳐야 알림이 맞습니다.</li>
+    <li><b>권장선</b> — 세후 소득의 30% 안팎(1인 30% · 2인 33% · 3인 36% · 4인 이상 38%)을 고정비 상한으로 보는 재무설계 통념을 기준선으로 썼습니다. 통계가 아닌 참고선입니다.</li>
   </ul>
   <p class="meta-note">
     이 글은 2026년 12월 11일 기준으로 작성했습니다. 요금과 프로모션은 자주 바뀌므로 결제 전에 각 서비스의
@@ -339,7 +490,7 @@
   </p>
 
   <div class="cta-box">
-    <p>내 구독·통신비·습관 지출로 다시 계산해 보세요</p>
+    <p>내 구독·통신비·습관 지출로 등급까지 확인해 보세요</p>
     <a class="mm-btn mm-btn--ghost mm-btn--mint" href="./">고정비 누수 진단하기</a>
   </div>
 
@@ -365,8 +516,8 @@
 </footer>
 
 <script>
-  /* guide.html has no calculator; this only keeps the top-bar pill honest and
-     lets a share/back link land on the tool without a dead end. */
+  /* guide.html has no calculator; this only lets a share/back link land on the
+     tool without a dead end and reports the click. */
   document.querySelectorAll('a[href="./"]').forEach(function (a) {
     a.addEventListener('click', function () {
       if (typeof gtag === 'function') { gtag('event', 'open_tool', { from: 'guide' }); }
