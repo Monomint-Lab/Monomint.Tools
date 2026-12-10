@@ -1,338 +1,806 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MonoMint Tools — 소상공인·1인 사업자를 위한 무료 AI 실무 도구</title>
-  <meta name="description" content="리뷰 답글, 홍보 문구, 견적·제안 안내까지. 설치 없이 바로 쓰는 모노민트 랩 무료 AI 실무 도구 모음." />
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8SMM61311W"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-8SMM61311W');
-  </script>
-  <style>
-    :root {
-      --bg: #11161d;
-      --surface: #18202a;
-      --surface-hover: #1f2936;
-      --border: #263241;
-      --text: #eef2f6;
-      --muted: #94a3b8;
-      --mint: #2dd4bf;
-      --mint-dim: rgba(45, 212, 191, 0.14);
-      --mint-text: #0b1218;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    .container {
-      width: 100%;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 28px 20px 56px;
-      flex: 1;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 36px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-    }
-    .brand-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--mint);
-      box-shadow: 0 0 12px rgba(45, 212, 191, 0.65);
-    }
-    .badge {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--mint);
-      background: var(--mint-dim);
-      border: 1px solid rgba(45, 212, 191, 0.3);
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
-    .hero {
-      margin-bottom: 36px;
-    }
-    .hero h1 {
-      font-size: clamp(1.7rem, 4vw, 2.35rem);
-      font-weight: 800;
-      line-height: 1.28;
-      letter-spacing: -0.03em;
-      margin-bottom: 12px;
-    }
-    .hero h1 span {
-      color: var(--mint);
-    }
-    .hero p {
-      color: var(--muted);
-      font-size: 1rem;
-      max-width: 620px;
-    }
-    .status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 28px;
-      font-size: 0.9rem;
-    }
-    .status-info {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--muted);
-    }
-    .status-pill {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--mint);
-    }
-    .status-pill.off {
-      background: #64748b;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 18px;
-      margin-bottom: 40px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-      text-decoration: none;
-      color: inherit;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--mint);
-      background: var(--surface-hover);
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .card-tag {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--mint);
-      background: var(--mint-dim);
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-    .card-ver {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-    .card h2 {
-      font-size: 1.22rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      letter-spacing: -0.01em;
-    }
-    .card p {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-    .card-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: var(--mint);
-      color: var(--mint-text);
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-align: center;
-    }
-    .guide-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
-    }
-    .guide-box h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-    .guide-list {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    .guide-list li strong {
-      color: var(--text);
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-    footer a {
-      color: var(--mint);
-      text-decoration: none;
-    }
-    footer a:hover {
-      text-decoration: underline;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="description" content="넷플릭스·유튜브·티빙 같은 구독, 통신비, 배달·카페 습관 지출, 카드 연회비·보험·멤버십을 체크하면 월 새는 돈과 1년, 5년·10년 7% 복리 기회비용이 바로 나옵니다. 설치·회원가입·서버 없음, 입력값은 기기에만 저장.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="고정비·구독 누수 진단기 — 매달 새는 돈 3분 계산 · MonoMint">
+<meta property="og:description" content="구독·통신비·배달·카페·연회비를 체크하면 월 새는 돈과 1년·5년·10년 기회비용이 바로 나옵니다. 로그인도 서버도 없이 브라우저에서만 계산.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Tools/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="고정비·구독 누수 진단기 · MonoMint">
+<meta name="twitter:description" content="매달 새는 돈과 5년·10년 기회비용을 3분 만에. 설치·회원가입 없는 무료 계산기.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+<title>고정비·구독 누수 진단기 — 매달 새는 돈 3분 계산 · MonoMint</title>
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Tools/">
+<!-- Structured data: the calculator itself, with the same name and description
+     the page shows. No price, no rating — there is nothing to buy here. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://monomint-lab.github.io/Monomint.Tools/#app",
+  "name": "LeakFinder 고정비·구독 누수 진단기",
+  "url": "https://monomint-lab.github.io/Monomint.Tools/",
+  "description": "구독·통신비·배달·카페 지출·카드 연회비·보험·멤버십을 체크해 월 새는 돈과 1년, 5년·10년 연 7% 복리 기회비용을 계산하는 무료 도구.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any web browser (mobile or desktop)",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MonoMint",
+    "url": "https://monomint-lab.github.io/"
+  }
+}
+</script>
+<!-- Google Analytics 4 (G-SLP33NQ8TS): page views and coarse events only.
+     No amount, no item text, no user id is sent. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=1.0.0">
+<link rel="apple-touch-icon" href="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-192.png">
+<link rel="stylesheet" href="style.css?v=1.0.0">
+<link rel="stylesheet" href="assets/brand.css?v=1.0.0">
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <span>MonoMint Tools</span>
-      </div>
-      <span class="badge">MonoMint Lab · 무료 실무 도구</span>
-    </header>
 
-    <section class="hero">
-      <h1>바쁜 사장님·1인 사업자를 위한<br /><span>10초 AI 실무 도구</span></h1>
-      <p>로그인이나 유료 결제 없이 바로 열어 쓸 수 있습니다. 무료 AI 키를 한 번만 넣어두면 모든 도구에서 자동으로 이어서 작동하고, 키가 없어도 ChatGPT·Claude용 맞춤 질문 복사를 바로 쓸 수 있습니다.</p>
-    </section>
+<div class="glow" aria-hidden="true"></div>
 
-    <div class="status-bar">
-      <div class="status-info">
-        <span id="key-dot" class="status-pill off"></span>
-        <span id="key-status">저장된 무료 AI 키 확인 중...</span>
-      </div>
-      <div id="usage-summary" style="color: var(--mint); font-weight: 600;"></div>
+<header class="mm-top">
+  <div class="mm-top-in">
+    <a class="mm-brand" href="https://monomint-lab.github.io/">
+      <svg class="mm-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9"
+              stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span class="mm-brand-txt">
+        <b>Mono<span>Mint</span></b>
+        <i>LEAKFINDER · 고정비 진단</i>
+      </span>
+    </a>
+    <div class="mm-top-right">
+      <span class="mm-pill">v1.0.0</span>
+      <a class="mm-navlink" href="guide.html">가이드</a>
     </div>
+  </div>
+</header>
 
-    <section class="grid">
-      <a class="card" href="./review_reply.html" onclick="trackTool('review_reply')">
-        <div>
-          <div class="card-top">
-            <span class="card-tag">자영업·매장 운영</span>
-            <span class="card-ver">v1.2</span>
-          </div>
-          <h2>ReviewReply 리뷰 답글</h2>
-          <p>네이버·배민·구글 매장 리뷰를 붙여넣으면 별점과 상황에 맞는 자연스러운 사장님 답글을 3가지 톤으로 바로 만들어 줍니다.</p>
-        </div>
-        <span class="card-cta">리뷰 답글 쓰러 가기 →</span>
-      </a>
+<div class="wrap">
 
-      <a class="card" href="./promo_copy.html" onclick="trackTool('promo_copy')">
-        <div>
-          <div class="card-top">
-            <span class="card-tag">마케팅·홍보</span>
-            <span class="card-ver">v1.2</span>
-          </div>
-          <h2>PromoCopy 홍보 문구</h2>
-          <p>인스타그램, 당근마켓, 블로그, 카카오 채널에 바로 올릴 수 있는 신메뉴·할인·오픈 홍보 문구를 한 번에 뽑아 줍니다.</p>
-        </div>
-        <span class="card-cta">홍보 문구 만들러 가기 →</span>
-      </a>
+  <section class="hero">
+    <p class="eyebrow">by Carpe.diem · 고정비 · 구독 누수 진단</p>
+    <h1 class="mm-h1">매달 새는 돈,<br><em>3분이면 보입니다</em></h1>
+    <p class="lede">
+      구독·통신비·배달·카페·연회비까지 체크하고 금액만 맞추면
+      <b>새는 돈</b>과 <b>1년</b>, <b>5년·10년 기회비용</b>이 바로 나옵니다.
+      로그인도 서버도 없이 이 브라우저에서만 계산합니다.
+    </p>
+    <ul class="hero-facts">
+      <li>설치·회원가입 없음</li>
+      <li>입력값은 기기의 브라우저에만</li>
+      <li>요금은 2026년 12월 기준</li>
+    </ul>
+  </section>
 
-      <a class="card" href="./quote_mate.html" onclick="trackTool('quote_mate')">
-        <div>
-          <div class="card-top">
-            <span class="card-tag">프리랜서·1인 기업</span>
-            <span class="card-ver">v1.1</span>
+  <main>
+
+    <!-- ===================== 입력 ===================== -->
+    <section class="panel" aria-labelledby="inputTitle">
+      <div class="panel-head">
+        <h2 id="inputTitle">내 고정비 체크</h2>
+        <button class="link-btn" id="resetBtn" type="button">기본값으로</button>
+      </div>
+      <p class="panel-sub">
+        실제 청구서의 금액을 넣을수록 정확합니다. <b>월 요금·횟수</b>를 고치면 결과가 즉시 바뀝니다.
+        계산에 넣지 않을 항목은 왼쪽 스위치를 끄면 됩니다.
+      </p>
+
+      <section class="cat" data-cat="ott" aria-labelledby="cat-ott">
+  <div class="cat-head">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 8.4l5.2 2.6L10 13.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 20.5h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <h3 id="cat-ott">OTT·구독</h3>
+    <span class="cat-sum" data-role="cat-sum">0원</span>
+  </div>
+  <ul class="items">
+    <li class="item" data-id="netflix" data-type="money" data-def="13500" data-unit="0" data-act-mode="fix" data-act-to="7000" data-act-label="광고형으로 변경">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="true" aria-label="넷플릭스 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-netflix">넷플릭스</b>
+          <i>스탠다드 13,500원 · 광고형은 7,000원</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">13,500</b><i>원</i></span>
+      </div>
+      <div class="item-body">
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="13,500" data-role="num" aria-label="넷플릭스 월 요금">
+            <span>원</span>
           </div>
-          <h2>QuoteMate 견적·응대</h2>
-          <p>프로젝트 금액만 넣으면 정중한 견적 안내문, 무리한 수정 요청 거절, 입금·일정 확인 메시지까지 깔끔하게 정리해 줍니다.</p>
         </div>
-        <span class="card-cta">견적 문구 작성하기 →</span>
-      </a>
+        <input class="range" type="range" min="0" max="30000" step="500" value="13500" data-role="range" aria-label="넷플릭스 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>광고형으로 변경</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+    <li class="item" data-id="youtube" data-type="money" data-def="14900" data-unit="0" data-act-mode="fix" data-act-to="8500" data-act-label="프리미엄 라이트로 변경">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="true" aria-label="유튜브 프리미엄 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-youtube">유튜브 프리미엄</b>
+          <i>개인 14,900원 · 라이트 8,500원</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">14,900</b><i>원</i></span>
+      </div>
+      <div class="item-body">
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="14,900" data-role="num" aria-label="유튜브 프리미엄 월 요금">
+            <span>원</span>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="30000" step="100" value="14900" data-role="range" aria-label="유튜브 프리미엄 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>프리미엄 라이트로 변경</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+    <li class="item" data-id="tving" data-type="money" data-def="13500" data-unit="0" data-act-mode="fix" data-act-to="5500" data-act-label="광고형으로 변경">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="false" aria-label="티빙 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-tving">티빙</b>
+          <i>스탠다드 13,500원 · 광고형 5,500원</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">13,500</b><i>원</i></span>
+      </div>
+      <div class="item-body" hidden>
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="13,500" data-role="num" aria-label="티빙 월 요금">
+            <span>원</span>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="30000" step="500" value="13500" data-role="range" aria-label="티빙 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>광고형으로 변경</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+    <li class="item" data-id="wave" data-type="money" data-def="10900" data-unit="0" data-act-mode="fix" data-act-to="7900" data-act-label="베이직으로 변경">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="false" aria-label="웨이브 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-wave">웨이브</b>
+          <i>스탠다드 10,900원 · 베이직 7,900원</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">10,900</b><i>원</i></span>
+      </div>
+      <div class="item-body" hidden>
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="10,900" data-role="num" aria-label="웨이브 월 요금">
+            <span>원</span>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="30000" step="100" value="10900" data-role="range" aria-label="웨이브 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>베이직으로 변경</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+    <li class="item" data-id="disney" data-type="money" data-def="11500" data-unit="0" data-act-mode="cancel" data-act-label="해지">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="false" aria-label="디즈니+ 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-disney">디즈니+</b>
+          <i>스탠다드 11,500원</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">11,500</b><i>원</i></span>
+      </div>
+      <div class="item-body" hidden>
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="11,500" data-role="num" aria-label="디즈니+ 월 요금">
+            <span>원</span>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="30000" step="100" value="11500" data-role="range" aria-label="디즈니+ 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>해지</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+    <li class="item" data-id="watcha" data-type="money" data-def="12900" data-unit="0" data-act-mode="cancel" data-act-label="해지">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="false" aria-label="왓챠 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-watcha">왓챠</b>
+          <i>프리미엄 12,900원</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">12,900</b><i>원</i></span>
+      </div>
+      <div class="item-body" hidden>
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="12,900" data-role="num" aria-label="왓챠 월 요금">
+            <span>원</span>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="30000" step="100" value="12900" data-role="range" aria-label="왓챠 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>해지</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+    <li class="item" data-id="aiapp" data-type="money" data-def="29000" data-unit="0" data-act-mode="cancel" data-act-label="무료 모델로 전환">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="false" aria-label="AI 구독 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-aiapp">AI 구독</b>
+          <i>ChatGPT Plus 등 월 29,000원</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">29,000</b><i>원</i></span>
+      </div>
+      <div class="item-body" hidden>
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="29,000" data-role="num" aria-label="AI 구독 월 요금">
+            <span>원</span>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="60000" step="1000" value="29000" data-role="range" aria-label="AI 구독 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>무료 모델로 전환</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+  </ul>
+</section>
+<section class="cat" data-cat="tel" aria-labelledby="cat-tel">
+  <div class="cat-head">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 18.4h3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <h3 id="cat-tel">통신·인터넷</h3>
+    <span class="cat-sum" data-role="cat-sum">0원</span>
+  </div>
+  <ul class="items">
+    <li class="item" data-id="mobile" data-type="money" data-def="55000" data-unit="0" data-act-mode="fix" data-act-to="32700" data-act-label="알뜰폰 평균 요금으로 전환">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="true" aria-label="휴대폰 요금 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-mobile">휴대폰 요금</b>
+          <i>5G 요금제 기준 · 알뜰폰 평균 32,700원</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">55,000</b><i>원</i></span>
+      </div>
+      <div class="item-body">
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="55,000" data-role="num" aria-label="휴대폰 요금 월 요금">
+            <span>원</span>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="150000" step="1000" value="55000" data-role="range" aria-label="휴대폰 요금 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>알뜰폰 평균 요금으로 전환</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+    <li class="item" data-id="internet" data-type="money" data-def="30000" data-unit="0" data-act-mode="fix" data-act-to="22000" data-act-label="재약정·하향 (가정)">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="true" aria-label="인터넷 + TV 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-internet">인터넷 + TV</b>
+          <i>결합 상품 · 약정 만료 후 인상</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">30,000</b><i>원</i></span>
+      </div>
+      <div class="item-body">
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="30,000" data-role="num" aria-label="인터넷 + TV 월 요금">
+            <span>원</span>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="80000" step="1000" value="30000" data-role="range" aria-label="인터넷 + TV 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>재약정·하향 (가정)</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+    <li class="item" data-id="addon" data-type="money" data-def="5500" data-unit="0" data-act-mode="cancel" data-act-label="해지">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="false" aria-label="부가서비스 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-addon">부가서비스</b>
+          <i>컬러링·안심보험 등</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">5,500</b><i>원</i></span>
+      </div>
+      <div class="item-body" hidden>
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="5,500" data-role="num" aria-label="부가서비스 월 요금">
+            <span>원</span>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="30000" step="500" value="5500" data-role="range" aria-label="부가서비스 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>해지</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+    <li class="item" data-id="watch" data-type="money" data-def="11000" data-unit="0" data-act-mode="cancel" data-act-label="해지">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="false" aria-label="워치·태블릿 회선 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-watch">워치·태블릿 회선</b>
+          <i>추가 회선 요금</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">11,000</b><i>원</i></span>
+      </div>
+      <div class="item-body" hidden>
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="11,000" data-role="num" aria-label="워치·태블릿 회선 월 요금">
+            <span>원</span>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="30000" step="500" value="11000" data-role="range" aria-label="워치·태블릿 회선 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>해지</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+  </ul>
+</section>
+<section class="cat" data-cat="habit" aria-labelledby="cat-habit">
+  <div class="cat-head">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h11.5v4.2a4.6 4.6 0 0 1-4.6 4.6H9.6A4.6 4.6 0 0 1 5 12.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16.5 9.6h1.6a2.3 2.3 0 0 1 0 4.6h-1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 20.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <h3 id="cat-habit">배달·카페</h3>
+    <span class="cat-sum" data-role="cat-sum">0원</span>
+  </div>
+  <ul class="items">
+    <li class="item" data-id="delivery" data-type="count" data-def="6" data-unit="18000" data-act-mode="count" data-act-to="4" data-act-label="월 4회로 줄이기">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="true" aria-label="배달음식 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-delivery">배달음식</b>
+          <i>회당 18,000원 (배달비 포함)</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">108,000</b><i>원</i></span>
+      </div>
+      <div class="item-body">
+        <div class="amount-row">
+          <div class="num-field num-field--count">
+            <input type="text" inputmode="numeric" value="6" data-role="num" aria-label="배달음식 월 횟수">
+            <span>회</span>
+          </div>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="배달음식 한 번 줄이기">−</button>
+            <button type="button" data-step="1" aria-label="배달음식 한 번 늘리기">+</button>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="30" step="1" value="6" data-role="range" aria-label="배달음식 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>월 4회로 줄이기</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+    <li class="item" data-id="cafe" data-type="count" data-def="10" data-unit="4500" data-act-mode="count" data-act-to="8" data-act-label="월 8잔으로 줄이기">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="true" aria-label="카페 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-cafe">카페</b>
+          <i>잔당 4,500원</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">45,000</b><i>원</i></span>
+      </div>
+      <div class="item-body">
+        <div class="amount-row">
+          <div class="num-field num-field--count">
+            <input type="text" inputmode="numeric" value="10" data-role="num" aria-label="카페 월 횟수">
+            <span>회</span>
+          </div>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="카페 한 번 줄이기">−</button>
+            <button type="button" data-step="1" aria-label="카페 한 번 늘리기">+</button>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="60" step="1" value="10" data-role="range" aria-label="카페 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>월 8잔으로 줄이기</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+    <li class="item" data-id="snack" data-type="count" data-def="4" data-unit="9000" data-act-mode="count" data-act-to="2" data-act-label="월 2회로 줄이기">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="false" aria-label="편의점·야식 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-snack">편의점·야식</b>
+          <i>회당 9,000원</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">36,000</b><i>원</i></span>
+      </div>
+      <div class="item-body" hidden>
+        <div class="amount-row">
+          <div class="num-field num-field--count">
+            <input type="text" inputmode="numeric" value="4" data-role="num" aria-label="편의점·야식 월 횟수">
+            <span>회</span>
+          </div>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="편의점·야식 한 번 줄이기">−</button>
+            <button type="button" data-step="1" aria-label="편의점·야식 한 번 늘리기">+</button>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="30" step="1" value="4" data-role="range" aria-label="편의점·야식 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>월 2회로 줄이기</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+  </ul>
+</section>
+<section class="cat" data-cat="fixed" aria-labelledby="cat-fixed">
+  <div class="cat-head">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 10h19" stroke="currentColor" stroke-width="1.7"/><path d="M6 14.6h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <h3 id="cat-fixed">카드·보험·멤버십</h3>
+    <span class="cat-sum" data-role="cat-sum">0원</span>
+  </div>
+  <ul class="items">
+    <li class="item" data-id="cardfee" data-type="annual" data-def="20000" data-unit="0" data-act-mode="cancel" data-act-label="연회비 없는 카드로 정리">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="false" aria-label="카드 연회비 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-cardfee">카드 연회비</b>
+          <i>연회비 · 월 환산으로 계산</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">1,667</b><i>원</i></span>
+      </div>
+      <div class="item-body" hidden>
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="20,000" data-role="num" aria-label="카드 연회비 연회비">
+            <span>원</span>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="300000" step="1000" value="20000" data-role="range" aria-label="카드 연회비 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>연회비 없는 카드로 정리</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+    <li class="item" data-id="carins" data-type="money" data-def="68000" data-unit="0" data-act-mode="pct" data-act-pct="10" data-act-label="연납·마일리지 특약 (−10% 가정)">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="false" aria-label="자동차보험 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-carins">자동차보험</b>
+          <i>월 납입 기준</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">68,000</b><i>원</i></span>
+      </div>
+      <div class="item-body" hidden>
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="68,000" data-role="num" aria-label="자동차보험 월 요금">
+            <span>원</span>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="200000" step="1000" value="68000" data-role="range" aria-label="자동차보험 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>연납·마일리지 특약 (−10% 가정)</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+    <li class="item" data-id="healthins" data-type="money" data-def="32000" data-unit="0" data-act-mode="pct" data-act-pct="15" data-act-label="중복 보장 정리 (−15% 가정)">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="false" aria-label="실손보험 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-healthins">실손보험</b>
+          <i>월 납입 기준</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">32,000</b><i>원</i></span>
+      </div>
+      <div class="item-body" hidden>
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="32,000" data-role="num" aria-label="실손보험 월 요금">
+            <span>원</span>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="100000" step="1000" value="32000" data-role="range" aria-label="실손보험 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>중복 보장 정리 (−15% 가정)</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+    <li class="item" data-id="coupang" data-type="money" data-def="7890" data-unit="0" data-act-mode="cancel" data-act-label="해지">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="true" aria-label="쿠팡 와우 멤버십 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-coupang">쿠팡 와우 멤버십</b>
+          <i>월 7,890원 · 쿠팡플레이 포함</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">7,890</b><i>원</i></span>
+      </div>
+      <div class="item-body">
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="7,890" data-role="num" aria-label="쿠팡 와우 멤버십 월 요금">
+            <span>원</span>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="20000" step="10" value="7890" data-role="range" aria-label="쿠팡 와우 멤버십 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>해지</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+    <li class="item" data-id="naver" data-type="money" data-def="4900" data-unit="0" data-act-mode="fix" data-act-to="3900" data-act-label="연간 결제로 변경">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="true" aria-label="네이버 멤버십 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-naver">네이버 멤버십</b>
+          <i>월 4,900원 · 연간 결제 3,900원</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">4,900</b><i>원</i></span>
+      </div>
+      <div class="item-body">
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="4,900" data-role="num" aria-label="네이버 멤버십 월 요금">
+            <span>원</span>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="20000" step="100" value="4900" data-role="range" aria-label="네이버 멤버십 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>연간 결제로 변경</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+    <li class="item" data-id="gym" data-type="money" data-def="45000" data-unit="0" data-act-mode="cancel" data-act-label="해지">
+      <div class="item-main">
+        <button class="tgl" type="button" role="switch" aria-checked="false" aria-label="헬스·운동 구독 포함" data-act="toggle"><i aria-hidden="true"></i></button>
+        <span class="item-txt">
+          <b id="nm-gym">헬스·운동 구독</b>
+          <i>월 이용권 기준</i>
+        </span>
+        <span class="item-amt"><b data-role="amt">45,000</b><i>원</i></span>
+      </div>
+      <div class="item-body" hidden>
+        <div class="amount-row">
+          <div class="num-field">
+            <input type="text" inputmode="numeric" value="45,000" data-role="num" aria-label="헬스·운동 구독 월 요금">
+            <span>원</span>
+          </div>
+        </div>
+        <input class="range" type="range" min="0" max="200000" step="1000" value="45000" data-role="range" aria-label="헬스·운동 구독 조절">
+        <button class="act-btn" type="button" aria-pressed="false" data-act="action">
+          <span>해지</span><b data-role="save">−0원</b>
+        </button>
+      </div>
+    </li>
+  </ul>
+</section>
     </section>
 
-    <section class="guide-box">
-      <h3>처음 쓰실 때 3가지 안내</h3>
-      <ul class="guide-list">
-        <li><strong>1. 한 번만 설정하면 공통 적용:</strong> 3개 도구 중 아무 곳에서나 무료 AI 키를 저장하면 이 브라우저의 다른 도구에도 자동으로 연결됩니다.</li>
-        <li><strong>2. 키가 없어도 바로 사용:</strong> 각 도구 안의 'ChatGPT/Claude용 질문 복사' 버튼을 누르면 무료 웹 채팅에 붙여넣기만 해서 결과를 얻을 수 있습니다.</li>
-        <li><strong>3. 개인정보 보호:</strong> 입력한 매장 정보와 API 키는 외부 서버에 저장되지 않고 내 브라우저 안에만 보관됩니다.</li>
+    <!-- ===================== 결과 ===================== -->
+    <section class="result" id="result" aria-labelledby="resultTitle">
+      <div class="result-top">
+        <h2 class="result-kicker" id="resultTitle">한 달 새는 돈</h2>
+        <span class="diag" id="diagBadge" data-level="mid">계산 중</span>
+      </div>
+      <p class="result-big"><b id="monthLeak">0</b><span>원</span></p>
+      <p class="result-cap" id="resultCap">월 고정비를 계산하고 있습니다.</p>
+
+      <ul class="stats">
+        <li>
+          <span class="stat-k">1년이면</span>
+          <span class="stat-v" id="statYear">0<small>원</small></span>
+          <span class="stat-m" id="statYearM">월 × 12</span>
+        </li>
+        <li>
+          <span class="stat-k">5년 · 7% 복리</span>
+          <span class="stat-v" id="stat5">0<small>원</small></span>
+          <span class="stat-m" id="stat5M">원금 0원</span>
+        </li>
+        <li>
+          <span class="stat-k">10년 · 7% 복리</span>
+          <span class="stat-v" id="stat10">0<small>원</small></span>
+          <span class="stat-m" id="stat10M">연 7% 복리 가정</span>
+        </li>
+      </ul>
+
+      <div class="chart-block">
+        <div class="chart-head">
+          <h3>매달 그 돈을 모으면</h3>
+          <span>연 7% 복리 가정</span>
+        </div>
+        <ul class="chart-legend">
+          <li><i aria-hidden="true"></i>7% 복리</li>
+          <li class="plain"><i aria-hidden="true"></i>그냥 모으기</li>
+        </ul>
+        <div class="chart">
+          <svg id="growthChart" viewBox="0 0 320 132" role="img"
+               aria-label="매달 새는 돈을 7% 복리로 모았을 때의 10년 성장 곡선과 단순 적립 비교"></svg>
+        </div>
+      </div>
+
+      <ul class="bars" aria-label="항목별 새는 돈">
+        <li class="bar-row" data-bar="ott">
+          <span class="bar-name">OTT·구독</span>
+          <span class="bar-track"><i class="bar-now"></i><i class="bar-save"></i></span>
+          <span class="bar-val">0<i>원</i></span>
+        </li>
+        <li class="bar-row" data-bar="tel">
+          <span class="bar-name">통신·인터넷</span>
+          <span class="bar-track"><i class="bar-now"></i><i class="bar-save"></i></span>
+          <span class="bar-val">0<i>원</i></span>
+        </li>
+        <li class="bar-row" data-bar="habit">
+          <span class="bar-name">배달·카페</span>
+          <span class="bar-track"><i class="bar-now"></i><i class="bar-save"></i></span>
+          <span class="bar-val">0<i>원</i></span>
+        </li>
+        <li class="bar-row" data-bar="fixed">
+          <span class="bar-name">카드·보험</span>
+          <span class="bar-track"><i class="bar-now"></i><i class="bar-save"></i></span>
+          <span class="bar-val">0<i>원</i></span>
+        </li>
+      </ul>
+      <p class="bars-note"><i aria-hidden="true"></i>지금 고정비 <i class="mint" aria-hidden="true"></i>줄일 수 있는 돈</p>
+
+      <p class="diag-text" id="diagText">항목을 하나 켜면 바로 계산합니다.</p>
+
+      <div class="share-row" role="group" aria-label="결과 내보내기">
+        <button class="mm-btn" id="copyBtn" type="button">결과 링크 복사</button>
+        <button class="mm-btn mm-btn--ghost" id="imageBtn" type="button">이미지 저장</button>
+        <button class="mm-btn mm-btn--ghost" id="copyTextBtn" type="button">결과 텍스트</button>
+      </div>
+      <p class="share-note">
+        링크에는 <b>체크한 항목과 금액만</b> 담깁니다(주소 뒤 <code>#s=</code>). 서버에 저장하지 않으므로
+        링크를 받은 사람도 자기 브라우저에서 같은 조건으로 열어 볼 수 있습니다.
+      </p>
+    </section>
+
+    <!-- ===================== 실행 플랜 ===================== -->
+    <section class="panel" aria-labelledby="planTitle">
+      <div class="panel-head">
+        <h2 id="planTitle">실행 플랜</h2>
+        <span class="panel-note">줄이기·해지를 고른 항목</span>
+      </div>
+      <p class="panel-sub">
+        고른 항목만큼 월 <b id="chosenMonth">0</b>원이 줄고, 남는 고정비는 <b id="afterNow">0</b>원입니다
+        (연 <b id="chosenYear">0</b>원).
+      </p>
+      <ul class="plan-list" id="planList"></ul>
+      <p class="plan-total" id="planTotal">실행하면 월 <b>0원</b> · 연 <b>0원</b></p>
+    </section>
+
+    <!-- ===================== 체크리스트 ===================== -->
+    <section class="panel" aria-labelledby="checkTitle">
+      <div class="panel-head">
+        <h2 id="checkTitle">해지 전 3분 체크</h2>
+        <span class="panel-note">누르면 체크로 남습니다</span>
+      </div>
+      <p class="panel-sub">해지·변경 전에 이 다섯 가지만 확인하면 대부분의 손실을 피할 수 있습니다.</p>
+      <ul class="check-list">
+        <li>
+          <label>
+            <input type="checkbox">
+            <span><b>남은 이용권·잔여 결제 확인</b>연간 결제는 남은 기간의 일할 환불 규정이 서비스마다 다릅니다.</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox">
+            <span><b>가족·지인과 공유 중인 계정인지</b>내가 해지하면 같이 쓰던 사람도 끊깁니다. 먼저 알리고 대안을 정하세요.</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox">
+            <span><b>앱스토어 자동 결제도 함께 정리</b>앱에서 결제했다면 서비스 해지와 별개로 스토어 구독을 꺼야 합니다.</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox">
+            <span><b>통신은 약정·위약금부터</b>약정이 남아 있으면 번호이동 전에 위약금과 할인 반환금을 계산해 보세요.</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox">
+            <span><b>보험은 해지보다 점검</b>중복 보장을 정리하거나 납입 주기를 바꾸는 편이 낫습니다. 해지는 마지막 선택입니다.</span>
+          </label>
+        </li>
       </ul>
     </section>
-  </div>
 
-  <footer>
-    Made by <strong>MonoMint Lab</strong> · <a href="https://monomint-lab.github.io/Monomint.Web-Arcade/" target="_blank" rel="noopener">MonoMint Web Arcade 보기</a>
+    <!-- ===================== 읽을거리 ===================== -->
+    <section class="panel" aria-labelledby="whyTitle">
+      <div class="panel-head">
+        <h2 id="whyTitle">고정비는 왜 새는가</h2>
+      </div>
+      <p class="panel-sub">
+        고정비는 <b>한 번 정하면 다시 보지 않는 돈</b>입니다. 구독은 자동 갱신되고, 통신 요금제는 할인이 끝나면
+        조용히 오르고, 배달·카페는 한 번씩이라 세어 본 적이 없습니다. 그래서 총액은 늘 알지만
+        <b>어디서 새는지는 모릅니다</b>. 이 도구는 그 목록을 한 화면에 펼쳐 월·연·장기 금액으로 바꿔 보여줍니다.
+      </p>
+      <p class="panel-sub">
+        요금 인상과 할인 종료 구조, 실제 절약 사례 세 가지, 자주 묻는 질문 여섯 개는
+        <a href="guide.html" style="color:#9fe9d9;text-decoration:underline">고정비 절약 가이드</a>에 정리해 두었습니다.
+      </p>
+      <div class="share-row" style="margin-top:12px">
+        <a class="mm-btn mm-btn--ghost" href="guide.html">가이드 읽기</a>
+      </div>
+    </section>
+
+    <!-- ===================== 계산 기준 ===================== -->
+    <section class="panel" aria-labelledby="basisTitle">
+      <div class="panel-head">
+        <h2 id="basisTitle">계산 기준</h2>
+      </div>
+      <ul class="basis" style="margin:10px 0 0;padding-left:18px;color:#a8b3b0;font-size:12.5px;line-height:1.75">
+        <li><b>월 새는 돈</b> = 체크한 항목에서 줄일 수 있는 금액의 합(월). 실제로 고른 항목만 '실행 플랜'에 더합니다.</li>
+        <li><b>기회비용</b> = 월 새는 돈을 매달 적립하고 <b>연 7%</b>로 월 복리 운용했다고 가정한 미래가치. 투자 권유가 아니라 비교용 가정입니다.</li>
+        <li><b>요금 기본값</b> = 2026년 12월 각 서비스 공시·보도 기준(넷플릭스 7,000·13,500·17,000원, 티빙 5,500·13,500원, 유튜브 프리미엄 14,900원, 쿠팡 와우 7,890원, 네이버 멤버십 4,900원 등). 요금은 자주 바뀌니 청구서 금액으로 고쳐 쓰세요.</li>
+        <li><b>알뜰폰 평균 32,700원</b> = 디지털미래연구소 '2026 통신요금지도'의 후불 요금제 정상가 평균(이통3사 49,100원).</li>
+        <li><b>가정 표시가 붙은 항목</b>(재약정 −8,000원, 자동차보험 −10%, 실손 −15%)은 개인 조건에 따라 달라지는 <b>가정값</b>입니다. 실제 견적과 다를 수 있습니다.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="mm-foot">
+    <p class="mm-foot-line"><b>MonoMint</b> by Carpe.diem — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음</p>
+    <p class="mm-foot-note">입력한 금액은 이 기기의 브라우저에만 저장됩니다. 광고·제휴 링크로 수익을 받지 않습니다.</p>
+    <p class="mm-foot-links">
+      <a href="guide.html">가이드</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://monomint-lab.github.io/">MonoMint 허브</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://monomint-lab.github.io/Monomint.Web-Arcade/">도구 모음</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/Monomint-Lab/Monomint.Tools" target="_blank" rel="noopener">GitHub</a>
+    </p>
   </footer>
 
-  <script>
-    function trackTool(toolName) {
-      if (typeof gtag === 'function') {
-        gtag('event', 'tool_open', { tool_name: toolName });
-      }
-    }
+</div>
 
-    (function initStatus() {
-      const gemini = localStorage.getItem('monomint_gemini_key') || '';
-      const groq = localStorage.getItem('monomint_groq_key') || '';
-      const openrouter = localStorage.getItem('monomint_openrouter_key') || '';
-      const active = [];
-      if (gemini) active.push('Gemini');
-      if (groq) active.push('Groq');
-      if (openrouter) active.push('OpenRouter');
+<div class="mm-dock" role="group" aria-label="결과 요약과 공유">
+  <span class="dock-num"><span>월 새는 돈</span><b id="dockLeak">0원</b></span>
+  <button class="mm-btn" id="dockShare" type="button">결과 공유</button>
+</div>
 
-      const dot = document.getElementById('key-dot');
-      const status = document.getElementById('key-status');
-      if (active.length > 0) {
-        dot.classList.remove('off');
-        status.textContent = '연결된 무료 AI: ' + active.join(', ');
-      } else {
-        dot.classList.add('off');
-        status.textContent = '저장된 AI 키 없음 (각 도구에서 1회 입력 또는 질문 복사 사용 가능)';
-      }
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" id="ariaSummary" aria-live="polite"></p>
 
-      const total =
-        (parseInt(localStorage.getItem('monomint_review_count') || '0', 10) || 0) +
-        (parseInt(localStorage.getItem('monomint_promo_count') || '0', 10) || 0) +
-        (parseInt(localStorage.getItem('monomint_quote_count') || '0', 10) || 0);
-      const summary = document.getElementById('usage-summary');
-      if (total > 0) {
-        summary.textContent = '내 브라우저 누적 생성 ' + total + '회';
-      }
-    })();
-  </script>
+<noscript>
+  <p class="noscript" style="margin:16px 18px">
+    이 도구는 브라우저에서 바로 계산합니다. JavaScript를 켜면 결과가 표시됩니다.
+    계산 기준과 절약 사례는 <a href="guide.html" style="color:#ffcfc8">가이드</a>에서 읽을 수 있습니다.
+  </p>
+</noscript>
+
+<script src="app.js?v=1.0.0"></script>
 </body>
 </html>

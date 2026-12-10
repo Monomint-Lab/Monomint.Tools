@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="description" content="구독·통신비·배달·카페·연회비가 새는 3가지 구조와 실제 금액 계산 사례 3가지, 지금 조합과 바꾼 조합 비교표, 해지 전 체크리스트, 자주 묻는 질문 6개. 2026년 12월 요금 기준.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="고정비·구독 절약 가이드 — 새는 돈을 찾는 5단계 · MonoMint">
+<meta property="og:description" content="요금 인상과 할인 종료, 자동 갱신, 번들 중복. 2026년 12월 실제 요금으로 계산한 절약 사례 3가지와 FAQ 6문항.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Tools/guide.html">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="고정비·구독 절약 가이드 · MonoMint">
+<meta name="twitter:description" content="새는 돈의 3가지 구조와 실제 금액 계산 사례, 해지 전 체크리스트, FAQ 6문항.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+<title>고정비·구독 절약 가이드 — 새는 돈을 찾는 5단계 · MonoMint</title>
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Tools/guide.html">
+<!-- Structured data: the calculator + the FAQ section below. Each question and
+     answer here is the same text as the visible FAQ in section 06. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://monomint-lab.github.io/Monomint.Tools/#app",
+      "name": "LeakFinder 고정비·구독 누수 진단기",
+      "url": "https://monomint-lab.github.io/Monomint.Tools/",
+      "description": "구독·통신비·배달·카페 지출·카드 연회비·보험·멤버십을 체크해 월 새는 돈과 1년, 5년·10년 연 7% 복리 기회비용을 계산하는 무료 도구.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any web browser (mobile or desktop)",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "MonoMint", "url": "https://monomint-lab.github.io/" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://monomint-lab.github.io/Monomint.Tools/guide.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "구독을 해지하면 위약금이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "월 구독은 대부분 위약금 없이 다음 결제일부터 끝납니다. 다만 연간 결제는 남은 기간의 환불 규정이 서비스마다 다르고, 통신·인터넷·렌탈은 약정이 남아 있으면 위약금이나 할인 반환금이 붙습니다. 해지 전에 약정 종료일과 환불 기준을 먼저 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "알뜰폰으로 바꾸면 통화 품질이 떨어지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "알뜰폰은 SKT·KT·LG U+의 망을 빌려 쓰기 때문에 같은 망이면 기지국과 커버리지가 같습니다. 다른 점은 데이터 제공량, 소진 후 속도, 부가 혜택입니다. 2026년 11월 조사에서 알뜰폰 후불 요금제 평균은 32,700원으로 이통3사 평균 49,100원보다 약 33% 낮았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "광고형 요금제는 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "화질과 동시 시청 수는 같은 경우가 많고 대신 광고가 붙습니다. 넷플릭스는 광고형 스탠다드 7,000원과 스탠다드 13,500원으로 6,500원 차이고, 티빙은 광고형 5,500원과 스탠다드 13,500원으로 8,000원 차이입니다. 광고를 참기 어렵거나 다운로드·추가 회원이 필요하면 차액만큼 값어치가 있는지 따져보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연간 결제는 항상 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한 해 내내 쓸 것이 확실할 때만 유리합니다. 네이버 멤버십은 월 4,900원이고 연간 결제하면 월 3,900원으로, 1년에 12,000원 차이입니다. 중간에 해지하면 환불이 안 되거나 일할 계산이 되지 않는 경우가 있으니 3개월 안에 그만둘 가능성이 있다면 월 결제가 낫습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "카드 연회비는 어떻게 본전을 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연회비를 실제로 받는 혜택으로 나누면 됩니다. 연회비 15,000원 카드에서 1% 적립을 받는다면 150만원을 써야 본전입니다. 전월 실적 조건(예: 40만원)을 채우지 못하면 혜택이 0이 될 수 있으니, 지난달 명세서에서 실제 받은 할인·적립액을 확인하는 편이 정확합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "7% 복리 가정은 무슨 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "매달 아낀 돈을 연 7%로 운용했다고 가정한 비교값입니다. 실제 수익률은 보장되지 않고 물가 상승률과 세금도 반영하지 않았습니다. 투자 권유가 아니라 지금 아끼지 않으면 얼마를 포기하는지를 보여주는 기준입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google Analytics 4 (G-SLP33NQ8TS): page views and coarse events only. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=1.0.0">
+<link rel="apple-touch-icon" href="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-192.png">
+<link rel="stylesheet" href="style.css?v=1.0.0">
+<link rel="stylesheet" href="assets/brand.css?v=1.0.0">
+</head>
+<body>
+
+<div class="glow" aria-hidden="true"></div>
+
+<header class="mm-top">
+  <div class="mm-top-in">
+    <a class="mm-brand" href="https://monomint-lab.github.io/">
+      <svg class="mm-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9"
+              stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span class="mm-brand-txt">
+        <b>Mono<span>Mint</span></b>
+        <i>LEAKFINDER · 가이드</i>
+      </span>
+    </a>
+    <div class="mm-top-right">
+      <span class="mm-pill">v1.0.0</span>
+      <a class="mm-navlink mm-navlink--mint" href="./">진단기</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<article class="doc">
+
+  <p class="eyebrow">by Carpe.diem · 2026년 12월 기준</p>
+  <h1 class="mm-h1">고정비는 왜<br>새는가</h1>
+  <p class="lede">
+    고정비는 한 번 정하면 다시 보지 않는 돈입니다. 구독은 자동으로 갱신되고, 통신 할인은 조용히 끝나고,
+    배달·카페는 한 번씩이라 세어 본 적이 없습니다. 이 글은 2026년 12월에 확인한 실제 요금으로
+    <b>어디서 얼마가 새는지</b> 계산해 보고, 해지 전에 확인할 것과 자주 하는 질문을 정리했습니다.
+  </p>
+
+  <div class="cta-box">
+    <p>내 금액으로 3분 만에 확인하려면</p>
+    <a class="mm-btn" href="./">고정비 누수 진단하기</a>
+  </div>
+
+  <h2><span class="num">01</span>고정비가 새는 3가지 구조</h2>
+  <p>
+    고정비가 늘어나는 이유는 씀씀이가 아니라 <b>구조</b>입니다. 세 가지가 겹치면 같은 생활을 하고도
+    매달 몇만 원이 더 나갑니다.
+  </p>
+  <h3>① 자동 갱신 — 해지하지 않으면 계속 나간다</h3>
+  <p>
+    구독은 무료 체험 기간이 끝나는 날 결제로 넘어갑니다. 안 본 달에도 결제는 그대로입니다.
+    넷플릭스·유튜브 프리미엄·티빙처럼 매달 결제하는 서비스는 <b>해지 버튼을 누르는 순간</b>이
+    유일한 지출 중단 시점입니다. "이번 달만 더 보자"가 12개월이 되면 스탠다드 기준 13,500원 × 12 =
+    <b>162,000원</b>입니다.
+  </p>
+  <h3>② 할인 종료 — 요금은 조용히 오른다</h3>
+  <p>
+    통신·인터넷은 가입 할인과 약정 할인이 끝나는 시점에 청구서가 올라갑니다. 알뜰폰도 예외가 아닙니다.
+    2026년 11월 디지털미래연구소 조사에서 국내 알뜰폰 후불 요금제 가운데 <b>할인 기간이 명시된 상품의 52%가
+    7개월 안에 할인을 끝냈고</b>, 할인이 끝난 뒤 월 납부액은 평균 <b>2.4배</b>로 뛰었습니다.
+    가입 화면의 첫 달 요금만 보고 고르면 1년 뒤 청구서가 다를 수 있습니다.
+  </p>
+  <h3>③ 번들 중복 — 같은 콘텐츠에 두 번 낸다</h3>
+  <p>
+    티빙과 웨이브를 각각 결제하면서 두 서비스를 묶은 더블 이용권을 쓰지 않거나, 쿠팡 와우 멤버십에
+    딸려 오는 쿠팡플레이를 따로 결제하는 식입니다. 카드 연회비도 마찬가지입니다. 혜택을 다 쓰지 못하면
+    연회비만 남습니다.
+  </p>
+
+  <h2><span class="num">02</span>실제 금액으로 계산한 절약 사례 3가지</h2>
+
+  <div class="case">
+    <h3>사례 1 · OTT 세 개를 따로 결제 → 묶음 + 광고형</h3>
+    <p>
+      넷플릭스 스탠다드 13,500원, 티빙 스탠다드 13,500원, 웨이브 스탠다드 10,900원을 각각 결제하면
+      월 37,900원입니다. 티빙과 웨이브를 <b>더블 스탠다드 15,000원</b>으로 묶으면 같은 화질의 두 서비스를
+      24,400원에서 15,000원으로 낮출 수 있습니다.
+    </p>
+    <p class="calc">
+      지금 13,500 + 13,500 + 10,900 = <b>37,900원</b><br>
+      묶음 15,000 + 넷플릭스 13,500 = <b>28,500원</b> → 월 9,400원 · 연 <b>112,800원</b> 절약<br>
+      넷플릭스까지 광고형(7,000원)으로 바꾸면 <b>22,000원</b> → 월 15,900원 · 연 <b>190,800원</b> 절약
+    </p>
+    <p>
+      화질과 동시 시청이 그대로라면 묶음만으로도 충분합니다. 광고형은 화질이 같고 광고가 붙는 대신
+      넷플릭스 기준 월 6,500원, 티빙 기준 월 8,000원이 싸집니다.
+    </p>
+  </div>
+
+  <div class="case">
+    <h3>사례 2 · 통신비 → 알뜰폰, 24개월로 계산해야 정확하다</h3>
+    <p>
+      2026년 11월 조사에서 알뜰폰 후불 요금제의 정상가 평균은 <b>32,700원</b>, 이통3사는 <b>49,100원</b>으로
+      알뜰폰이 약 <b>33%</b> 낮았습니다. 단순히 평균끼리 빼면 월 16,400원, 연 196,800원입니다.
+    </p>
+    <p class="calc">
+      할인가 14,900원이 6개월 뒤 정상가 35,750원으로 오르는 요금제라면<br>
+      6개월 × 14,900 + 18개월 × 35,750 = 732,900원 → 24개월 평균 <b>월 30,538원</b><br>
+      이통3사 평균 49,100원으로 24개월 쓰면 1,178,400원 → <b>24개월 445,500원 차이</b>
+    </p>
+    <p>
+      알뜰폰은 같은 망을 빌려 쓰기 때문에 커버리지가 같습니다. 대신 할인 종료 시점을 달력에 적어 두고,
+      끝나기 전에 더 나은 요금제로 갈아타는 습관이 필요합니다.
+    </p>
+  </div>
+
+  <div class="case">
+    <h3>사례 3 · 멤버십과 카드 연회비는 '본전'으로 판단</h3>
+    <p>
+      쿠팡 와우 멤버십은 월 7,890원(연 94,680원)이고 쿠팡플레이와 무료배달이 포함됩니다. 네이버 멤버십은
+      월 4,900원이며 연간 결제하면 월 3,900원으로 <b>연 12,000원</b>이 줄어듭니다. 둘 다 쓰고 있다면
+      한 달에 각각 몇 번 썼는지부터 세어 보세요.
+    </p>
+    <p class="calc">
+      쿠팡 와우 연 94,680원 ÷ 12개월 = 월 7,890원<br>
+      배달 3회(회당 3,000원) + 로켓배송 배송비 6회(회당 3,000원) = 월 27,000원 상당 → 유지가 유리<br>
+      한 달에 1번도 안 썼다면 그 달은 <b>7,890원 손해</b>
+    </p>
+    <p>
+      카드 연회비는 <b>연회비 ÷ 실제 받은 혜택</b>으로 계산합니다. 연회비 15,000원 카드에서 1% 적립을
+      받는다면 150만원을 써야 본전이고, 전월 실적 40만원을 못 채우면 적립이 0이 될 수 있습니다.
+    </p>
+  </div>
+
+  <h2><span class="num">03</span>지금 조합 vs 바꾼 조합</h2>
+  <div class="tbl-wrap">
+    <table>
+      <caption>2026년 12월 공시 요금 기준 · 부가세 포함 월 요금</caption>
+      <thead>
+        <tr>
+          <th scope="col">조합</th>
+          <th scope="col" class="num">월</th>
+          <th scope="col" class="num">연</th>
+          <th scope="col" class="num">5년</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">지금<br><span style="font-weight:400;color:#8b9693">넷플릭스 스탠다드 + 티빙 스탠다드 + 웨이브 스탠다드</span></th>
+          <td class="num" data-label="월">37,900원</td>
+          <td class="num" data-label="연">454,800원</td>
+          <td class="num" data-label="5년">2,274,000원</td>
+        </tr>
+        <tr>
+          <th scope="row">1단계 · 티빙·웨이브 더블 스탠다드</th>
+          <td class="num" data-label="월">28,500원</td>
+          <td class="num" data-label="연">342,000원</td>
+          <td class="num" data-label="5년">1,710,000원</td>
+        </tr>
+        <tr>
+          <th scope="row">2단계 · 넷플릭스 광고형까지</th>
+          <td class="num" data-label="월">22,000원</td>
+          <td class="num" data-label="연">264,000원</td>
+          <td class="num" data-label="5년">1,320,000원</td>
+        </tr>
+        <tr class="row-sum">
+          <th scope="row">차이 (지금 → 2단계)</th>
+          <td class="num" data-label="월">−15,900원</td>
+          <td class="num" data-label="연">−190,800원</td>
+          <td class="num" data-label="5년">−954,000원</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:12px;color:#7f8a87">
+    같은 조합이라도 요금제·인원·결제 경로(웹/앱스토어)에 따라 금액이 달라집니다. 결제 직전 각 서비스 화면의
+    금액을 확인하세요. 5년은 단순 적립(월 × 60) 기준입니다.
+  </p>
+
+  <h2><span class="num">04</span>절감 실행 순서 5단계</h2>
+  <ol>
+    <li><b>통신부터.</b> 금액이 가장 크고 되돌리기 쉽습니다. 약정 종료일과 위약금을 먼저 확인하고, 남은 기간이 길면 만료 후로 미룹니다.</li>
+    <li><b>영상 구독.</b> 안 보는 서비스를 지우고, 남길 것은 광고형이나 묶음 상품으로 낮춥니다.</li>
+    <li><b>멤버십.</b> 한 달 사용량을 세어 본전이 아니면 해지합니다. 계속 쓸 것은 연간 결제로 바꿉니다.</li>
+    <li><b>보험·연회비.</b> 해지보다 중복 보장 정리, 납입 주기 변경, 연회비 낮은 카드로 교체를 먼저 검토합니다.</li>
+    <li><b>습관 지출.</b> 배달·카페는 금액이 아니라 횟수로 목표를 정합니다. "월 6회 → 4회"처럼 줄일 수 있는 숫자로요.</li>
+  </ol>
+
+  <h2><span class="num">05</span>해지 전 3분 체크</h2>
+  <ul>
+    <li><b>남은 이용권·잔여 결제</b> — 연간 결제는 남은 기간의 일할 환불 규정이 서비스마다 다릅니다.</li>
+    <li><b>공유 중인 계정</b> — 가족·지인이 함께 쓰면 해지 전에 알리고 대안을 정합니다.</li>
+    <li><b>앱스토어 구독</b> — 앱에서 결제했다면 서비스 해지와 별개로 스토어 구독을 꺼야 합니다.</li>
+    <li><b>통신 약정</b> — 번호이동 전에 위약금과 할인 반환금을 계산합니다.</li>
+    <li><b>보험</b> — 해지는 마지막 선택. 중복 보장 정리와 감액을 먼저 봅니다.</li>
+  </ul>
+  <p>
+    이 다섯 가지는 <a href="./">진단기</a> 아래쪽 체크리스트에서 하나씩 눌러 확인할 수 있습니다.
+  </p>
+
+  <h2><span class="num">06</span>자주 묻는 질문</h2>
+  <div class="faq">
+    <details>
+      <summary>구독을 해지하면 위약금이 있나요?</summary>
+      <div class="a"><p>월 구독은 대부분 위약금 없이 다음 결제일부터 끝납니다. 다만 연간 결제는 남은 기간의 환불 규정이 서비스마다 다르고, 통신·인터넷·렌탈은 약정이 남아 있으면 위약금이나 할인 반환금이 붙습니다. 해지 전에 약정 종료일과 환불 기준을 먼저 확인하세요.</p></div>
+    </details>
+    <details>
+      <summary>알뜰폰으로 바꾸면 통화 품질이 떨어지나요?</summary>
+      <div class="a"><p>알뜰폰은 SKT·KT·LG U+의 망을 빌려 쓰기 때문에 같은 망이면 기지국과 커버리지가 같습니다. 다른 점은 데이터 제공량, 소진 후 속도, 부가 혜택입니다. 2026년 11월 조사에서 알뜰폰 후불 요금제 평균은 32,700원으로 이통3사 평균 49,100원보다 약 33% 낮았습니다.</p></div>
+    </details>
+    <details>
+      <summary>광고형 요금제는 무엇이 다른가요?</summary>
+      <div class="a"><p>화질과 동시 시청 수는 같은 경우가 많고 대신 광고가 붙습니다. 넷플릭스는 광고형 스탠다드 7,000원과 스탠다드 13,500원으로 6,500원 차이고, 티빙은 광고형 5,500원과 스탠다드 13,500원으로 8,000원 차이입니다. 광고를 참기 어렵거나 다운로드·추가 회원이 필요하면 차액만큼 값어치가 있는지 따져보세요.</p></div>
+    </details>
+    <details>
+      <summary>연간 결제는 항상 유리한가요?</summary>
+      <div class="a"><p>한 해 내내 쓸 것이 확실할 때만 유리합니다. 네이버 멤버십은 월 4,900원이고 연간 결제하면 월 3,900원으로, 1년에 12,000원 차이입니다. 중간에 해지하면 환불이 안 되거나 일할 계산이 되지 않는 경우가 있으니 3개월 안에 그만둘 가능성이 있다면 월 결제가 낫습니다.</p></div>
+    </details>
+    <details>
+      <summary>카드 연회비는 어떻게 본전을 계산하나요?</summary>
+      <div class="a"><p>연회비를 실제로 받는 혜택으로 나누면 됩니다. 연회비 15,000원 카드에서 1% 적립을 받는다면 150만원을 써야 본전입니다. 전월 실적 조건(예: 40만원)을 채우지 못하면 혜택이 0이 될 수 있으니, 지난달 명세서에서 실제 받은 할인·적립액을 확인하는 편이 정확합니다.</p></div>
+    </details>
+    <details>
+      <summary>7% 복리 가정은 무슨 뜻인가요?</summary>
+      <div class="a"><p>매달 아낀 돈을 연 7%로 운용했다고 가정한 비교값입니다. 실제 수익률은 보장되지 않고 물가 상승률과 세금도 반영하지 않았습니다. 투자 권유가 아니라 지금 아끼지 않으면 얼마를 포기하는지를 보여주는 기준입니다.</p></div>
+    </details>
+  </div>
+
+  <h2><span class="num">07</span>계산 기준과 가정</h2>
+  <ul>
+    <li><b>요금</b> — 넷플릭스 7,000 / 13,500 / 17,000원, 티빙 5,500 / 9,500 / 13,500 / 17,000원, 웨이브 5,500 / 7,900 / 10,900 / 13,900원, 디즈니+ 7,000 / 11,500 / 16,500원, 유튜브 프리미엄 14,900원(라이트 8,500원), 왓챠 7,900 / 12,900원, 쿠팡 와우 7,890원, 네이버 멤버십 4,900원(연간 결제 시 월 3,900원). 각 서비스 공식 요금 안내를 2026년 12월에 확인한 값입니다.</li>
+    <li><b>알뜰폰 평균</b> — 디지털미래연구소 '2026 통신요금지도'(2026년 11월)의 후불 요금제 정상가 평균 32,700원, 이통3사 49,100원.</li>
+    <li><b>기회비용</b> — 매달 같은 금액을 적립하고 연 7% 월 복리로 운용했다고 가정한 미래가치. 세금과 물가를 반영하지 않은 비교용 숫자입니다.</li>
+    <li><b>가정 표시</b> — 재약정 하향(−8,000원), 자동차보험 −10%, 실손보험 −15%는 개인 조건에 따라 달라지는 가정값입니다.</li>
+  </ul>
+  <p class="meta-note">
+    이 글은 2026년 12월 11일 기준으로 작성했습니다. 요금과 프로모션은 자주 바뀌므로 결제 전에 각 서비스의
+    결제 화면에서 금액을 다시 확인하세요. 이 페이지는 특정 상품을 추천하거나 투자 자문을 제공하지 않으며,
+    광고·제휴 링크로 수익을 받지 않습니다.
+  </p>
+
+  <div class="cta-box">
+    <p>내 구독·통신비·습관 지출로 다시 계산해 보세요</p>
+    <a class="mm-btn" href="./">고정비 누수 진단하기</a>
+  </div>
+
+</article>
+</div>
+
+<div class="mm-dock mm-dock--single" role="group" aria-label="진단기로 이동">
+  <a class="mm-btn" href="./">내 고정비 진단하기</a>
+</div>
+
+<footer class="mm-foot">
+  <p class="mm-foot-line"><b>MonoMint</b> by Carpe.diem — 100% 오리지널 코드 · 서버 없음 · 입력값 수집 없음</p>
+  <p class="mm-foot-note">요금은 2026년 12월 공시 기준이며 실제 청구액과 다를 수 있습니다.</p>
+  <p class="mm-foot-links">
+    <a href="./">진단기</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://monomint-lab.github.io/">MonoMint 허브</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://monomint-lab.github.io/Monomint.Web-Arcade/">도구 모음</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/Monomint-Lab/Monomint.Tools" target="_blank" rel="noopener">GitHub</a>
+  </p>
+</footer>
+
+<script>
+  /* guide.html has no calculator; this only keeps the top-bar pill honest and
+     lets a share/back link land on the tool without a dead end. */
+  document.querySelectorAll('a[href="./"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (typeof gtag === 'function') { gtag('event', 'open_tool', { from: 'guide' }); }
+    });
+  });
+</script>
+</body>
+</html>
