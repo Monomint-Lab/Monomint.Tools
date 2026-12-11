@@ -257,6 +257,9 @@
         <p class="panel-sub">
           <a href="guide.html" style="color: #38f2c7; text-decoration: underline;">고정비 절감 및 구독 해지 노하우 가이드 전문 보기 &rarr;</a>
         </p>
+        <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="mm-btn mm-btn--ghost" type="button" onclick="if(navigator.share){navigator.share({title:'MonoMint 고정비 진단',text:'내 고정비 누수 진단 결과를 확인해보세요.',url:location.href}).catch(()=>{});}else{prompt('링크 복사',location.href);}">진단 결과 공유하기</button>
+        </div>
       </section>
 
       <section class="panel" style="margin-top:24px; text-align:center;">
