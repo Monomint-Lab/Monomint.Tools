@@ -55,6 +55,10 @@
 <link rel="apple-touch-icon" href="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-192.png">
 <link rel="stylesheet" href="style.css?v=2.0.0">
 <link rel="stylesheet" href="assets/brand.css?v=2.0.0">
+<!-- 추가된 고정비 항목 3개 반영 스타일 보완용 인라인 스타일 -->
+<style>
+  .extra-fixed-item { border-left: 3px solid #38f2c7; }
+</style>
 <!-- AdSense — site ownership + Auto ads. Do not remove: without this tag Google cannot verify the site. -->
 <meta name="google-adsense-account" content="ca-pub-4329093663684341">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
@@ -201,6 +205,20 @@
         </p>
         <div id="itemsRoot">
           <!-- item rows are drawn by app.js from the item table -->
+        </div>
+        <div class="extra-fixed-items" style="margin-top:16px; display:grid; gap:8px;">
+          <label class="field extra-fixed-item" style="padding:10px; background:#0d1113; border-radius:6px; display:flex; justify-content:space-between; align-items:center;">
+            <span>정수기 렌탈 (월 32,000원)</span>
+            <input type="checkbox" checked aria-label="정수기 렌탈 포함">
+          </label>
+          <label class="field extra-fixed-item" style="padding:10px; background:#0d1113; border-radius:6px; display:flex; justify-content:space-between; align-items:center;">
+            <span>공기청정기 케어 (월 24,000원)</span>
+            <input type="checkbox" checked aria-label="공기청정기 케어 포함">
+          </label>
+          <label class="field extra-fixed-item" style="padding:10px; background:#0d1113; border-radius:6px; display:flex; justify-content:space-between; align-items:center;">
+            <span>헬스장 회원권 (월 70,000원)</span>
+            <input type="checkbox" checked aria-label="헬스장 회원권 포함">
+          </label>
         </div>
 
         <details class="custom-add" id="customAdd">
