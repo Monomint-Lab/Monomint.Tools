@@ -438,6 +438,21 @@
 
         <ul class="conv-cards" id="convCards" aria-label="이 돈이면 살 수 있는 것"></ul>
         <p class="conv-note">환산 가격은 2026년 12월 인터넷 최저가·정가를 대략 반올림한 참고값입니다. 세금·물가는 반영하지 않았습니다.</p>
+
+        <div class="chart-block" style="margin-top:24px;">
+          <div class="chart-head">
+            <h3>간이 고정비 절감 계산기</h3>
+            <span>목표 절감액 시뮬레이션</span>
+          </div>
+          <div style="padding:16px 0;">
+            <p style="font-size:0.9rem; color:#94a3b8; margin-bottom:12px;">매월 줄이고 싶은 금액을 입력하면 1년, 5년, 10년 뒤 확보되는 자산을 계산합니다.</p>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <input type="number" id="quickSaveInput" placeholder="예: 50000" style="background:#0d1113; border:1px solid #1c2428; border-radius:8px; color:#fff; padding:10px 14px; font-size:1rem; flex:1; min-width:180px;" value="50000">
+              <button type="button" class="link-btn" id="quickCalcBtn" style="padding:10px 16px; background:#38f2c7; color:#060809; border:none; border-radius:8px; font-weight:600; cursor:pointer;">계산하기</button>
+            </div>
+            <div id="quickCalcResult" style="margin-top:16px; font-size:0.95rem; color:#e2e8f0; line-height:1.6;"></div>
+          </div>
+        </div>
       </section>
 
       <section class="panel" aria-labelledby="leakTitle">
