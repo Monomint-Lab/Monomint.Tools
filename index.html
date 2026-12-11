@@ -86,6 +86,11 @@
 
 <div class="wrap">
 
+  <div style="padding: 12px 0; font-size: 14px;">
+    <a href="https://monomint-lab.github.io/Monomint.Web-Arcade/" style="color: #38f2c7; text-decoration: underline; margin-right: 16px;">웹 아케이드 바로가기</a>
+    <a href="https://monomint-lab.github.io/Monomint.Tools/" style="color: #38f2c7; text-decoration: underline;">도구 홈 바로가기</a>
+  </div>
+
   <section class="hero">
     <p class="eyebrow">by Carpe.diem · 고정비 · 구독 누수 진단 리포트</p>
     <h1 class="mm-h1">매달 새는 돈,<br><em>등급으로 보입니다</em></h1>
@@ -248,140 +253,34 @@
       </section>
 
       <div class="next-row">
-        <button class="mm-btn" id="toReportBtn" type="button">상세 리포트 보기 →</button>
+        <button class="mm-btn" id="toReport">상세 리포트 보기</button>
       </div>
+
     </section>
 
     <!-- ===================== ② 상세 리포트 ===================== -->
     <section class="tabpanel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-
-      <section class="panel report-hero-panel" aria-labelledby="reportTitle">
-        <div class="panel-head">
-          <h2 id="reportTitle">종합 진단 리포트</h2>
-          <span class="panel-note" id="reportDateStr">2026년 기준</span>
-        </div>
-
-        <div class="grade-box">
-          <div class="grade-badge" id="repGrade" data-grade="-">–</div>
-          <div class="grade-info">
-            <div class="grade-score-row">
-              <b id="repScore">0</b><span>/ 100점</span>
-              <span class="peer-badge" id="repPeerBadge">또래 대비 -</span>
-            </div>
-            <p class="grade-summary" id="repSummary">항목을 체크하면 진단이 시작됩니다.</p>
-          </div>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi">
-            <i>월 고정비 총액</i>
-            <b id="kpiTotal">0원</b>
-            <small id="kpiIncomeRatio">소득 대비 -%</small>
-          </div>
-          <div class="kpi">
-            <i>매달 새는 누수액</i>
-            <b id="kpiLeak">0원</b>
-            <small>불필요한 구독·습관</small>
-          </div>
-          <div class="kpi">
-            <i>즉시 절약 가능</i>
-            <b id="kpiSave">0원</b>
-            <small>해지·변경 가능 금액</small>
-          </div>
-        </div>
-      </section>
-
-      <!-- 복리 시뮬레이터 -->
-      <section class="panel" aria-labelledby="compoundTitle">
-        <div class="panel-head">
-          <h2 id="compoundTitle">절약금 복리 기회비용</h2>
-          <span class="panel-note">매월 아낀 돈을 모았을 때</span>
-        </div>
-        <p class="panel-sub">
-          매달 아낀 절약액을 그냥 두지 않고 <b>예금(연 3%)</b>이나 <b>투자(연 7% 복리)</b>에 넣었을 때의 미래 가치입니다.
-          지금 새는 돈은 단순한 지출이 아니라 미래의 자산 기회비용입니다.
-        </p>
-
-        <div class="compound-tabs" role="tablist" aria-label="복리 기간">
-          <button class="c-tab active" type="button" data-years="1">1년</button>
-          <button class="c-tab" type="button" data-years="5">5년</button>
-          <button class="c-tab" type="button" data-years="10">10년</button>
-        </div>
-
-        <div class="compound-result">
-          <div class="c-box">
-            <span>예금 (연 3% 복리)</span>
-            <b id="compoundDeposit">0원</b>
-          </div>
-          <div class="c-box c-box--hl">
-            <span>투자 (연 7% 복리)</span>
-            <b id="compoundInvest">0원</b>
-          </div>
-        </div>
-      </section>
-
-      <!-- 카테고리별 누수 분석 -->
-      <section class="panel" aria-labelledby="catTitle">
-        <div class="panel-head">
-          <h2 id="catTitle">분류별 누수 현황</h2>
-        </div>
-        <div class="cat-list" id="catList">
-          <!-- rendered by app.js -->
-        </div>
-      </section>
-
-      <div class="next-row">
-        <button class="mm-btn" id="toPlanBtn" type="button">해지 실행 플랜 보기 →</button>
+      <div id="reportRoot">
+        <!-- rendered by app.js -->
       </div>
     </section>
 
     <!-- ===================== ③ 해지 실행 플랜 ===================== -->
     <section class="tabpanel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
-
-      <section class="panel" aria-labelledby="planTitle">
-        <div class="panel-head">
-          <h2 id="planTitle">해지 실행 플랜</h2>
-          <span class="panel-note" id="planCount">해지 대상 0개</span>
-        </div>
-        <p class="panel-sub">
-          체크된 항목 중 해지나 요금제 변경으로 줄일 수 있는 항목들입니다.
-          <b>공식 해지 링크</b>로 바로 이동하거나, <b>결제일 리마인더(.ics)</b>를 다운로드할 수 있습니다.
-        </p>
-
-        <div class="plan-actions-top">
-          <button class="mm-btn mm-btn--sm" id="icsBtn" type="button">📥 결제일 리마인더 (.ics 다운로드)</button>
-          <button class="mm-btn mm-btn--sm mm-btn--ghost" id="csvBtn" type="button">📄 CSV 내보내기</button>
-        </div>
-
-        <div class="plan-list" id="planList">
-          <!-- rendered by app.js -->
-        </div>
-      </section>
-
+      <div id="actionRoot">
+        <!-- rendered by app.js -->
+      </div>
     </section>
 
   </main>
 
-  <!-- ===================== FAQ ===================== -->
-  <section class="faq-section">
-    <h2>자주 묻는 질문</h2>
-    <details class="faq-item">
-      <summary>입력한 정보가 서버로 전송되나요?</summary>
-      <p>아니오. 모든 계산은 사용자의 기기(브라우저) 안에서만 처리되며, 서버로 어떠한 개인정보나 입력값도 전송되지 않습니다.</p>
-    </details>
-    <details class="faq-item">
-      <summary>결제일 리마인더(.ics)는 어떻게 쓰나요?</summary>
-      <p>다운로드한 ics 파일을 아이폰 캘린더나 구글 캘린더에 가져오기(Import)하면 매월 결제일마다 알림을 받을 수 있습니다.</p>
-    </details>
-    <details class="faq-item">
-      <summary>관련 도구는 어떤 것이 있나요?</summary>
-      <p>MonoMint에서 제공하는 다른 도구들을 살펴보세요. <a href="https://monomint-lab.github.io/Monomint.Web-Arcade/">웹 아케이드</a>, <a href="https://monomint-lab.github.io/Monomint.Tools/">고정비 진단기</a>, <a href="https://monomint-lab.github.io/">MonoMint 홈</a>에서 다양한 유틸리티를 무료로 이용할 수 있습니다.</p>
-    </details>
-  </section>
-
   <footer class="mm-foot">
     <div class="mm-foot-in">
-      <p>© MonoMint. All rights reserved. · 설치·회원가입 없는 1인 웹 스튜디오 도구</p>
+      <p>© MonoMint. No server, no login, all data stays in your browser.</p>
+      <ul class="mm-foot-links">
+        <li><a href="guide.html">이용 가이드</a></li>
+        <li><a href="https://github.com/Monomint-Lab/Monomint.Tools">GitHub</a></li>
+      </ul>
     </div>
   </footer>
 
