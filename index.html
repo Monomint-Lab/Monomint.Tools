@@ -248,25 +248,141 @@
       </section>
 
       <div class="next-row">
-        <button class="mm-btn" id="toReport" type="button">상세 리포트 보기</button>
+        <button class="mm-btn" id="toReportBtn" type="button">상세 리포트 보기 →</button>
       </div>
 
-      <noscript>
-        <p class="noscript">
-          이 도구는 브라우저에서 바로 계산합니다. JavaScript를 켜면 등급·차트·리마인더가 표시됩니다.
-        </p>
-      </noscript>
+    </section>
+
+    <!-- ===================== ② 상세 리포트 ===================== -->
+    <section class="tabpanel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+
+      <div class="report-card">
+        <div class="report-top">
+          <div>
+            <p class="report-kicker">누수 건강 리포트</p>
+            <h2 id="reportGradeTitle">종합 등급 S</h2>
+          </div>
+          <div class="score-badge">
+            <b id="reportScoreVal">100</b>
+            <span>/100점</span>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric-box">
+            <span>월 고정 지출</span>
+            <strong id="repMonthlyTotal">0원</strong>
+          </div>
+          <div class="metric-box">
+            <span>예상 월 누수액</span>
+            <strong id="repLeakTotal">0원</strong>
+          </div>
+          <div class="metric-box">
+            <span>절약 가능액</span>
+            <strong id="repSaveTotal">0원</strong>
+          </div>
+        </div>
+
+        <div class="peer-box">
+          <div class="peer-head">
+            <b>또래 대비 고정비 비교</b>
+            <span id="peerText">비교 데이터 계산 중</span>
+          </div>
+          <div class="peer-track">
+            <div class="peer-fill" id="peerFill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="compound-section">
+          <h3>복리 기회비용 시뮬레이터</h3>
+          <p class="panel-sub">매달 아낀 절약액을 예금(연 3%)과 투자(연 7%)로 굴렸을 때의 미래 자산입니다.</p>
+          <div class="comp-grid">
+            <div class="comp-box">
+              <h4>1년 뒤</h4>
+              <div class="comp-row"><span>예금 3%</span><b id="comp1yDep">0원</b></div>
+              <div class="comp-row"><span>투자 7%</span><b id="comp1yInv">0원</b></div>
+            </div>
+            <div class="comp-box">
+              <h4>5년 뒤</h4>
+              <div class="comp-row"><span>예금 3%</span><b id="comp5yDep">0원</b></div>
+              <div class="comp-row"><span>투자 7%</span><b id="comp5yInv">0원</b></div>
+            </div>
+            <div class="comp-box">
+              <h4>10년 뒤</h4>
+              <div class="comp-row"><span>예금 3%</span><b id="comp10yDep">0원</b></div>
+              <div class="comp-row"><span>투자 7%</span><b id="comp10yInv">0원</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="report-actions">
+          <button class="mm-btn" id="toPlanBtn" type="button">해지 실행 플랜 보기 →</button>
+        </div>
+      </div>
 
     </section>
-  </main>
-</div>
 
-<footer class="mm-foot">
-  <div class="mm-foot-in">
-    <p>© MonoMint. All rights reserved.</p>
-    <p>서버 저장 없음 · 모든 데이터는 내 브라우저에만 머뭅니다.</p>
-  </div>
-</footer>
+    <!-- ===================== ③ 해지 실행 플랜 ===================== -->
+    <section class="tabpanel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+
+      <section class="panel" aria-labelledby="planTitle">
+        <div class="panel-head">
+          <h2 id="planTitle">해지 및 요금제 변경 플랜</h2>
+          <span class="panel-note" id="planCount">0개 항목</span>
+        </div>
+        <p class="panel-sub">
+          선택한 누수 항목들의 공식 해지 페이지 링크와 결제일 리마인더 파일을 생성합니다.
+          서버에 저장되지 않으며 내 브라우저에서 안전하게 실행됩니다.
+        </p>
+
+        <div class="plan-actions-row">
+          <button class="mm-btn" id="exportIcsBtn" type="button">결제일 리마인더 (.ics) 다운로드</button>
+          <button class="mm-btn mm-btn--ghost" id="exportCsvBtn" type="button">CSV 내보내기</button>
+        </div>
+
+        <div class="plan-list" id="planList">
+          <!-- plan items injected by app.js -->
+        </div>
+      </section>
+
+    </section>
+
+  </main>
+
+  <!-- ===================== FAQ 아코디언 ===================== -->
+  <section class="panel" aria-labelledby="faqTitle" style="margin-top: 3rem;">
+    <div class="panel-head">
+      <h2 id="faqTitle">자주 묻는 질문 (FAQ)</h2>
+      <span class="panel-note">고정비 진단 도구 이용 가이드</span>
+    </div>
+    <div class="faq-list" style="display:flex; flex-direction:column; gap:1rem; margin-top:1rem;">
+      <details style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:1rem;">
+        <summary style="cursor:pointer; font-weight:600; color:#f1f5f9;">고정비·구독 누수 진단기는 어떤 원리로 계산되나요?</summary>
+        <p style="margin-top:0.75rem; color:#94a3b8; font-size:0.95rem; line-height:1.6;">
+          사용자가 입력한 구독 서비스, 통신비, 배달 및 카페 지출, 카드 연회비 등을 합산하여 소득 및 가구원 수 기준과 비교합니다. 불필요하게 새 나가는 금액을 산출하여 S부터 D까지의 누수 건강 등급과 100점 만점의 스코어를 부여합니다.
+        </p>
+      </details>
+      <details style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:1rem;">
+        <summary style="cursor:pointer; font-weight:600; color:#f1f5f9;">입력한 금융 정보나 지출 내역이 서버에 저장되나요?</summary>
+        <p style="margin-top:0.75rem; color:#94a3b8; font-size:0.95rem; line-height:1.6;">
+          아니오. 모든 계산은 방문하신 기기의 브라우저(localStorage) 내에서만 처리되며, 외부 서버로 어떠한 개인정보나 금융 지출 데이터도 전송되지 않습니다. 회원가입이나 로그인 절차 없이 안심하고 이용할 수 있습니다.
+        </p>
+      </details>
+      <details style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:1rem;">
+        <summary style="cursor:pointer; font-weight:600; color:#f1f5f9;">복리 기회비용과 결제일 리마인더는 어떻게 활용하나요?</summary>
+        <p style="margin-top:0.75rem; color:#94a3b8; font-size:0.95rem; line-height:1.6;">
+          매달 아낀 구독료나 고정비를 예금(연 3%)과 투자(연 7%) 복리 상품으로 굴렸을 때 1년, 5년, 10년 뒤 불어나는 미래 가치를 시뮬레이션합니다. 또한 해지 실행 플랜에서 결제일 ics 파일을 다운로드하여 캘린더에 등록하면 정기 결제 누수를 예방할 수 있습니다.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="mm-foot">
+    <p>© MonoMint. All rights reserved. Serverless & Client-side Only.</p>
+    <p style="margin-top: 0.3rem;"><a href="guide.html" style="color: inherit; text-decoration: underline;">이용 가이드 보기</a></p>
+  </footer>
+
+</div>
 
 <script src="app.js?v=2.0.0"></script>
 </body>
