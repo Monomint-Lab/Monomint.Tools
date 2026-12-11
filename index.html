@@ -446,6 +446,12 @@
           </div>
           <div style="padding:16px 0;">
             <p style="font-size:0.9rem; color:#94a3b8; margin-bottom:12px;">매월 줄이고 싶은 금액을 입력하면 1년, 5년, 10년 뒤 확보되는 자산을 계산합니다.</p>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px; font-size:0.9rem; color:#e2e8f0;">
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="targetSaveCheck" style="accent-color:#38f2c7; width:16px; height:16px;">
+                <span>실시간 절약 목표로 반영</span>
+              </label>
+            </div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
               <input type="number" id="quickSaveInput" placeholder="예: 50000" style="background:#0d1113; border:1px solid #1c2428; border-radius:8px; color:#fff; padding:10px 14px; font-size:1rem; flex:1; min-width:180px;" value="50000">
               <button type="button" class="link-btn" id="quickCalcBtn" style="padding:10px 16px; background:#38f2c7; color:#060809; border:none; border-radius:8px; font-weight:600; cursor:pointer;">계산하기</button>
