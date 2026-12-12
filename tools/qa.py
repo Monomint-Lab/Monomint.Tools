@@ -32,6 +32,8 @@ LIB_DIRS = (
 PAGES = (
     {"path": "", "label": "/", "pill": "v2.1.0"},
     {"path": "guide.html", "label": "/guide.html", "pill": "v2.1.0"},
+    {"path": "privacy.html", "label": "/privacy.html", "pill": "v2.1.0"},
+    {"path": "terms.html", "label": "/terms.html", "pill": "v2.1.0"},
 )
 VIEWPORTS = ((390, 844), (320, 640), (1280, 900))
 MOBILE = (390, 320)

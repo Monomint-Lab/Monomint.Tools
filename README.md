@@ -30,6 +30,8 @@ CSV 내보내기까지 나오는 무료 도구.
 | `app.js` | 항목 테이블·계산·등급·SVG 차트·.ics/CSV·이미지 카드·해시 상태 |
 | `style.css` | 페이지 레이아웃 (토큰·셸은 `assets/brand.css`) |
 | `assets/brand.css` | MonoMint 디자인 시스템 (Web-Arcade와 동일) |
+| `assets/legal.css` | `privacy.html`·`terms.html` 문서 레이아웃 (Services와 동일 파일) |
+| `privacy.html` · `terms.html` | 개인정보처리방침 · 이용약관 (AdSense 심사용) |
 | `tools/qa.py` | Playwright 검증 (로컬/라이브, 퀵 진단 포함) |
 | `sitemap.xml` · `robots.txt` | 검색엔진 |
 

@@ -78,6 +78,9 @@ guide.html        가이드 — 사례 3 · 등급 기준표 · 공식 해지 �
 app.js            항목 테이블 · 계산 · 등급 · SVG 차트 · .ics/CSV · 공유 해시 상태
 style.css         페이지 레이아웃 (토큰·셸은 assets/brand.css)
 assets/brand.css  MonoMint 디자인 시스템 (Web-Arcade와 동일 파일)
+assets/legal.css  privacy.html·terms.html 문서 레이아웃 (Services와 동일)
+privacy.html      개인정보처리방침 (AdSense 심사용)
+terms.html        이용약관
 assets/icon.svg   아이콘
 tools/qa.py       배포 전 검증 (Playwright)
 sitemap.xml · robots.txt · .nojekyll
@@ -98,6 +101,6 @@ python3 tools/qa.py --json    # 결과를 기계용으로 볼 때
 - **투자 7% vs 예금 3%는 비교용 가정**이며 투자 권유가 아닙니다. 이 문구를 약화시키지 않고, 금융 상품 링크·제휴를 넣지 않습니다(넣으려면 꼬망 확인).
 - **데이터는 브라우저 밖으로 나가지 않습니다.** 입력값은 `localStorage`(`monomint.leakfinder.v2`, `.quick`, `.wizard`, `.checks`)와 URL 해시 `#s=`에만 남습니다. 서버 전송·외부 API·새 분석 도구 금지. 공유 링크는 `#s=` 해시 하나로 재현되어야 합니다.
 - **해지 공식 링크 표**는 실제 사업자 페이지입니다. 링크가 죽으면 P1 — `guide.html` 표와 `app.js`의 데이터를 함께 고칩니다. 제휴 링크로 바꾸지 않습니다.
-- **광고·추적 코드**: GA4 `G-SLP33NQ8TS`와 AdSense `ca-pub-4329093663684341`가 두 페이지에 있습니다. 새 스크립트를 넣거나 수집 항목이 늘면 `Monomint.Services/privacy.html`·`terms.html` 문구를 같은 날 맞추고, 광고가 결과 영역을 밀지 않게(CLS) 확인합니다.
+- **광고·추적 코드**: GA4 `G-SLP33NQ8TS`와 AdSense `ca-pub-4329093663684341`가 두 페이지에 있습니다. 새 스크립트를 넣거나 수집 항목이 늘면 이 저장소의 `privacy.html`·`terms.html` 문구를 같은 날 맞추고, 광고가 결과 영역을 밀지 않게(CLS) 확인합니다.
 - **마크업·접근성**: 탭은 `role="tab"`/`aria-selected`/`aria-controls` 규약을 지키고, 390·320·1280px에서 가로 스크롤 0·44px 탭을 유지합니다(qa.py가 검사). 상단 요약 바가 스크롤을 따라가는 동작도 유지합니다.
 - **옛 도구는 되살리지 않습니다.** `promo_copy.html`·`quote_mate.html`·`review_reply.html`(AI 문구 도구)은 2026-12-11에 이 진단기로 교체되어 저장소에서 삭제되었습니다. 리뷰 답글 생성기는 `Monomint.ReviewReply`에서 ClauseGuard로 이미 대체되었습니다.
