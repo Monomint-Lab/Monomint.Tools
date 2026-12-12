@@ -284,7 +284,7 @@ def run(live=False):
         from playwright.sync_api import sync_playwright
 
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(args=["--no-sandbox"])
+            browser = pw.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
             for w, h in VIEWPORTS:
                 ctx = browser.new_context(viewport={"width": w, "height": h},
                                           device_scale_factor=1,
@@ -357,7 +357,7 @@ def run(live=False):
 
         # 2. behaviour at 390 --------------------------------------------
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(args=["--no-sandbox"])
+            browser = pw.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
             ctx = browser.new_context(viewport={"width": 390, "height": 844},
                                       permissions=["clipboard-read", "clipboard-write"],
                                       accept_downloads=True)
@@ -651,7 +651,7 @@ def run(live=False):
 
         # 3. guide page ---------------------------------------------------
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(args=["--no-sandbox"])
+            browser = pw.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
             ctx = browser.new_context(viewport={"width": 390, "height": 844})
             page = ctx.new_page()
             gerr = []

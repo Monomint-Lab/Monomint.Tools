@@ -811,14 +811,23 @@
     }
 
     parts.sort(function (a, b) { return b.save - a.save; });
-    var total = parts.reduce(function (a, p) { return a + p.save; }, 0);
+    var raw = parts.reduce(function (a, p) { return a + p.save; }, 0);
     var cap = Math.round(fixedBase * 0.30);
-    var capped = total > cap;
-    if (capped) { total = cap; }
+    var capped = raw > cap;
+    var total = raw;
+    if (capped && raw > 0) {
+      /* 상한을 넘으면 항목별 금액을 같은 비율로 줄여, 목록 합과 헤드라인이 맞게 한다. */
+      var k = cap / raw;
+      total = 0;
+      parts.forEach(function (p) {
+        p.save = Math.max(1, Math.round(p.save * k));
+        total += p.save;
+      });
+    }
     var ratio = fixedBase > 0 ? total / fixedBase : 0;
     var g = ratio < 0.09 ? 'S' : ratio < 0.15 ? 'A' : ratio < 0.22 ? 'B' : ratio < 0.30 ? 'C' : 'D';
     return {
-      answered: n, total: total, capped: capped, ratio: ratio, grade: g,
+      answered: n, total: total, raw: raw, capped: capped, ratio: ratio, grade: g,
       parts: parts, top: parts.length ? parts[0] : null, fixedBase: fixedBase
     };
   }
@@ -894,7 +903,9 @@
     $('#qrMonth').textContent = num(q.total);
     $('#qrYear').textContent = num(q.total * 12) + '원';
     $('#qr10').textContent = num(future(q.total, 120)) + '원';
-    $('#qrRatio').textContent = '월 고정비의 ' + (q.ratio * 100).toFixed(1) + '%';
+    $('#qrRatio').textContent = quick.fixed === null
+      ? '고정비 구간을 고르면 비율까지 나옵니다'
+      : '월 고정비의 ' + (q.ratio * 100).toFixed(1) + '%';
 
     var top = q.top;
     if (top) {
@@ -906,13 +917,32 @@
       foot.innerHTML = cta.href
         ? '<a class="mm-btn" href="' + cta.href + '" target="_blank" rel="noopener">' + esc(cta.label) + '</a>'
         : '<button class="mm-btn" type="button" data-quick-go="' + cta.tab + '">' + esc(cta.label) + '</button>';
+    } else {
+      $('#qrCardTitle').textContent = '지금은 큰 누수가 보이지 않습니다';
+      $('#qrCardSave').textContent = '유지';
+      $('#qrCardWhy').innerHTML = '고른 답에서는 바로 줄일 수 있는 항목이 나오지 않았습니다. ' +
+        '청구서를 펴고 <b>정밀 계산</b>을 해보면 연회비·멤버십처럼 잊고 있던 작은 누수를 찾을 수 있습니다.';
+      $('#qrCardFoot').innerHTML = '<button class="mm-btn" type="button" data-quick-go="1">항목 직접 넣어 보기</button>';
     }
     var rest = q.parts.slice(1);
-    $('#qrMore').innerHTML = rest.length
-      ? rest.map(function (p) {
-          return '<li><b>' + esc(p.name) + '</b><span>−' + num(p.save) + '원</span></li>';
-        }).join('')
-      : '<li><b>지금은 큰 누수가 보이지 않습니다.</b><span>유지</span></li>';
+    var more = $('#qrMore');
+    var capNote = $('#qrCapNote');
+    if (capNote) {
+      capNote.hidden = !q.capped;
+      if (q.capped) {
+        capNote.textContent = '고른 답을 그대로 더하면 ' + num(q.raw) + '원이지만, 고정비의 30%(' +
+          num(Math.round(q.fixedBase * 0.30)) + '원)를 넘는 어림값은 과장이라 상한을 두었습니다. 실제 금액은 정밀 계산에서 확인하세요.';
+      }
+    }
+    if (!q.parts.length) {
+      more.innerHTML = '';
+    } else {
+      more.innerHTML = rest.length
+        ? rest.map(function (p) {
+            return '<li><b>' + esc(p.name) + '</b><span>−' + num(p.save) + '원</span></li>';
+          }).join('')
+        : '<li><b>이 항목 하나만 정리해도 1년 ' + num(q.total * 12) + '원입니다.</b><span>' + num(q.total) + '원/월</span></li>';
+    }
 
     paintBar(totals());
     if (!silent && answered === 5) { track('quick_complete', { app_id: 'leakfinder', grade: q.grade }); }

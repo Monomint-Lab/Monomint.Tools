@@ -798,8 +798,8 @@ body {
 }
 .qr-more li b { color: #dfeae6; font-weight: 700; }
 .qr-more li span { color: var(--mm-soft); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.qr-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 12px 0 0; }
-.qr-actions .mm-btn { width: 100%; min-height: 44px; font-size: 12.5px; padding: 0 8px; }
+.qr-cap { margin: 8px 0 0; padding: 8px 10px; border: 1px dashed rgba(56, 242, 199, .32); border-radius: 9px; font-size: 10.8px; line-height: 1.55; color: #8b9693; }
+.qr-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 12px 0 0; }.qr-actions .mm-btn { width: 100%; min-height: 44px; font-size: 12.5px; padding: 0 8px; }
 .qr-note { margin: 9px 0 0; font-size: 10.5px; line-height: 1.55; color: #6f7a77; }
 
 /* ---------- 정밀 계산 아코디언 ---------- */
