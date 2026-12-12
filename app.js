@@ -905,7 +905,7 @@
     $('#qr10').textContent = num(future(q.total, 120)) + '원';
     $('#qrRatio').textContent = quick.fixed === null
       ? '고정비 구간을 고르면 비율까지 나옵니다'
-      : '월 고정비의 ' + (q.ratio * 100).toFixed(1) + '%';
+      : '· 월 고정비의 ' + (q.ratio * 100).toFixed(1) + '%';
 
     var top = q.top;
     if (top) {
