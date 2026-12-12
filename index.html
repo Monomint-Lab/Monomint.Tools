@@ -512,7 +512,10 @@
           <span class="panel-note">서버 저장 없음</span>
         </div>
         <div class="share-row" role="group" aria-label="결과 내보내기">
-          <button class="mm-btn" id="copyBtn" type="button">결과 링크 복사</button>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button class="mm-btn" id="copyBtn" type="button">결과 링크 복사</button>
+            <span id="copyStatusMsg" style="font-size:0.8rem;color:#38f2c7;display:none;">복사 완료!</span>
+          </div>
           <button class="mm-btn mm-btn--ghost" id="imageBtn" type="button">이미지 저장</button>
           <button class="mm-btn mm-btn--ghost" id="copyTextBtn" type="button">결과 텍스트</button>
           <button class="mm-btn mm-btn--ghost" id="shareSavingsBtn" type="button">절감액 공유</button>
