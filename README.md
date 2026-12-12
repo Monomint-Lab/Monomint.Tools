@@ -1,4 +1,4 @@
-# Monomint.Tools — LeakFinder v2.1 (고정비·구독 누수 진단 · 30초 퀵 진단)
+# Monomint.Tools — LeakFinder v2.1.0 (고정비·구독 누수 진단 · 30초 퀵 진단)
 
 `https://monomint-lab.github.io/Monomint.Tools/`
 
@@ -33,6 +33,7 @@ CSV 내보내기까지 나오는 무료 도구.
 | `assets/legal.css` | `privacy.html`·`terms.html` 문서 레이아웃 (Services와 동일 파일) |
 | `privacy.html` · `terms.html` | 개인정보처리방침 · 이용약관 (AdSense 심사용) |
 | `tools/qa.py` | Playwright 검증 (로컬/라이브, 퀵 진단 포함) |
+| `.github/workflows/ci.yml` | PR·`main` push마다 `python3 tools/qa.py` 자동 실행 (GitHub Actions) |
 | `sitemap.xml` · `robots.txt` | 검색엔진 |
 
 ## 검증
@@ -41,6 +42,9 @@ CSV 내보내기까지 나오는 무료 도구.
 python3 tools/qa.py          # 로컬 http.server
 python3 tools/qa.py --live   # 배포본
 ```
+
+GitHub Actions CI(`.github/workflows/ci.yml`)가 모든 PR과 `main` push에서 Playwright Chromium을 설치하고
+`python3 tools/qa.py`(로컬 모드)를 실행한다. 종료 코드가 0이 아니면 CI가 실패하므로, 빨간 체크가 뜬 PR은 머지하지 않는다.
 
 390·320·1280px에서 HTTP 200, 콘솔·페이지 에러 0, 가로 스크롤 0, 44px 탭 영역,
 퀵 진단 5문항·결과 카드·스티키 바 반영·프리셋 3종·게이지·시뮬레이터·커스텀 추가·.ics·CSV·공유 링크 왕복·완료 체크 유지·초기화를 검사한다.
