@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060809">
-<meta name="description" content="넷플릭스·유튜브·티빙 같은 구독, 통신비, 배달·카페 습관 지출, 카드 연회비·보험·멤버십을 체크하면 누수 건강 등급(S~D)·100점 스코어·또래 대비 게이지와 월·1년·5년·10년 복리 기회비용이 바로 나옵니다. 공식 해지 링크, 결제일 .ics 리마인더, CSV 내보내기까지. 설치·회원가입·서버 없음.">
+<meta name="description" content="버튼 5개만 누르면 30초 만에 내 고정비 누수(새는 돈)와 1순위 절감 액션이 나옵니다. 청구서 금액을 넣으면 누수 등급(S~D)·100점 스코어·또래 대비 게이지·10년 복리 기회비용, 공식 해지 링크·결제일 .ics 리마인더·CSV까지. 설치·회원가입·서버 없음.">
 <meta name="robots" content="index,follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MonoMint">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="고정비·구독 누수 진단 리포트 — 등급·스코어·복리 시뮬레이터 · MonoMint">
-<meta property="og:description" content="내 고정비 누수 등급(S~D)과 100점 스코어, 또래 대비 게이지, 예금 3% vs 투자 7% 복리 비교, 공식 해지 링크와 결제일 리마인더까지 한 화면에서.">
+<meta property="og:title" content="고정비·구독 누수 진단 — 30초 퀵 진단 · MonoMint">
+<meta property="og:description" content="금액 입력 없이 버튼 5개로 예상 월·연 누수와 1순위 절감 액션을 바로 확인. 정밀 모드에서는 등급·100점 스코어·복리 비교·해지 플랜까지.">
 <meta property="og:url" content="https://monomint-lab.github.io/Monomint.Tools/">
 <meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="고정비·구독 누수 진단 리포트 · MonoMint">
-<meta name="twitter:description" content="누수 등급·스코어·또래 게이지·복리 비교·해지 링크·결제일 리마인더. 설치·회원가입 없는 무료 진단기.">
+<meta name="twitter:title" content="고정비·구독 누수 진단 — 30초 퀵 진단 · MonoMint">
+<meta name="twitter:description" content="버튼 5개로 예상 월·연 누수와 1순위 절감 액션. 정밀 모드에서 등급·복리·해지 링크·결제일 리마인더까지.">
 <meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
-<title>고정비·구독 누수 진단 리포트 — 등급·스코어·복리 시뮬레이터 · MonoMint</title>
+<title>고정비·구독 누수 진단 — 30초 퀵 진단 · MonoMint</title>
 <link rel="canonical" href="https://monomint-lab.github.io/Monomint.Tools/">
 <!-- Structured data: the calculator itself, with the same name and description
      the page shows. No price, no rating — there is nothing to buy here. -->
@@ -29,7 +29,7 @@
   "@id": "https://monomint-lab.github.io/Monomint.Tools/#app",
   "name": "고정비·구독 누수 진단기",
   "url": "https://monomint-lab.github.io/Monomint.Tools/",
-  "description": "구독·통신비·배달·카페 지출·카드 연회비·보험·멤버십을 체크해 누수 건강 등급과 100점 스코어, 또래 대비 비교, 1년·5년·10년 예금 3% vs 투자 7% 복리 기회비용을 계산하고 공식 해지 링크와 결제일 .ics 리마인더를 제공하는 무료 도구.",
+  "description": "버튼 5개로 30초 만에 예상 월·연 누수와 1순위 절감 액션을 보여 주고, 청구서 금액을 넣으면 누수 건강 등급과 100점 스코어, 또래 대비 비교, 1년·5년·10년 예금 3% vs 투자 7% 복리 기회비용, 공식 해지 링크와 결제일 .ics 리마인더까지 제공하는 무료 도구.",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any web browser (mobile or desktop)",
   "inLanguage": "ko",
@@ -51,14 +51,10 @@
   gtag('js', new Date());
   gtag('config', 'G-SLP33NQ8TS');
 </script>
-<link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=2.0.0">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=2.1.0">
 <link rel="apple-touch-icon" href="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-192.png">
-<link rel="stylesheet" href="style.css?v=2.0.0">
-<link rel="stylesheet" href="assets/brand.css?v=2.0.0">
-<!-- 추가된 고정비 항목 3개 반영 스타일 보완용 인라인 스타일 -->
-<style>
-  .extra-fixed-item { border-left: 3px solid #38f2c7; }
-</style>
+<link rel="stylesheet" href="style.css?v=2.1.0">
+<link rel="stylesheet" href="assets/brand.css?v=2.1.0">
 <!-- AdSense — site ownership + Auto ads. Do not remove: without this tag Google cannot verify the site. -->
 <meta name="google-adsense-account" content="ca-pub-4329093663684341">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
@@ -82,7 +78,7 @@
       </span>
     </a>
     <div class="mm-top-right">
-      <span class="mm-pill">v2.0.0</span>
+      <span class="mm-pill">v2.1.0</span>
       <a class="mm-navlink" href="guide.html">가이드</a>
     </div>
   </div>
@@ -91,12 +87,11 @@
 <div class="wrap">
 
   <section class="hero">
-    <p class="eyebrow">by Carpe.diem · 고정비 · 구독 누수 진단 리포트</p>
-    <h1 class="mm-h1">매달 새는 돈,<br><em>등급으로 보입니다</em></h1>
+    <p class="eyebrow">by Carpe.diem · 고정비 · 구독 누수 진단</p>
+    <h1 class="mm-h1">매달 새는 돈,<br><em>버튼 다섯 번이면 보입니다</em></h1>
     <p class="lede">
-      구독·통신비·배달·카페·연회비를 체크하면 <b>누수 건강 등급</b>과 <b>100점 스코어</b>,
-      또래 대비 위치, <b>예금 3% vs 투자 7%</b> 복리 비교까지 한 번에 나옵니다.
-      로그인도 서버도 없이 이 브라우저에서만 계산합니다.
+      금액을 하나하나 넣지 않아도 됩니다. <b>버튼 5개</b>만 누르면 예상 <b>월·연 누수 금액</b>과
+      <b>1순위 절감 액션</b>이 바로 나옵니다. 청구서 금액을 넣는 정밀 모드는 필요할 때만 펼치세요.
     </p>
     <ul class="hero-facts">
       <li>설치·회원가입 없음</li>
@@ -105,11 +100,111 @@
     </ul>
   </section>
 
-  <!-- ===================== 30초 퀵 프리셋 ===================== -->
+  <!-- ===================== 30초 퀵 진단 ===================== -->
+  <section class="quick" id="quick" aria-labelledby="quickTitle">
+    <div class="quick-head">
+      <span class="quick-badge" aria-hidden="true">30초</span>
+      <div class="quick-head-txt">
+        <h2 id="quickTitle">초간단 퀵 진단</h2>
+        <p>버튼만 누르면 끝. 하나만 골라도 바로 계산됩니다.</p>
+      </div>
+    </div>
+
+    <div class="quick-q" data-q="fixed">
+      <p class="quick-k"><b>1</b>한 달 고정비, 대략 얼마쯤인가요?<span>월세·관리비 제외 · 구독+통신+보험+멤버십 합계</span></p>
+      <div class="quick-opts" role="group" aria-label="월 고정비 구간 5단계">
+        <button class="qbtn" type="button" data-v="0" aria-pressed="false">20만 미만</button>
+        <button class="qbtn" type="button" data-v="1" aria-pressed="false">20~40만</button>
+        <button class="qbtn" type="button" data-v="2" aria-pressed="false">40~70만</button>
+        <button class="qbtn" type="button" data-v="3" aria-pressed="false">70~100만</button>
+        <button class="qbtn" type="button" data-v="4" aria-pressed="false">100만 이상</button>
+      </div>
+    </div>
+
+    <div class="quick-q" data-q="subs">
+      <p class="quick-k"><b>2</b>지금 쓰는 구독, 몇 개인가요?<span>넷플릭스·유튜브·음원·쿠팡·AI 구독 등</span></p>
+      <div class="quick-opts quick-opts--4" role="group" aria-label="사용 중인 구독 개수">
+        <button class="qbtn" type="button" data-v="0" aria-pressed="false">0개</button>
+        <button class="qbtn" type="button" data-v="1" aria-pressed="false">1~2개</button>
+        <button class="qbtn" type="button" data-v="2" aria-pressed="false">3~4개</button>
+        <button class="qbtn" type="button" data-v="3" aria-pressed="false">5~6개</button>
+        <button class="qbtn" type="button" data-v="4" aria-pressed="false">7개 이상</button>
+      </div>
+    </div>
+
+    <div class="quick-q" data-q="unused">
+      <p class="quick-k"><b>3</b>안 쓰는데 결제되는 구독이 있나요?<span>최근 한 달 안에 안 열어 본 서비스</span></p>
+      <div class="quick-opts quick-opts--4" role="group" aria-label="안 쓰는 구독 개수">
+        <button class="qbtn" type="button" data-v="0" aria-pressed="false">없어요</button>
+        <button class="qbtn" type="button" data-v="1" aria-pressed="false">1개쯤</button>
+        <button class="qbtn" type="button" data-v="2" aria-pressed="false">2~3개</button>
+        <button class="qbtn" type="button" data-v="3" aria-pressed="false">잘 모르겠어요</button>
+      </div>
+    </div>
+
+    <div class="quick-q" data-q="check">
+      <p class="quick-k"><b>4</b>통신비·보험, 마지막으로 점검한 게 언제인가요?<span>요금제 변경·중복 보장 정리 기준</span></p>
+      <div class="quick-opts" role="group" aria-label="통신·보험 점검 시기">
+        <button class="qbtn" type="button" data-v="0" aria-pressed="false">최근 1년 안</button>
+        <button class="qbtn" type="button" data-v="1" aria-pressed="false">1~2년 전</button>
+        <button class="qbtn" type="button" data-v="2" aria-pressed="false">3년 넘었거나 기억 안 남</button>
+        <button class="qbtn" type="button" data-v="3" aria-pressed="false">한 번도 안 했어요</button>
+      </div>
+    </div>
+
+    <div class="quick-q" data-q="habit">
+      <p class="quick-k"><b>5</b>커피·배달, 얼마나 자주 시키나요?<span>카페·배달앱 기준</span></p>
+      <div class="quick-opts quick-opts--4" role="group" aria-label="커피·배달 빈도">
+        <button class="qbtn" type="button" data-v="0" aria-pressed="false">주 1회 이하</button>
+        <button class="qbtn" type="button" data-v="1" aria-pressed="false">주 2~3회</button>
+        <button class="qbtn" type="button" data-v="2" aria-pressed="false">거의 매일</button>
+        <button class="qbtn" type="button" data-v="3" aria-pressed="false">하루 2회 이상</button>
+      </div>
+    </div>
+
+    <p class="quick-progress" id="quickProgress">0 / 5 답변 · 하나만 골라도 바로 결과가 나옵니다</p>
+
+    <!-- 퀵 결과: 답을 고르는 즉시 갱신 -->
+    <div class="quick-result" id="quickResult" aria-live="polite">
+      <div class="qr-empty" id="qrEmpty">
+        <b>위에서 하나만 눌러 보세요.</b>
+        <span>금액 입력 없이, 어떤 답을 골랐는지에 따라 예상 누수와 1순위 액션이 바로 바뀝니다.</span>
+      </div>
+      <div class="qr-body" id="qrBody" hidden>
+        <div class="qr-top">
+          <span class="qr-grade" id="qrGrade" data-grade="-">–</span>
+          <div class="qr-nums">
+            <p class="qr-k">예상 월 누수 <i id="qrRatio">–</i></p>
+            <p class="qr-big"><b id="qrMonth">0</b><span>원</span></p>
+            <p class="qr-year">1년이면 <b id="qrYear">0원</b> · 10년 7% 복리 <b id="qr10">0원</b></p>
+          </div>
+        </div>
+        <article class="qr-card" id="qrCard">
+          <div class="qr-card-head">
+            <span class="qr-rank">1순위</span>
+            <h3 id="qrCardTitle">–</h3>
+            <span class="qr-save" id="qrCardSave">–</span>
+          </div>
+          <p class="qr-why" id="qrCardWhy"></p>
+          <div class="qr-card-foot" id="qrCardFoot"></div>
+        </article>
+        <ul class="qr-more" id="qrMore" aria-label="다음 순위 절감 항목"></ul>
+        <div class="qr-actions">
+          <button class="mm-btn" type="button" id="qrDetailBtn">이 조건으로 정밀 계산</button>
+          <button class="mm-btn mm-btn--ghost" type="button" id="qrCopyBtn">결과 복사</button>
+        </div>
+        <p class="qr-note">
+          청구서 없이 고른 답 5개로 계산한 어림값입니다. 정밀 계산에서 금액만 청구서에 맞추면 등급·복리·해지 플랜까지 정확해집니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 예시로 시작 ===================== -->
   <section class="preset-card" aria-labelledby="presetTitle">
     <div class="preset-head">
-      <h2 id="presetTitle">30초 퀵 프리셋</h2>
-      <span>내 상황에 가장 가까운 걸 누르면 바로 리포트가 나옵니다</span>
+      <h2 id="presetTitle">예시로 바로 시작</h2>
+      <span>내 상황과 비슷한 걸 누르면 정밀 리포트가 바로 열립니다</span>
     </div>
     <div class="preset-row" role="group" aria-label="퀵 프리셋 3종">
       <button class="preset" type="button" data-preset="solo">
@@ -140,624 +235,510 @@
   <!-- ===================== 스티키 요약 바 ===================== -->
   <div class="sum-bar" id="sumBar" role="region" aria-label="현재 요약">
     <span class="sum-grade" id="sumGrade" data-grade="-">–</span>
-    <span class="sum-item"><i>월 누수</i><b id="sumLeak">0원</b></span>
+    <span class="sum-item"><i id="sumLeakLabel">월 누수</i><b id="sumLeak">0원</b></span>
     <span class="sum-item"><i>절약 가능</i><b id="sumSave">0원</b></span>
     <button class="sum-cta" id="sumCta" type="button">리포트</button>
   </div>
 
-  <section class="panel" style="margin:24px 16px; padding:16px; background:#0d1113; border:1px solid #1e293b; border-radius:8px;">
-    <h3 style="font-size:14px; margin-bottom:8px; color:#f1f5f9;">다른 진단 도구</h3>
-    <p style="font-size:13px; color:#94a3b8; margin-bottom:12px;">내 소비 패턴에 맞는 다른 고정비·지출 진단 도구도 확인해보세요.</p>
-    <a href="https://monomint-lab.github.io/Monomint.Web-Arcade/" style="display:inline-block; font-size:13px; color:#38f2c7; text-decoration:underline;">MonoMint Arcade 전체 도구 보기 →</a>
-  </section>
+  <!-- ===================== 정밀 계산 (선택) ===================== -->
+  <details class="detail-mode" id="detailMode">
+    <summary class="detail-summary">
+      <span class="dm-title">정밀 계산하기 <i>(선택)</i></span>
+      <span class="dm-sub">청구서 금액·결제일을 넣으면 등급·복리·해지 플랜까지 정확해집니다</span>
+    </summary>
 
-  <!-- ===================== 탭 ===================== -->
-  <nav class="tabs" role="tablist" aria-label="진단 단계" id="tabs">
-    <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-tab="1" tabindex="0">
-      <i aria-hidden="true">1</i>진단 입력
-    </button>
-    <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2" tabindex="-1">
-      <i aria-hidden="true">2</i>상세 리포트
-    </button>
-    <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3" tabindex="-1">
-      <i aria-hidden="true">3</i>해지 실행 플랜
-    </button>
-  </nav>
-  <div style="padding:12px 16px; margin:16px 0; background:#0d1113; border:1px solid #1e293b; border-radius:8px; font-size:13px; color:#f1f5f9;">
-    <b>맞춤형 구독 해지 시나리오 요약:</b> 불필요한 구독과 렌탈 항목을 우선순위별로 정리하여 매월 예상 절약액과 위약금 발생 여부를 안내합니다.
-  </div>
+    <div class="detail-body">
 
-  <main>
+      <!-- ===================== 탭 ===================== -->
+      <nav class="tabs" role="tablist" aria-label="진단 단계" id="tabs">
+        <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-tab="1" tabindex="0">
+          <i aria-hidden="true">1</i>진단 입력
+        </button>
+        <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2" tabindex="-1">
+          <i aria-hidden="true">2</i>상세 리포트
+        </button>
+        <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3" tabindex="-1">
+          <i aria-hidden="true">3</i>해지 실행 플랜
+        </button>
+      </nav>
 
-    <!-- ===================== ① 진단 입력 ===================== -->
-    <section class="tabpanel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+      <main>
 
-      <section class="panel" aria-labelledby="baseTitle">
-        <div class="panel-head">
-          <h2 id="baseTitle">비교 기준</h2>
-          <span class="panel-note">등급·또래 비교에만 씁니다</span>
-        </div>
-        <p class="panel-sub">
-          월 소득을 넣으면 <b>소득 대비 고정비 비율</b>과 같은 가구 기준선을 함께 보여 줍니다.
-          넣지 않아도 등급과 절약액 계산은 그대로 동작합니다.
-        </p>
-        <div class="base-row">
-          <label class="field">
-            <span>월 소득 (세후)</span>
-            <span class="field-in">
-              <input id="incomeInput" type="text" inputmode="numeric" value="" placeholder="예: 3,000,000" aria-label="월 소득 세후">
-              <em>원</em>
-            </span>
-          </label>
-          <label class="field">
-            <span>가구원 수</span>
-            <span class="field-in field-in--select">
-              <select id="household" aria-label="가구원 수">
-                <option value="1">1인</option>
-                <option value="2">2인</option>
-                <option value="3">3인</option>
-                <option value="4">4인 이상</option>
-              </select>
-            </span>
-          </label>
-        </div>
-      </section>
+        <!-- ===================== ① 진단 입력 ===================== -->
+        <section class="tabpanel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
 
-      <section class="panel" aria-labelledby="inputTitle">
-        <div class="panel-head">
-          <h2 id="inputTitle">내 고정비 체크</h2>
-          <button class="link-btn" id="resetBtn" type="button">기본값으로</button>
-        </div>
-        <p class="panel-sub">
-          실제 청구서의 금액을 넣을수록 정확합니다. <b>월 요금·횟수</b>를 고치면 결과가 즉시 바뀝니다.
-          계산에 넣지 않을 항목은 왼쪽 스위치를 끄면 됩니다. 결제일은 <b>결제일 리마인더(.ics)</b>에 쓰입니다.
-        </p>
-        <div id="itemsRoot" style="display:grid; gap:4px;">
-          <!-- item rows are drawn by app.js from the item table -->
-        </div>
-        <div class="extra-fixed-items" style="margin-top:16px; display:grid; gap:8px;">
-          <label class="field extra-fixed-item" style="padding:10px; background:#0d1113; border-radius:6px; display:flex; justify-content:space-between; align-items:center;">
-            <span>정수기 렌탈 (월 32,000원)</span>
-            <input type="checkbox" checked aria-label="정수기 렌탈 포함">
-          </label>
-          <label class="field extra-fixed-item" style="padding:10px; background:#0d1113; border-radius:6px; display:flex; justify-content:space-between; align-items:center;">
-            <span>공기청정기 케어 (월 24,000원)</span>
-            <input type="checkbox" checked aria-label="공기청정기 케어 포함">
-          </label>
-          <label class="field extra-fixed-item" style="padding:10px; background:#0d1113; border-radius:6px; display:flex; justify-content:space-between; align-items:center;">
-            <span>헬스장 회원권 (월 70,000원)</span>
-            <input type="checkbox" checked aria-label="헬스장 회원권 포함">
-          </label>
-          <label class="check-card extra-fixed-item">
-            <span>정수기 렌탈 (월 30,000원)</span>
-            <input type="checkbox" checked aria-label="정수기 렌탈 포함">
-          </label>
-          <label class="check-card extra-fixed-item">
-            <span>기타 렌탈 (월 20,000원)</span>
-            <input type="checkbox" checked aria-label="기타 렌탈 포함">
-          </label>
-        </div>
-
-        <details class="custom-add" id="customAdd">
-          <summary>＋ 내 구독·고정비 직접 추가</summary>
-          <form class="custom-form" id="customForm" novalidate>
-            <label class="field">
-              <span>이름</span>
-              <span class="field-in"><input id="customName" type="text" maxlength="24" placeholder="예: 클래스101" required aria-label="추가할 항목 이름"></span>
-            </label>
-            <div class="custom-form-row">
+          <section class="panel" aria-labelledby="baseTitle">
+            <div class="panel-head">
+              <h2 id="baseTitle">비교 기준</h2>
+              <span class="panel-note">등급·또래 비교에만 씁니다</span>
+            </div>
+            <p class="panel-sub">
+              월 소득을 넣으면 <b>소득 대비 고정비 비율</b>과 같은 가구 기준선을 함께 보여 줍니다.
+              넣지 않아도 등급과 절약액 계산은 그대로 동작합니다.
+            </p>
+            <div class="base-row">
               <label class="field">
-                <span>분류</span>
-                <span class="field-in field-in--select">
-                  <select id="customCat" aria-label="추가할 항목 분류">
-                    <option value="ott">OTT·구독</option>
-                    <option value="tel">통신·인터넷</option>
-                    <option value="habit">배달·카페</option>
-                    <option value="fixed">카드·보험·멤버십</option>
-                  </select>
+                <span>월 소득 (세후)</span>
+                <span class="field-in">
+                  <input id="incomeInput" type="text" inputmode="numeric" value="" placeholder="예: 3,000,000" aria-label="월 소득 세후">
+                  <em>원</em>
                 </span>
               </label>
               <label class="field">
-                <span>월 금액</span>
-                <span class="field-in"><input id="customAmount" type="text" inputmode="numeric" placeholder="9,900" aria-label="추가할 항목 월 금액"><em>원</em></span>
-              </label>
-              <label class="field">
-                <span>결제일</span>
-                <span class="field-in"><input id="customDay" type="text" inputmode="numeric" placeholder="1~28" aria-label="추가할 항목 결제일"><em>일</em></span>
-              </label>
-            </div>
-            <label class="check-inline">
-              <input type="checkbox" id="customCancelable" checked>
-              <span>해지·요금제 변경으로 줄일 수 있는 항목</span>
-            </label>
-            <div class="custom-actions">
-              <button class="mm-btn" type="submit">추가하기</button>
-              <button class="mm-btn mm-btn--ghost" type="button" id="customCancel">닫기</button>
-            </div>
-            <p class="custom-msg" id="customMsg" role="status" aria-live="polite"></p>
-          </form>
-        </details>
-      </section>
-
-      <div class="next-row">
-        <button class="mm-btn" id="calcBtn" type="button">누수 진단 실행</button>
-        <button class="mm-btn mm-btn--ghost" id="toReport" type="button">상세 리포트 보기</button>
-        <button class="mm-btn mm-btn--ghost" id="copySummaryBtn" type="button">결과 요약 복사</button>
-      </div>
-
-      <div class="ads-wrap" style="margin:24px 0; text-align:center;">
-        <!-- MonoMint Tools Responsive Ad Unit -->
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="ca-pub-4329093663684341"
-             data-ad-slot="1234567890"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-        <script>
-             (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-      </div>
-
-      <section class="panel" style="margin-top:24px;">
-        <div class="panel-head">
-          <h2>고정비 절감 가이드</h2>
-          <span class="panel-note">함께 읽으면 좋은 글</span>
-        </div>
-        <p class="panel-sub">
-          <a href="guide.html" style="color: #38f2c7; text-decoration: underline;">고정비 절감 및 구독 해지 노하우 가이드 전문 보기 &rarr;</a>
-        </p>
-        <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="mm-btn mm-btn--ghost" type="button" onclick="if(navigator.share){navigator.share({title:'MonoMint 고정비 진단',text:'내 고정비 누수 진단 결과를 확인해보세요.',url:location.href}).catch(()=>{});}else{prompt('링크 복사',location.href);}">진단 결과 공유하기</button>
-        </div>
-      </section>
-
-      <section class="panel" style="margin-top:24px; text-align:center;">
-        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4329093663684341" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-      </section>
-
-      <section class="panel" style="margin-top:24px;" aria-labelledby="tipsTitle">
-        <div class="panel-head">
-          <h2 id="tipsTitle">고정비 절약 팁</h2>
-          <span class="panel-note">자주 묻는 절약법</span>
-        </div>
-        <details style="margin-top:12px; background:#0d1113; border:1px solid #1c2428; border-radius:8px; padding:12px;">
-          <summary style="cursor:pointer; font-weight:600; color:#38f2c7; min-height:44px; display:flex; align-items:center;">통신비와 구독 서비스 줄이는 법</summary>
-          <p style="margin-top:8px; color:#94a3b8; font-size:0.9rem; line-height:1.5;">선택약정 25% 할인과 알뜰폰 요금제로 변경하고, OTT는 동시 접속 인원을 모아 구독하면 매달 수만 원을 고정으로 아낄 수 있습니다.</p>
-        </details>
-        <details style="margin-top:8px; background:#0d1113; border:1px solid #1c2428; border-radius:8px; padding:12px;">
-          <summary style="cursor:pointer; font-weight:600; color:#38f2c7; min-height:44px; display:flex; align-items:center;">보험과 카드 연회비 정비 요령</summary>
-          <p style="margin-top:8px; color:#94a3b8; font-size:0.9rem; line-height:1.5;">쓰지 않는 신용카드는 즉시 해지하여 연회비를 아끼고, 중복 가입된 보험은 리모델링을 통해 불필요한 특약을 정리하세요.</p>
-        </details>
-      </section>
-
-      <section class="panel" style="text-align:center; padding:1.5rem; color:#94a3b8; font-size:0.9rem;">
-        <p><b>고정비 절감 팁:</b> 통신비는 선택약정 25% 할인과 알뜰폰 요금제로 변경하고, OTT는 동시 접속 인원을 모아 구독하면 매달 수만 원을 고정으로 아낄 수 있습니다.</p>
-      </section>
-
-      <section class="panel" style="text-align:center; padding:1.5rem; color:#94a3b8; font-size:0.9rem;">
-        <p><b>고정비 절감 팁:</b> 통신비는 선택약정 25% 할인과 알뜰폰 요금제로 변경하고, OTT는 동시 접속 인원을 모아 구독하면 매달 수만 원을 고정으로 아낄 수 있습니다.</p>
-      </section>
-      <noscript>
-        <p class="noscript">
-          이 도구는 브라우저에서 바로 계산합니다. JavaScript를 켜면 등급·차트·리마인더가 표시됩니다.
-          계산 기준과 절약 사례는 <a href="guide.html">가이드</a>에서 읽을 수 있습니다.
-        </p>
-      </noscript>
-    </section>
-
-    <!-- ===================== ② 상세 리포트 ===================== -->
-    <section class="tabpanel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-
-      <section class="score-card" aria-labelledby="scoreTitle">
-        <div class="score-ring-wrap">
-          <svg id="scoreRing" class="score-ring" viewBox="0 0 132 132" role="img" aria-label="누수 건강 점수 100점 만점">
-            <circle cx="66" cy="66" r="56" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="9"/>
-            <circle id="scoreArc" cx="66" cy="66" r="56" fill="none" stroke="#38f2c7" stroke-width="9"
-                    stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="352"
-                    transform="rotate(-90 66 66)"/>
-          </svg>
-          <div class="score-center">
-            <b id="scoreNum">–</b>
-          </div>
-        </div>
-        <div class="score-side">
-          <div class="score-badge-row">
-            <span class="grade-badge" id="gradeBadge" data-grade="-">–</span>
-            <span class="grade-name" id="gradeName">진단 대기</span>
-          </div>
-          <h2 id="scoreTitle" class="score-title">고정비 누수 건강 등급 · 100점 만점</h2>
-          <p class="score-desc" id="gradeDesc">항목을 하나 켜면 등급이 계산됩니다.</p>
-        </div>
-        <ul class="sub-metrics" id="subMetrics"></ul>
-      </section>
-
-      <section class="panel gauge-card" aria-labelledby="gaugeTitle">
-        <div class="panel-head">
-          <h2 id="gaugeTitle">같은 가구 기준선 대비</h2>
-          <span class="panel-note" id="gaugeNote">소득을 넣으면 비교합니다</span>
-        </div>
-        <p class="gauge-headline" id="gaugeHeadline">월 소득을 넣으면 소득 대비 고정비 비율이 나옵니다.</p>
-        <div class="gauge" id="gauge" data-state="na">
-          <div class="gauge-track">
-            <div class="gauge-fill" id="gaugeFill" style="width:0%"></div>
-            <div class="gauge-mark" id="gaugeMark" style="left:0%">
-              <span id="gaugeMarkLabel">기준선</span>
-            </div>
-          </div>
-          <ul class="gauge-scale" aria-hidden="true">
-            <li>0%</li><li>15%</li><li>30%</li><li>45%</li><li>60%</li>
-          </ul>
-        </div>
-        <div class="gauge-legend">
-          <span><i class="dot dot--fill" aria-hidden="true"></i>내 고정비 비율 <b id="gaugeMine">–</b></span>
-          <span><i class="dot dot--line" aria-hidden="true"></i>권장선 <b id="gaugeGuide">–</b></span>
-        </div>
-        <p class="gauge-cap" id="gaugeCap">
-          권장선은 세후 소득의 30% 안팎을 고정비 상한으로 보는 재무설계 통념입니다(1인 30% · 2인 33% · 3인 36% · 4인 38%). 통계가 아닌 참고선입니다.
-        </p>
-      </section>
-
-      <section class="panel" aria-labelledby="moneyTitle">
-        <div class="panel-head">
-          <h2 id="moneyTitle">한 달 새는 돈</h2>
-          <span class="diag" id="diagBadge" data-level="mid">계산 중</span>
-        </div>
-        <p class="result-big"><b id="monthLeak">0</b><span>원</span></p>
-        <p class="result-cap" id="resultCap">월 고정비를 계산하고 있습니다.</p>
-
-        <ul class="stats">
-          <li>
-            <span class="stat-k">1년이면</span>
-            <span class="stat-v" id="statYear">0<small>원</small></span>
-            <span class="stat-m" id="statYearM">월 × 12</span>
-          </li>
-          <li>
-            <span class="stat-k">5년 · 7% 복리</span>
-            <span class="stat-v" id="stat5">0<small>원</small></span>
-            <span class="stat-m" id="stat5M">원금 0원</span>
-          </li>
-          <li>
-            <span class="stat-k">10년 · 7% 복리</span>
-            <span class="stat-v" id="stat10">0<small>원</small></span>
-            <span class="stat-m" id="stat10M">연 7% 복리 가정</span>
-          </li>
-        </ul>
-
-        <div class="chart-block">
-          <div class="chart-head">
-            <h3>예금 3% vs 적립식 투자 7%</h3>
-            <span>월 복리 가정 · 10년</span>
-          </div>
-          <ul class="chart-legend">
-            <li><i aria-hidden="true"></i>투자 7%</li>
-            <li class="dep"><i aria-hidden="true"></i>예금 3%</li>
-            <li class="plain"><i aria-hidden="true"></i>그냥 모으기</li>
-          </ul>
-          <div class="chart">
-            <svg id="growthChart" viewBox="0 0 360 178" role="img"
-                 aria-label="매달 새는 돈을 연 7% 투자와 연 3% 예금으로 모았을 때의 10년 성장 곡선 비교"></svg>
-          </div>
-          <div class="sim-row">
-            <label class="sim-slider">
-              <span>월 적립액 <b id="simAmt">0원</b></span>
-              <input class="range" type="range" id="simRange" min="0" max="500000" step="10000" value="0" aria-label="복리 시뮬레이터 월 적립액">
-            </label>
-            <button class="link-btn" id="simReset" type="button">내 절약액으로</button>
-          </div>
-          <div class="tbl-wrap">
-            <table class="sim-table">
-              <caption>같은 금액을 3% 예금과 7% 적립식 투자로 모았을 때 (월 복리)</caption>
-              <thead>
-                <tr><th scope="col">기간</th><th scope="col" class="num">그냥 모으기</th><th scope="col" class="num">예금 3%</th><th scope="col" class="num">투자 7%</th><th scope="col" class="num">차이</th></tr>
-              </thead>
-              <tbody id="simBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <ul class="conv-cards" id="convCards" aria-label="이 돈이면 살 수 있는 것"></ul>
-        <p class="conv-note">환산 가격은 2026년 12월 인터넷 최저가·정가를 대략 반올림한 참고값입니다. 세금·물가는 반영하지 않았습니다.</p>
-
-        <div class="chart-block" style="margin-top:24px;">
-          <div class="chart-head">
-            <h3>간이 고정비 절감 계산기</h3>
-            <span>목표 절감액 시뮬레이션</span>
-          </div>
-          <div style="padding:16px 0;">
-            <p style="font-size:0.9rem; color:#94a3b8; margin-bottom:12px;">매월 줄이고 싶은 금액을 입력하면 1년, 5년, 10년 뒤 확보되는 자산을 계산합니다.</p>
-            <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px; font-size:0.9rem; color:#e2e8f0;">
-              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-                <input type="checkbox" id="targetSaveCheck" style="accent-color:#38f2c7; width:16px; height:16px;">
-                <span>실시간 절약 목표로 반영</span>
+                <span>가구원 수</span>
+                <span class="field-in field-in--select">
+                  <select id="household" aria-label="가구원 수">
+                    <option value="1">1인</option>
+                    <option value="2">2인</option>
+                    <option value="3">3인</option>
+                    <option value="4">4인 이상</option>
+                  </select>
+                </span>
               </label>
             </div>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <input type="number" id="quickSaveInput" placeholder="예: 50000" style="background:#0d1113; border:1px solid #1c2428; border-radius:8px; color:#fff; padding:10px 14px; font-size:1rem; flex:1; min-width:180px;" value="50000">
-              <button type="button" class="link-btn" id="quickCalcBtn" style="padding:10px 16px; background:#38f2c7; color:#060809; border:none; border-radius:8px; font-weight:600; cursor:pointer;">계산하기</button>
+          </section>
+
+          <section class="panel" aria-labelledby="inputTitle">
+            <div class="panel-head">
+              <h2 id="inputTitle">내 고정비 체크</h2>
+              <button class="link-btn" id="resetBtn" type="button">기본값으로</button>
             </div>
-            <div id="quickCalcResult" style="margin-top:16px; font-size:0.95rem; color:#e2e8f0; line-height:1.6;"></div>
+            <p class="panel-sub">
+              실제 청구서의 금액을 넣을수록 정확합니다. <b>월 요금·횟수</b>를 고치면 결과가 즉시 바뀝니다.
+              계산에 넣지 않을 항목은 왼쪽 스위치를 끄면 됩니다. 결제일은 <b>결제일 리마인더(.ics)</b>에 쓰입니다.
+            </p>
+            <div id="itemsRoot">
+              <!-- item rows are drawn by app.js from the item table -->
+            </div>
+
+            <details class="custom-add" id="customAdd">
+              <summary>＋ 내 구독·고정비 직접 추가</summary>
+              <form class="custom-form" id="customForm" novalidate>
+                <label class="field">
+                  <span>이름</span>
+                  <span class="field-in"><input id="customName" type="text" maxlength="24" placeholder="예: 클래스101" required aria-label="추가할 항목 이름"></span>
+                </label>
+                <div class="custom-form-row">
+                  <label class="field">
+                    <span>분류</span>
+                    <span class="field-in field-in--select">
+                      <select id="customCat" aria-label="추가할 항목 분류">
+                        <option value="ott">OTT·구독</option>
+                        <option value="tel">통신·인터넷</option>
+                        <option value="habit">배달·카페</option>
+                        <option value="fixed">카드·보험·멤버십</option>
+                      </select>
+                    </span>
+                  </label>
+                  <label class="field">
+                    <span>월 금액</span>
+                    <span class="field-in"><input id="customAmount" type="text" inputmode="numeric" placeholder="9,900" aria-label="추가할 항목 월 금액"><em>원</em></span>
+                  </label>
+                  <label class="field">
+                    <span>결제일</span>
+                    <span class="field-in"><input id="customDay" type="text" inputmode="numeric" placeholder="1~28" aria-label="추가할 항목 결제일"><em>일</em></span>
+                  </label>
+                </div>
+                <label class="check-inline">
+                  <input type="checkbox" id="customCancelable" checked>
+                  <span>해지·요금제 변경으로 줄일 수 있는 항목</span>
+                </label>
+                <div class="custom-actions">
+                  <button class="mm-btn" type="submit">추가하기</button>
+                  <button class="mm-btn mm-btn--ghost" type="button" id="customCancel">닫기</button>
+                </div>
+                <p class="custom-msg" id="customMsg" role="status" aria-live="polite"></p>
+              </form>
+            </details>
+          </section>
+
+          <div class="next-row">
+            <button class="mm-btn" id="calcBtn" type="button">누수 진단 실행</button>
+            <button class="mm-btn mm-btn--ghost" id="toReport" type="button">상세 리포트 보기</button>
           </div>
-        </div>
-      </section>
 
-      <section class="panel" aria-labelledby="leakTitle">
-        <div class="panel-head">
-          <h2 id="leakTitle">어디서 새는가</h2>
-          <span class="panel-note">회색 지금 · 민트 줄일 수 있음</span>
-        </div>
-        <ul class="bars" aria-label="항목별 새는 돈" style="background:#0d1113;border:1px solid #1c2428;border-radius:12px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,0.4);">
-          <li class="bar-row" data-bar="ott">
-            <span class="bar-name">OTT·구독</span>
-            <span class="bar-track"><i class="bar-now"></i><i class="bar-save"></i></span>
-            <span class="bar-val">0<i>원</i></span>
-          </li>
-          <li class="bar-row" data-bar="tel">
-            <span class="bar-name">통신·인터넷</span>
-            <span class="bar-track"><i class="bar-now"></i><i class="bar-save"></i></span>
-            <span class="bar-val">0<i>원</i></span>
-          </li>
-          <li class="bar-row" data-bar="habit">
-            <span class="bar-name">배달·카페</span>
-            <span class="bar-track"><i class="bar-now"></i><i class="bar-save"></i></span>
-            <span class="bar-val">0<i>원</i></span>
-          </li>
-          <li class="bar-row" data-bar="fixed">
-            <span class="bar-name">카드·보험</span>
-        </ul>
-        <div style="margin-top:16px;padding:12px 16px;background:#0d1113;border:1px solid #1c2428;border-radius:8px;color:#94a3b8;font-size:0.85rem;line-height:1.5;">
-          <b>고정비 절감 팁:</b> 사용하지 않는 구독 서비스는 즉시 해지하고, 통신비는 요금제 하향 또는 알뜰폰 전환을 검토하세요. 작은 지출을 줄이는 것이 장기 자산 형성의 첫걸음입니다.
-        </div>
-            <span class="bar-track"><i class="bar-now"></i><i class="bar-save"></i></span>
-            <span class="bar-val">0<i>원</i></span>
-          </li>
-        </ul>
-        <p class="diag-text" id="diagText">항목을 하나 켜면 바로 계산합니다.</p>
-        <div style="margin-top:12px;padding:14px;background:#0d1113;border:1px solid #38f2c7;border-radius:8px;border-left:3px solid #38f2c7;">
-          <div style="font-size:0.85rem;color:#38f2c7;font-weight:600;margin-bottom:4px;">예상 연간 절감액 (복리 환산 포함)</div>
-          <div style="font-size:1.2rem;color:#38f2c7;font-weight:700;" id="expectedYearlySavings">0원</div>
-          <div style="font-size:0.8rem;color:#94a3b8;margin-top:4px;">1년 동안 아낀 금액을 모았을 때 체감되는 연간 누적 환산 금액입니다.</div>
-        </div>
-        <div style="margin-top:12px;margin-bottom:16px;padding:12px;background:#0d1113;border:1px solid #1c2428;border-radius:8px;">
-          <details>
-            <summary style="cursor:pointer;font-size:0.85rem;color:#38f2c7;font-weight:600;">토글형 일년 총 누수액 요약 보기</summary>
-            <div style="margin-top:8px;font-size:0.9rem;color:#e2e8f0;" id="toggleYearLeakSummary">항목을 선택하면 1년 동안 새어나가는 총 금액이 표시됩니다.</div>
-          </details>
-        </div>
-        <div style="margin-top:16px;padding:12px;background:#0d1113;border:1px solid #1c2428;border-radius:8px;text-align:center;">
-          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4329093663684341" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-        </div>
-      </section>
-
-      <section class="panel" aria-labelledby="shareTitle">
-        <div class="panel-head">
-          <h2 id="shareTitle">결과 공유·저장</h2>
-          <span class="panel-note">서버 저장 없음</span>
-        </div>
-        <div style="margin-bottom:16px;padding:12px;background:#0d1113;border:1px solid #1c2428;border-radius:8px;text-align:center;">
-          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4329093663684341" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-        </div>
-        <div class="share-row" role="group" aria-label="결과 내보내기">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button class="mm-btn" id="copyBtn" type="button">결과 링크 복사</button>
-            <button class="mm-btn mm-btn--ghost" id="copyBottomTextBtn" type="button">텍스트 복사</button>
-            <span id="copyStatusMsg" style="font-size:0.8rem;color:#38f2c7;display:none;">복사 완료!</span>
-          </div>
-          <button class="mm-btn mm-btn--ghost" id="imageBtn" type="button">이미지 저장</button>
-          <button class="mm-btn mm-btn--ghost" id="copyTextBtn" type="button">결과 텍스트 복사</button>
-          <button class="mm-btn mm-btn--ghost" id="shareSavingsBtn" type="button">절감액 공유</button>
-          <button class="mm-btn mm-btn--ghost" id="shareTipBtn" type="button">맞춤형 절약 팁 공유</button>
-          <a class="mm-btn mm-btn--ghost" id="twitterShareBtn" href="https://twitter.com/intent/tweet?text=%EA%3%A0%EC%A0%95%EB%B9%84%20%EB%88%4" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">X 공유</a>
-          <a class="mm-btn mm-btn--ghost" id="facebookShareBtn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmonomint-lab.github.io%2FMonomint.Tools%2F" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">페이스북 공유</a>
-        </div>
-        <p class="share-note">
-          링크에는 <b>체크한 항목과 금액만</b> 담깁니다(주소 뒤 <code>#s=</code>). 서버에 저장하지 않으므로
-          링크를 받은 사람도 자기 브라우저에서 같은 조건으로 열어 볼 수 있습니다.
-        </p>
-        <div style="margin-top:16px;padding:12px;background:#0d1113;border:1px solid #1c2428;border-radius:8px;text-align:center;">
-          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4329093663684341" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-        </div>
-        <div style="margin-top:16px;padding:12px;background:#0d1113;border:1px solid #1c2428;border-radius:8px;text-align:center;">
-          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4329093663684341" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-        </div>
-        <div style="margin-top:16px;padding:12px;background:#0d1113;border:1px solid #1c2428;border-radius:8px;text-align:center;">
-          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4329093663684341" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-        </div>
-        <div style="margin-top:16px;text-align:center;display:flex;flex-direction:column;gap:8px;">
-          <button class="mm-btn mm-btn--ghost" id="resetBtn" type="button" style="width:100%;min-height:44px;">새 진단하기</button>
-          <button class="mm-btn mm-btn--ghost" id="shareLinkBtn" type="button" style="width:100%;min-height:44px;">공유용 링크 복사</button>
-          <button class="mm-btn mm-btn--ghost" id="shareTextResultBtn" type="button" style="width:100%;min-height:44px;">결과 텍스트 공유하기</button>
-        </div>
-      </section>
-    </section>
-
-    <hr class="mm-divider" aria-hidden="true">
-    <!-- ===================== ③ 해지 실행 플랜 ===================== -->
-    <section class="tabpanel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
-
-      <section class="panel plan-summary" aria-labelledby="planTitle">
-        <div class="panel-head">
-          <h2 id="planTitle">실행 플랜</h2>
-          <span class="panel-note" id="planCount">0건 선택</span>
-        </div>
-        <p class="plan-lead">
-          지금 월 <b id="planNow">0</b>원 중 <b id="chosenMonth">0</b>원을 줄이면
-          월 <b id="afterNow">0</b>원이 남고, 연 <b id="chosenYear">0</b>원이 남습니다.
-        </p>
-        <ul class="plan-list" id="planList"></ul>
-        <p class="plan-total" id="planTotal">실행하면 월 <b>0원</b> · 연 <b>0원</b> (아메리카노 약 <span id="coffeeCount">0</span>잔)</p>
-        <div class="share-row">
-          <button class="mm-btn" id="icsBtn" type="button">결제일 알림 .ics</button>
-          <button class="mm-btn mm-btn--ghost" id="csvBtn" type="button">CSV 내보내기</button>
-        </div>
-        <p class="share-note">
-          <b>.ics</b>는 구글 캘린더·애플 캘린더에 그대로 넣을 수 있습니다. 결제일 <b>3일 전</b> 알림이 함께 들어가고,
-          고른 실행 항목은 결제 3일 전에 ‘해지하기’ 일정으로 한 번 더 잡힙니다.
-        </p>
-      </section>
-
-      <section class="panel" aria-labelledby="wizardTitle">
-        <div class="panel-head">
-          <h2 id="wizardTitle">해지 실행 마법사</h2>
-          <span class="panel-note">누르면 공식 페이지로 이동</span>
-        </div>
-        <p class="panel-sub">
-          서비스별 <b>공식 해지·요금제 변경 페이지</b>로 바로 갑니다. 이미 처리한 항목은 체크해 두면
-          진행률이 남습니다(기기에 저장).
-        </p>
-        <ul class="wizard-list" id="wizardList"></ul>
-        <p class="wizard-foot" id="wizardFoot">실행할 항목을 ① 진단 입력에서 고르면 여기에 단계가 생깁니다.</p>
-      </section>
-
-      <section class="panel" aria-labelledby="calTitle">
-        <div class="panel-head">
-          <h2 id="calTitle">결제일 캘린더</h2>
-          <span class="panel-note" id="calMonth">이번 달</span>
-        </div>
-        <p class="panel-sub">켜 둔 항목의 결제일을 이번 달 달력에 표시합니다. 날짜를 고치면 바로 반영됩니다.</p>
-        <div class="cal-week" aria-hidden="true">
-          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
-        </div>
-        <div class="cal-grid" id="calGrid" role="grid" aria-label="결제일 달력"></div>
-        <ul class="cal-next" id="calNext"></ul>
-      </section>
-
-      <section class="panel" aria-labelledby="allTitle">
-        <div class="panel-head">
-          <h2 id="allTitle">구독·고정비 전체 내역</h2>
-          <span class="panel-note">CSV로 내보낼 수 있습니다</span>
-        </div>
-        <ul class="all-list" id="allList" aria-label="켜 둔 구독·고정비 전체 내역"></ul>
-        <p class="share-note">켜 둔 항목만 표시합니다. 금액은 월 환산이고, ‘실행’ 표시는 ③ 실행 플랜에서 고른 항목입니다.</p>
-      </section>
-
-      <section class="panel" aria-labelledby="checkTitle">
-        <div class="panel-head">
-          <h2 id="checkTitle">해지 전 3분 체크</h2>
-          <span class="panel-note">누르면 체크로 남습니다</span>
-        </div>
-        <p class="panel-sub">해지·변경 전에 이 다섯 가지만 확인하면 대부분의 손실을 피할 수 있습니다.</p>
-        <ul class="check-list">
-          <li>
-            <label>
-              <input type="checkbox">
-              <span><b>남은 이용권·잔여 결제 확인</b>연간 결제는 남은 기간의 일할 환불 규정이 서비스마다 다릅니다.</span>
-            </label>
-          </li>
-          <li>
-            <label>
-              <input type="checkbox">
-              <span><b>가족·지인과 공유 중인 계정인지</b>내가 해지하면 같이 쓰던 사람도 끊깁니다. 먼저 알리고 대안을 정하세요.</span>
-            </label>
-          </li>
-          <li>
-            <label>
-              <input type="checkbox">
-              <span><b>앱스토어 자동 결제도 함께 정리</b>앱에서 결제했다면 서비스 해지와 별개로 스토어 구독을 꺼야 합니다.</span>
-            </label>
-          </li>
-          <li>
-            <label>
-              <input type="checkbox">
-              <span><b>통신은 약정·위약금부터</b>약정이 남아 있으면 번호이동 전에 위약금과 할인 반환금을 계산해 보세요.</span>
-            </label>
-          </li>
-          <li>
-            <label>
-              <input type="checkbox">
-              <span><b>보험은 해지보다 점검</b>중복 보장을 정리하거나 납입 주기를 바꾸는 편이 낫습니다. 해지는 마지막 선택입니다.</span>
-            </label>
-          </li>
-        </ul>
-      </section>
-
-      <section class="panel" aria-labelledby="savingTipsTitle">
-        <div class="panel-head">
-          <h2 id="savingTipsTitle">항목별 세부 절약 팁</h2>
-        </div>
-        <ul class="basis" style="margin-bottom:24px; padding-left:20px;">
-          <li>
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-              <span><b>구독 서비스</b>: 한 번에 2개 이상 동시 이용 중인 OTT·음원 플랫폼은 연간 결제보다 월별 로테이션(한 달씩 돌아가며 구독)을 적용하세요.</span>
-              <button class="mm-btn mm-btn--ghost" type="button" style="padding:4px 8px; font-size:0.75rem; min-height:auto; white-space:nowrap;" onclick="navigator.clipboard.writeText('한 번에 2개 이상 동시 이용 중인 OTT·음원 플랫폼은 연간 결제보다 월별 로테이션(한 달씩 돌아가며 구독)을 적용하세요.'); this.textContent='복사됨'; setTimeout(()=>this.textContent='복사', 1500);">복사</button>
+          <section class="panel" aria-labelledby="tipsTitle">
+            <div class="panel-head">
+              <h2 id="tipsTitle">고정비 절약 팁</h2>
+              <span class="panel-note">자주 묻는 절약법</span>
             </div>
-          </li>
-          <li>
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-              <span><b>통신비·알뜰폰</b>: 선택약정 할인 기간 만료 여부를 확인하고, 데이터 사용량에 맞춰 알뜰폰 요금제로 이동 시 월 평균 2~3만 원이 즉시 절약됩니다.</span>
-              <button class="mm-btn mm-btn--ghost" type="button" style="padding:4px 8px; font-size:0.75rem; min-height:auto; white-space:nowrap;" onclick="navigator.clipboard.writeText('선택약정 할인 기간 만료 여부를 확인하고, 데이터 사용량에 맞춰 알뜰폰 요금제로 이동 시 월 평균 2~3만 원이 즉시 절약됩니다.'); this.textContent='복사됨'; setTimeout(()=>this.textContent='복사', 1500);">복사</button>
+            <details class="tip">
+              <summary>통신비와 구독 서비스 줄이는 법</summary>
+              <p>선택약정 25% 할인과 알뜰폰 요금제로 변경하고, OTT는 동시 접속 인원을 모아 구독하면 매달 수만 원을 고정으로 아낄 수 있습니다.</p>
+            </details>
+            <details class="tip">
+              <summary>보험과 카드 연회비 정비 요령</summary>
+              <p>쓰지 않는 신용카드는 즉시 해지하여 연회비를 아끼고, 중복 가입된 보험은 리모델링을 통해 불필요한 특약을 정리하세요.</p>
+            </details>
+            <p class="panel-sub" style="margin-top:12px">
+              <a href="guide.html">고정비 절감·구독 해지 노하우 가이드 전문 보기 →</a>
+            </p>
+          </section>
+
+          <noscript>
+            <p class="noscript">
+              이 도구는 브라우저에서 바로 계산합니다. JavaScript를 켜면 등급·차트·리마인더가 표시됩니다.
+              계산 기준과 절약 사례는 <a href="guide.html">가이드</a>에서 읽을 수 있습니다.
+            </p>
+          </noscript>
+        </section>
+
+        <!-- ===================== ② 상세 리포트 ===================== -->
+        <section class="tabpanel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+
+          <section class="score-card" aria-labelledby="scoreTitle">
+            <div class="score-ring-wrap">
+              <svg id="scoreRing" class="score-ring" viewBox="0 0 132 132" role="img" aria-label="누수 건강 점수 100점 만점">
+                <circle cx="66" cy="66" r="56" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="9"/>
+                <circle id="scoreArc" cx="66" cy="66" r="56" fill="none" stroke="#38f2c7" stroke-width="9"
+                        stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="352"
+                        transform="rotate(-90 66 66)"/>
+              </svg>
+              <div class="score-center">
+                <b id="scoreNum">–</b>
+              </div>
             </div>
-          </li>
-          <li><b>배달·카페 습관</b>: 배달앱 구독료 및 최소주문금액 압박에서 벗어나 포장(픽업)을 활용하거나, 사내 카페테리아 및 텀블러 이용으로 월 4회 이상 줄이세요.</li>
-          <li><b>카드 연회비·보험</b>: 1년 동안 실적이 없어 혜택을 못 받은 신용카드는 즉시 해지하고, 실손보험은 중복 가입 내역이 없는지 꼼꼼히 점검하세요.</li>
-        </ul>
-      </section>
+            <div class="score-side">
+              <div class="score-badge-row">
+                <span class="grade-badge" id="gradeBadge" data-grade="-">–</span>
+                <span class="grade-name" id="gradeName">진단 대기</span>
+              </div>
+              <h2 id="scoreTitle" class="score-title">고정비 누수 건강 등급 · 100점 만점</h2>
+              <p class="score-desc" id="gradeDesc">항목을 하나 켜면 등급이 계산됩니다.</p>
+            </div>
+            <ul class="sub-metrics" id="subMetrics"></ul>
+          </section>
 
-      <section class="panel" aria-labelledby="cancelGuideTitle">
-        <div class="panel-head">
-          <h2 id="cancelGuideTitle">1클릭 원클릭 해지 가이드</h2>
-        </div>
-        <p class="panel-desc" style="margin-bottom:12px; font-size:14px; color:var(--text-sub, #a0aab5);">자주 쓰는 구독 서비스와 통신사·멤버십의 공식 고객센터 및 해지 페이지 링크 모음입니다.</p>
-        <ul class="basis" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:8px; list-style:none; padding:0;">
-          <li><a href="https://www.netflix.com/youraccount" target="_blank" rel="noopener" style="display:block; padding:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:6px; color:var(--text, #fff); text-decoration:none; text-align:center;">넷플릭스 해지 ↗</a></li>
-          <li><a href="https://www.youtube.com/paid_memberships" target="_blank" rel="noopener" style="display:block; padding:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:6px; color:var(--text, #fff); text-decoration:none; text-align:center;">유튜브 프리미엄 ↗</a></li>
-          <li><a href="https://www.tving.com/my/myinfo" target="_blank" rel="noopener" style="display:block; padding:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:6px; color:var(--text, #fff); text-decoration:none; text-align:center;">티빙 해지 ↗</a></li>
-          <li><a href="https://www.coupang.com/np/goldbox/member/membership" target="_blank" rel="noopener" style="display:block; padding:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:6px; color:var(--text, #fff); text-decoration:none; text-align:center;">쿠팡 와우 해지 ↗</a></li>
-          <li><a href="https://nid.naver.com/membership/contents/home" target="_blank" rel="noopener" style="display:block; padding:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:6px; color:var(--text, #fff); text-decoration:none; text-align:center;">네이버 멤버십 ↗</a></li>
-          <li><a href="https://www.melon.com/my/myinfo_inform_edit.htm" target="_blank" rel="noopener" style="display:block; padding:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:6px; color:var(--text, #fff); text-decoration:none; text-align:center;">멜론 해지 ↗</a></li>
-        </ul>
-        <p style="margin-top:24px; margin-bottom:12px; font-size:13px; color:var(--text-sub, #a0aab5); text-align:center;">추천 툴: <a href="https://monomint-lab.github.io/Monomint.Web-Arcade/" style="color:var(--primary, #38f2c7); text-decoration:underline;">MonoMint 도구 모음</a>에서 다른 유틸리티도 확인해보세요.</p>
-      </section>
+          <section class="panel gauge-card" aria-labelledby="gaugeTitle">
+            <div class="panel-head">
+              <h2 id="gaugeTitle">같은 가구 기준선 대비</h2>
+              <span class="panel-note" id="gaugeNote">소득을 넣으면 비교합니다</span>
+            </div>
+            <p class="gauge-headline" id="gaugeHeadline">월 소득을 넣으면 소득 대비 고정비 비율이 나옵니다.</p>
+            <div class="gauge" id="gauge" data-state="na">
+              <div class="gauge-track">
+                <div class="gauge-fill" id="gaugeFill" style="width:0%"></div>
+                <div class="gauge-mark" id="gaugeMark" style="left:0%">
+                  <span id="gaugeMarkLabel">기준선</span>
+                </div>
+              </div>
+              <ul class="gauge-scale" aria-hidden="true">
+                <li>0%</li><li>15%</li><li>30%</li><li>45%</li><li>60%</li>
+              </ul>
+            </div>
+            <div class="gauge-legend">
+              <span><i class="dot dot--fill" aria-hidden="true"></i>내 고정비 비율 <b id="gaugeMine">–</b></span>
+              <span><i class="dot dot--line" aria-hidden="true"></i>권장선 <b id="gaugeGuide">–</b></span>
+            </div>
+            <p class="gauge-cap" id="gaugeCap">
+              권장선은 세후 소득의 30% 안팎을 고정비 상한으로 보는 재무설계 통념입니다(1인 30% · 2인 33% · 3인 36% · 4인 38%). 통계가 아닌 참고선입니다.
+            </p>
+          </section>
 
-      <div class="panel" id="leakFinderResult" style="padding:16px; text-align:left; background:rgba(56,242,199,0.03); border:1px solid rgba(56,242,199,0.15);">
-        <div style="margin-bottom:16px; text-align:center;">
-          <a href="https://monomint-lab.github.io/Monomint.Web-Arcade/" style="display:inline-block; width:100%; max-width:280px; padding:12px; background:var(--primary, #38f2c7); color:#060809; border-radius:6px; font-weight:700; font-size:14px; text-decoration:none; text-align:center;">아케이드 게임 바로가기 ↗</a>
-        </div>
-        <p style="font-size:13px; color:var(--text-sub, #a0aab5); margin-bottom:8px; text-align:center;">구독 해지 템플릿</p>
-        <p style="font-size:13px; color:var(--text, #fff); margin-bottom:12px; word-break:break-all; text-align:center;">"본 구독 서비스의 이용을 종료하며 자동 결제 해지를 요청합니다. 잔여 기간 환불 및 즉시 해지를 처리해 주세요."</p>
-        <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
-          <button class="mm-btn mm-btn--ghost" type="button" style="padding:8px 16px; font-size:0.85rem;" onclick="navigator.clipboard.writeText('본 구독 서비스의 이용을 종료하며 자동 결제 해지를 요청합니다. 잔여 기간 환불 및 즉시 해지를 처리해 주세요.'); this.textContent='복사 완료'; setTimeout(()=>this.textContent='구독 해지 템플릿 복사', 1500);">구독 해지 템플릿 복사</button>
-          <button class="mm-btn mm-btn--ghost" type="button" style="padding:8px 16px; font-size:0.85rem;" onclick="navigator.clipboard.writeText('본 구독 서비스의 이용을 종료하며 자동 결제 해지를 요청합니다. 잔여 기간 환불 및 즉시 해지를 처리해 주세요.'); this.textContent='해지 이메일 템플릿 복사됨'; setTimeout(()=>this.textContent='해지 이메일 템플릿 복사', 1500);">해지 이메일 템플릿 복사</button>
-        </div>
-        <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:12px; margin-top:12px;">
-          <p style="font-size:13px; font-weight:700; color:var(--text, #fff); margin-bottom:6px;">해지 방어 대처법 팁 3가지</p>
-          <ul style="font-size:12px; color:var(--text-sub, #a0aab5); padding-left:16px; margin:0; line-height:1.5;">
-            <li>상담원이 할인 혜택이나 3개월 무료를 제안해도 즉시 수락하지 말고 총 연간 비용을 재산단하세요.</li>
-            <li>해지 방어 프로세스 중 메뉴를 이탈하면 처리되지 않으므로 마지막 '최종 해지 완료' 화면까지 반드시 확인하세요.</li>
-            <li>해지 후 재가입 제한 기간이 있는 서비스인지 미리 확인하여 불필요한 가입 제한을 피하세요.</li>
-          </ul>
-        </div>
-        <p style="font-size:13px; color:var(--text-sub, #a0aab5); margin-top:12px; text-align:center;">간이 도구 바로가기: <a href="https://monomint-lab.github.io/Monomint.Web-Arcade/" style="color:var(--primary, #38f2c7); text-decoration:underline;">웹 아케이드</a> · <a href="https://monomint-lab.github.io/" style="color:var(--primary, #38f2c7); text-decoration:underline;">MonoMint 허브</a></p>
-        <div style="margin-top:16px; text-align:center;">
-          <a href="https://monomint-lab.github.io/Monomint.Web-Arcade/" style="display:inline-block; padding:10px 20px; background:rgba(56,242,199,0.1); border:1px solid rgba(56,242,199,0.3); border-radius:6px; color:var(--primary, #38f2c7); text-decoration:none; font-weight:700; font-size:14px;">MonoMint 웹 아케이드 바로가기 ↗</a>
-        </div>
-        <div style="margin-top:12px; font-size:13px; color:var(--text-sub, #a0aab5); text-align:center;">
-          관련 계산기: <a href="https://monomint-lab.github.io/Monomint.Tools/" style="color:var(--primary, #38f2c7); text-decoration:underline;">고정비 누수 진단 리포트</a> · <a href="https://monomint-lab.github.io/Monomint.Web-Arcade/" style="color:var(--primary, #38f2c7); text-decoration:underline;">웹 아케이드</a>
-        </div>
-      </div>
+          <section class="panel" aria-labelledby="moneyTitle">
+            <div class="panel-head">
+              <h2 id="moneyTitle">한 달 새는 돈</h2>
+              <span class="diag" id="diagBadge" data-level="mid">계산 중</span>
+            </div>
+            <p class="result-big"><b id="monthLeak">0</b><span>원</span></p>
+            <p class="result-cap" id="resultCap">월 고정비를 계산하고 있습니다.</p>
 
-      <section class="panel" aria-labelledby="basisTitle">
-        <div class="panel-head">
-          <h2 id="basisTitle">계산 기준</h2>
-        </div>
-        <ul class="basis">
-          <li><b>월 새는 돈</b> = 체크한 항목에서 줄일 수 있는 금액의 합(월). 실제로 고른 항목만 ‘실행 플랜’에 더합니다.</li>
-          <li><b>누수 건강 등급</b> = 100점에서 누수율(최대 52점, 습관 지출 감축은 제외한 구독·고정비 기준)·구독 밀도(18점)·습관 지출 비중(14점)·통신비 수준(8점)을 뺀 값. S 88 이상 · A 78 이상 · B 64 이상 · C 48 이상 · D 48 미만.</li>
-          <li><b>기회비용</b> = 월 새는 돈을 매달 적립하고 <b>연 7%</b>로 월 복리 운용했다고 가정한 미래가치. 예금 비교는 <b>연 3%</b>. 투자 권유가 아니라 비교용 가정입니다.</li>
-          <li><b>요금 기본값</b> = 2026년 12월 각 서비스 공시·보도 기준(넷플릭스 7,000·13,500·17,000원, 티빙 5,500·13,500원, 유튜브 프리미엄 14,900원, 쿠팡 와우 7,890원, 네이버 멤버십 4,900원 등). 요금은 자주 바뀌니 청구서 금액으로 고쳐 쓰세요.</li>
-          <li><b>알뜰폰 평균 32,700원</b> = 디지털미래연구소 ‘2026 통신요금지도’의 후불 요금제 정상가 평균(이통3사 49,100원).</li>
-          <li><b>가정 표시가 붙은 항목</b>(재약정 −8,000원, 자동차보험 −10%, 실손 −15%)은 개인 조건에 따라 달라지는 <b>가정값</b>입니다.</li>
-          <li><b>결제일 기본값</b>은 예시입니다. 카드 명세서의 실제 결제일로 고쳐야 알림이 맞습니다.</li>
-        </ul>
-      </section>
-    </section>
+            <ul class="stats">
+              <li>
+                <span class="stat-k">1년이면</span>
+                <span class="stat-v" id="statYear">0<small>원</small></span>
+                <span class="stat-m" id="statYearM">월 × 12</span>
+              </li>
+              <li>
+                <span class="stat-k">5년 · 7% 복리</span>
+                <span class="stat-v" id="stat5">0<small>원</small></span>
+                <span class="stat-m" id="stat5M">원금 0원</span>
+              </li>
+              <li>
+                <span class="stat-k">10년 · 7% 복리</span>
+                <span class="stat-v" id="stat10">0<small>원</small></span>
+                <span class="stat-m" id="stat10M">연 7% 복리 가정</span>
+              </li>
+            </ul>
 
-  </main>
+            <div class="chart-block">
+              <div class="chart-head">
+                <h3>예금 3% vs 적립식 투자 7%</h3>
+                <span>월 복리 가정 · 10년</span>
+              </div>
+              <ul class="chart-legend">
+                <li><i aria-hidden="true"></i>투자 7%</li>
+                <li class="dep"><i aria-hidden="true"></i>예금 3%</li>
+                <li class="plain"><i aria-hidden="true"></i>그냥 모으기</li>
+              </ul>
+              <div class="chart">
+                <svg id="growthChart" viewBox="0 0 360 178" role="img"
+                     aria-label="매달 새는 돈을 연 7% 투자와 연 3% 예금으로 모았을 때의 10년 성장 곡선 비교"></svg>
+              </div>
+              <div class="sim-row">
+                <label class="sim-slider">
+                  <span>월 적립액 <b id="simAmt">0원</b></span>
+                  <input class="range" type="range" id="simRange" min="0" max="500000" step="10000" value="0" aria-label="복리 시뮬레이터 월 적립액">
+                </label>
+                <button class="link-btn" id="simReset" type="button">내 절약액으로</button>
+              </div>
+              <div class="tbl-wrap">
+                <table class="sim-table">
+                  <caption>같은 금액을 3% 예금과 7% 적립식 투자로 모았을 때 (월 복리)</caption>
+                  <thead>
+                    <tr><th scope="col">기간</th><th scope="col" class="num">그냥 모으기</th><th scope="col" class="num">예금 3%</th><th scope="col" class="num">투자 7%</th><th scope="col" class="num">차이</th></tr>
+                  </thead>
+                  <tbody id="simBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <ul class="conv-cards" id="convCards" aria-label="이 돈이면 살 수 있는 것"></ul>
+            <p class="conv-note">환산 가격은 2026년 12월 인터넷 최저가·정가를 대략 반올림한 참고값입니다. 세금·물가는 반영하지 않았습니다.</p>
+          </section>
+
+          <section class="panel" aria-labelledby="leakTitle">
+            <div class="panel-head">
+              <h2 id="leakTitle">어디서 새는가</h2>
+              <span class="panel-note">회색 지금 · 민트 줄일 수 있음</span>
+            </div>
+            <ul class="bars" aria-label="항목별 새는 돈">
+              <li class="bar-row" data-bar="ott">
+                <span class="bar-name">OTT·구독</span>
+                <span class="bar-track"><i class="bar-now"></i><i class="bar-save"></i></span>
+                <span class="bar-val">0<i>원</i></span>
+              </li>
+              <li class="bar-row" data-bar="tel">
+                <span class="bar-name">통신·인터넷</span>
+                <span class="bar-track"><i class="bar-now"></i><i class="bar-save"></i></span>
+                <span class="bar-val">0<i>원</i></span>
+              </li>
+              <li class="bar-row" data-bar="habit">
+                <span class="bar-name">배달·카페</span>
+                <span class="bar-track"><i class="bar-now"></i><i class="bar-save"></i></span>
+                <span class="bar-val">0<i>원</i></span>
+              </li>
+              <li class="bar-row" data-bar="fixed">
+                <span class="bar-name">카드·보험</span>
+                <span class="bar-track"><i class="bar-now"></i><i class="bar-save"></i></span>
+                <span class="bar-val">0<i>원</i></span>
+              </li>
+            </ul>
+            <p class="diag-text" id="diagText">항목을 하나 켜면 바로 계산합니다.</p>
+
+            <div class="save-callout">
+              <span class="save-callout-k">1년 누적 절약 가능액</span>
+              <b id="expectedYearlySavings">0원</b>
+              <span class="save-callout-n">줄일 수 있는 금액(월)을 12개월 모은 값입니다.</span>
+            </div>
+
+            <details class="year-summary">
+              <summary>연간 누수 요약 자세히 보기</summary>
+              <p id="toggleYearLeakSummary">항목을 고르면 1년 동안 새어나가는 금액이 표시됩니다.</p>
+            </details>
+          </section>
+
+          <section class="panel" aria-labelledby="shareTitle">
+            <div class="panel-head">
+              <h2 id="shareTitle">결과 공유·저장</h2>
+              <span class="panel-note">서버 저장 없음</span>
+            </div>
+            <div class="share-row" role="group" aria-label="결과 내보내기">
+              <button class="mm-btn" id="copyBtn" type="button">결과 링크 복사</button>
+              <button class="mm-btn mm-btn--ghost" id="copyTextBtn" type="button">결과 텍스트 복사</button>
+              <button class="mm-btn mm-btn--ghost" id="imageBtn" type="button">이미지 저장</button>
+              <a class="mm-btn mm-btn--ghost" id="twitterShareBtn" href="https://twitter.com/intent/tweet?text=%EA%B3%A0%EC%A0%95%EB%B9%84%20%EB%88%84%EC%88%98%20%EC%A7%84%EB%8B%A8" target="_blank" rel="noopener">X 공유</a>
+              <a class="mm-btn mm-btn--ghost" id="facebookShareBtn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmonomint-lab.github.io%2FMonomint.Tools%2F" target="_blank" rel="noopener">페이스북 공유</a>
+            </div>
+            <p class="share-note">
+              링크에는 <b>체크한 항목과 금액만</b> 담깁니다(주소 뒤 <code>#s=</code>). 서버에 저장하지 않으므로
+              링크를 받은 사람도 자기 브라우저에서 같은 조건으로 열어 볼 수 있습니다.
+            </p>
+            <div class="share-foot">
+              <button class="mm-btn mm-btn--ghost" id="resetBottomBtn" type="button">새 진단하기</button>
+            </div>
+          </section>
+        </section>
+
+        <hr class="mm-divider" aria-hidden="true">
+
+        <!-- ===================== ③ 해지 실행 플랜 ===================== -->
+        <section class="tabpanel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+
+          <section class="panel plan-summary" aria-labelledby="planTitle">
+            <div class="panel-head">
+              <h2 id="planTitle">실행 플랜</h2>
+              <span class="panel-note" id="planCount">0건 선택</span>
+            </div>
+            <p class="plan-lead">
+              지금 월 <b id="planNow">0</b>원 중 <b id="chosenMonth">0</b>원을 줄이면
+              월 <b id="afterNow">0</b>원이 남고, 연 <b id="chosenYear">0</b>원이 남습니다.
+            </p>
+            <ul class="plan-list" id="planList"></ul>
+            <p class="plan-total" id="planTotal">실행하면 월 <b>0원</b> · 연 <b>0원</b></p>
+            <div class="share-row">
+              <button class="mm-btn" id="icsBtn" type="button">결제일 알림 .ics</button>
+              <button class="mm-btn mm-btn--ghost" id="csvBtn" type="button">CSV 내보내기</button>
+            </div>
+            <p class="share-note">
+              <b>.ics</b>는 구글 캘린더·애플 캘린더에 그대로 넣을 수 있습니다. 결제일 <b>3일 전</b> 알림이 함께 들어가고,
+              고른 실행 항목은 결제 3일 전에 ‘해지하기’ 일정으로 한 번 더 잡힙니다.
+            </p>
+          </section>
+
+          <section class="panel" aria-labelledby="wizardTitle">
+            <div class="panel-head">
+              <h2 id="wizardTitle">해지 실행 마법사</h2>
+              <span class="panel-note">누르면 공식 페이지로 이동</span>
+            </div>
+            <p class="panel-sub">
+              서비스별 <b>공식 해지·요금제 변경 페이지</b>로 바로 갑니다. 이미 처리한 항목은 체크해 두면
+              진행률이 남습니다(기기에 저장).
+            </p>
+            <ul class="wizard-list" id="wizardList"></ul>
+            <p class="wizard-foot" id="wizardFoot">실행할 항목을 ① 진단 입력에서 고르면 여기에 단계가 생깁니다.</p>
+          </section>
+
+          <section class="panel" aria-labelledby="calTitle">
+            <div class="panel-head">
+              <h2 id="calTitle">결제일 캘린더</h2>
+              <span class="panel-note" id="calMonth">이번 달</span>
+            </div>
+            <p class="panel-sub">켜 둔 항목의 결제일을 이번 달 달력에 표시합니다. 날짜를 고치면 바로 반영됩니다.</p>
+            <div class="cal-week" aria-hidden="true">
+              <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+            </div>
+            <div class="cal-grid" id="calGrid" role="grid" aria-label="결제일 달력"></div>
+            <ul class="cal-next" id="calNext"></ul>
+          </section>
+
+          <section class="panel" aria-labelledby="allTitle">
+            <div class="panel-head">
+              <h2 id="allTitle">구독·고정비 전체 내역</h2>
+              <span class="panel-note">CSV로 내보낼 수 있습니다</span>
+            </div>
+            <ul class="all-list" id="allList" aria-label="켜 둔 구독·고정비 전체 내역"></ul>
+            <p class="share-note">켜 둔 항목만 표시합니다. 금액은 월 환산이고, ‘실행’ 표시는 ③ 실행 플랜에서 고른 항목입니다.</p>
+          </section>
+
+          <section class="panel" aria-labelledby="checkTitle">
+            <div class="panel-head">
+              <h2 id="checkTitle">해지 전 3분 체크</h2>
+              <span class="panel-note">누르면 체크로 남습니다</span>
+            </div>
+            <p class="panel-sub">해지·변경 전에 이 다섯 가지만 확인하면 대부분의 손실을 피할 수 있습니다.</p>
+            <ul class="check-list">
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><b>남은 이용권·잔여 결제 확인</b>연간 결제는 남은 기간의 일할 환불 규정이 서비스마다 다릅니다.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><b>가족·지인과 공유 중인 계정인지</b>내가 해지하면 같이 쓰던 사람도 끊깁니다. 먼저 알리고 대안을 정하세요.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><b>앱스토어 자동 결제도 함께 정리</b>앱에서 결제했다면 서비스 해지와 별개로 스토어 구독을 꺼야 합니다.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><b>통신은 약정·위약금부터</b>약정이 남아 있으면 번호이동 전에 위약금과 할인 반환금을 계산해 보세요.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><b>보험은 해지보다 점검</b>중복 보장을 정리하거나 납입 주기를 바꾸는 편이 낫습니다. 해지는 마지막 선택입니다.</span>
+                </label>
+              </li>
+            </ul>
+          </section>
+
+          <section class="panel" aria-labelledby="savingTipsTitle">
+            <div class="panel-head">
+              <h2 id="savingTipsTitle">항목별 세부 절약 팁</h2>
+              <span class="panel-note">문구는 복사해 쓸 수 있습니다</span>
+            </div>
+            <ul class="basis">
+              <li>
+                <div class="tip-row">
+                  <span><b>구독 서비스</b>: 한 번에 2개 이상 동시 이용 중인 OTT·음원 플랫폼은 연간 결제보다 월별 로테이션(한 달씩 돌아가며 구독)을 적용하세요.</span>
+                  <button class="mm-btn mm-btn--ghost tip-copy" type="button" data-copy-text="한 번에 2개 이상 동시 이용 중인 OTT·음원 플랫폼은 연간 결제보다 월별 로테이션(한 달씩 돌아가며 구독)을 적용하세요.">복사</button>
+                </div>
+              </li>
+              <li>
+                <div class="tip-row">
+                  <span><b>통신비·알뜰폰</b>: 선택약정 할인 기간 만료 여부를 확인하고, 데이터 사용량에 맞춰 알뜰폰 요금제로 이동하면 월 평균 2~3만 원이 즉시 절약됩니다.</span>
+                  <button class="mm-btn mm-btn--ghost tip-copy" type="button" data-copy-text="선택약정 할인 기간 만료 여부를 확인하고, 데이터 사용량에 맞춰 알뜰폰 요금제로 이동하면 월 평균 2~3만 원이 즉시 절약됩니다.">복사</button>
+                </div>
+              </li>
+              <li><b>배달·카페 습관</b>: 배달앱 구독료 및 최소주문금액 압박에서 벗어나 포장(픽업)을 활용하거나, 사내 카페테리아 및 텀블러 이용으로 월 4회 이상 줄이세요.</li>
+              <li><b>카드 연회비·보험</b>: 1년 동안 실적이 없어 혜택을 못 받은 신용카드는 즉시 해지하고, 실손보험은 중복 가입 내역이 없는지 꼼꼼히 점검하세요.</li>
+            </ul>
+          </section>
+
+          <section class="panel" aria-labelledby="cancelGuideTitle">
+            <div class="panel-head">
+              <h2 id="cancelGuideTitle">1클릭 해지 바로가기</h2>
+              <span class="panel-note">공식 페이지만</span>
+            </div>
+            <p class="panel-sub">자주 쓰는 구독 서비스와 통신사·멤버십의 공식 해지 페이지 링크입니다.</p>
+            <ul class="cancel-links">
+              <li><a href="https://www.netflix.com/youraccount" target="_blank" rel="noopener">넷플릭스 해지 ↗</a></li>
+              <li><a href="https://www.youtube.com/paid_memberships" target="_blank" rel="noopener">유튜브 프리미엄 ↗</a></li>
+              <li><a href="https://www.tving.com/my/myinfo" target="_blank" rel="noopener">티빙 해지 ↗</a></li>
+              <li><a href="https://www.coupang.com/np/goldbox/member/membership" target="_blank" rel="noopener">쿠팡 와우 해지 ↗</a></li>
+              <li><a href="https://nid.naver.com/membership/contents/home" target="_blank" rel="noopener">네이버 멤버십 ↗</a></li>
+              <li><a href="https://www.melon.com/my/myinfo_inform_edit.htm" target="_blank" rel="noopener">멜론 해지 ↗</a></li>
+            </ul>
+          </section>
+
+          <section class="panel" aria-labelledby="letterTitle">
+            <div class="panel-head">
+              <h2 id="letterTitle">해지 요청 문구</h2>
+              <span class="panel-note">그대로 붙여넣기</span>
+            </div>
+            <p class="letter-text" id="cancelLetterText">"본 구독 서비스의 이용을 종료하며 자동 결제 해지를 요청합니다. 잔여 기간 환불 및 즉시 해지를 처리해 주세요."</p>
+            <div class="share-row">
+              <button class="mm-btn mm-btn--ghost" type="button" data-copy-text="본 구독 서비스의 이용을 종료하며 자동 결제 해지를 요청합니다. 잔여 기간 환불 및 즉시 해지를 처리해 주세요.">해지 요청 문구 복사</button>
+            </div>
+            <div class="letter-tips">
+              <p><b>해지 방어 대처법 3가지</b></p>
+              <ul>
+                <li>상담원이 할인 혜택이나 3개월 무료를 제안해도 즉시 수락하지 말고 총 연간 비용을 다시 계산하세요.</li>
+                <li>해지 방어 절차 중 메뉴를 이탈하면 처리되지 않으므로 마지막 '최종 해지 완료' 화면까지 확인하세요.</li>
+                <li>해지 후 재가입 제한 기간이 있는 서비스인지 미리 확인하세요.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="basisTitle">
+            <div class="panel-head">
+              <h2 id="basisTitle">계산 기준</h2>
+            </div>
+            <ul class="basis">
+              <li><b>월 새는 돈</b> = 체크한 항목에서 줄일 수 있는 금액의 합(월). 실제로 고른 항목만 ‘실행 플랜’에 더합니다.</li>
+              <li><b>누수 건강 등급</b> = 100점에서 누수율(최대 52점, 습관 지출 감축은 제외한 구독·고정비 기준)·구독 밀도(18점)·습관 지출 비중(14점)·통신비 수준(8점)을 뺀 값. S 88 이상 · A 78 이상 · B 64 이상 · C 48 이상 · D 48 미만.</li>
+              <li><b>기회비용</b> = 월 새는 돈을 매달 적립하고 <b>연 7%</b>로 월 복리 운용했다고 가정한 미래가치. 예금 비교는 <b>연 3%</b>. 투자 권유가 아니라 비교용 가정입니다.</li>
+              <li><b>퀵 진단 어림값</b> = 안 쓰는 구독은 평균 구독료 9,900원, 구독 겹침은 1개당 2,500원, 통신·보험은 점검 시기별 절감 여지, 커피·배달은 빈도별 지출의 약 22%를 줄일 수 있는 돈으로 보는 어림값입니다. 청구서와 다를 수 있습니다.</li>
+              <li><b>요금 기본값</b> = 2026년 12월 각 서비스 공시·보도 기준(넷플릭스 7,000·13,500·17,000원, 티빙 5,500·13,500원, 유튜브 프리미엄 14,900원, 쿠팡 와우 7,890원, 네이버 멤버십 4,900원 등). 요금은 자주 바뀌니 청구서 금액으로 고쳐 쓰세요.</li>
+              <li><b>알뜰폰 평균 32,700원</b> = 디지털미래연구소 ‘2026 통신요금지도’의 후불 요금제 정상가 평균(이통3사 49,100원).</li>
+              <li><b>가정 표시가 붙은 항목</b>(재약정 −8,000원, 자동차보험 −10%, 실손 −15%)은 개인 조건에 따라 달라지는 <b>가정값</b>입니다.</li>
+              <li><b>결제일 기본값</b>은 예시입니다. 카드 명세서의 실제 결제일로 고쳐야 알림이 맞습니다.</li>
+            </ul>
+          </section>
+        </section>
+
+      </main>
+    </div>
+  </details>
 
   <hr class="mm-divider" aria-hidden="true">
   <footer class="mm-foot">
@@ -779,6 +760,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <p class="sr-only" id="ariaSummary" aria-live="polite"></p>
 
-<script src="app.js?v=2.0.0"></script>
+<script src="app.js?v=2.1.0"></script>
 </body>
 </html>

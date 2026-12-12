@@ -30,8 +30,8 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v2.0.0"},
-    {"path": "guide.html", "label": "/guide.html", "pill": "v2.0.0"},
+    {"path": "", "label": "/", "pill": "v2.1.0"},
+    {"path": "guide.html", "label": "/guide.html", "pill": "v2.1.0"},
 )
 VIEWPORTS = ((390, 844), (320, 640), (1280, 900))
 MOBILE = (390, 320)
@@ -84,6 +84,33 @@ JS_PILL = """
 
 JS_SCROLL = """
 () => [document.documentElement.scrollWidth, window.innerWidth]
+"""
+
+# 30초 퀵 진단 (v2.1): 5문항 상태, 결과 카드, 스티키 바 반영
+JS_QUICK = """
+() => {
+  const txt = s => { const e = document.querySelector(s); return e ? e.textContent.replace(/\\s+/g, ' ').trim() : ''; };
+  const q = document.getElementById('quick');
+  const d = document.getElementById('detailMode');
+  const r = q ? q.getBoundingClientRect() : {height: 0};
+  const pressed = Array.from(document.querySelectorAll('.qbtn[aria-pressed="true"]')).length;
+  return {
+    visible: !!q && r.height > 100,
+    questions: document.querySelectorAll('.quick-q').length,
+    opts: document.querySelectorAll('.qbtn').length,
+    answered: pressed,
+    detailOpen: !!(d && d.open),
+    bodyHidden: (document.getElementById('qrBody') || {}).hidden,
+    month: txt('#qrMonth'),
+    year: txt('#qrYear'),
+    grade: (document.getElementById('qrGrade') || {}).textContent,
+    card: txt('#qrCardTitle'),
+    save: txt('#qrCardSave'),
+    more: document.querySelectorAll('#qrMore li').length,
+    bar: txt('#sumLeak'),
+    barLabel: txt('#sumLeakLabel')
+  };
+}
 """
 
 JS_STATE = """
@@ -321,7 +348,7 @@ def run(live=False):
 
                 # pill
                 pill = page.evaluate(JS_PILL)
-                if pill != "v2.0.0":
+                if pill != "v2.1.0":
                     fail("%dpx version pill" % w, str(pill))
 
                 detail["states"]["%d" % w] = st
@@ -534,6 +561,71 @@ def run(live=False):
             else:
                 ok("sticky bar", "top %s px" % round(top))
 
+            # ---------- 30초 퀵 진단 (v2.1) ----------
+            page.evaluate("() => window.scrollTo(0, 0)")
+            page.reload(wait_until="load")
+            page.wait_for_timeout(450)
+            q0 = page.evaluate(JS_QUICK)
+            if q0["questions"] != 5 or q0["opts"] < 20:
+                fail("quick mode layout", "questions %s / opts %s" % (q0["questions"], q0["opts"]))
+            elif q0["detailOpen"]:
+                fail("quick mode default", "detail accordion open on load")
+            elif not q0["visible"]:
+                fail("quick mode visible", "quick section not visible at 390")
+            else:
+                ok("quick mode", "5 questions / %d options / detail collapsed" % q0["opts"])
+
+            for key, val in (("fixed", "2"), ("subs", "2"), ("unused", "1"), ("check", "1"), ("habit", "1")):
+                page.click('.quick-q[data-q="%s"] .qbtn[data-v="%s"]' % (key, val))
+                page.wait_for_timeout(120)
+            q1 = page.evaluate(JS_QUICK)
+            if q1["bodyHidden"] or not q1["month"] or q1["month"] == "0":
+                fail("quick result", "month %s / hidden %s" % (q1["month"], q1["bodyHidden"]))
+            elif q1["grade"] not in ("S", "A", "B", "C", "D"):
+                fail("quick grade", str(q1["grade"]))
+            elif not q1["card"] or q1["card"] == "–" or "원" not in q1["save"]:
+                fail("quick top action", "%s / %s" % (q1["card"], q1["save"]))
+            elif q1["bar"] != q1["month"] + "원":
+                fail("quick sticky bar", "bar %s vs quick %s" % (q1["bar"], q1["month"]))
+            else:
+                ok("quick result", "월 %s원 / %s / 1순위 %s %s" % (q1["month"], q1["grade"], q1["card"], q1["save"]))
+
+            # 같은 버튼을 다시 누르면 해제된다
+            page.click('.quick-q[data-q="habit"] .qbtn[data-v="1"]')
+            page.wait_for_timeout(150)
+            q2 = page.evaluate(JS_QUICK)
+            if q2["answered"] != 4:
+                fail("quick toggle", "answered %s after re-click" % q2["answered"])
+            else:
+                ok("quick toggle", "4 / 5 after re-click")
+            page.click('.quick-q[data-q="habit"] .qbtn[data-v="1"]')
+            page.wait_for_timeout(120)
+
+            # 퀵 답변 → 정밀 모델 반영
+            page.click("#qrDetailBtn")
+            page.wait_for_timeout(500)
+            q3 = page.evaluate(JS_QUICK)
+            s3 = page.evaluate(JS_STATE)
+            if not q3["detailOpen"] or not s3["tab2"]:
+                fail("quick to detail", "detail %s / tab2 %s" % (q3["detailOpen"], s3["tab2"]))
+            elif not s3["leak"] or s3["leak"] in ("0", "–"):
+                fail("quick to detail", "report leak %s" % s3["leak"])
+            else:
+                ok("quick to detail", "detail open · report %s원 · %s" % (s3["leak"], s3["grade"]))
+
+            # 퀵 결과 복사
+            page.click("#qrCopyBtn")
+            page.wait_for_timeout(350)
+            qclip = ""
+            try:
+                qclip = page.evaluate("() => navigator.clipboard.readText()")
+            except Exception:
+                pass
+            if "퀵 진단" not in qclip:
+                warn("quick copy", (qclip or "")[:40])
+            else:
+                ok("quick copy", "%d chars" % len(qclip))
+
             # external links sane
             links = page.evaluate("() => Array.from(document.querySelectorAll('a[href]')).map(a => a.getAttribute('href'))")
             bad = [l for l in links if l in ("#", "") or (l.startswith("http") and not l.startswith("https"))]
@@ -585,8 +677,8 @@ def run(live=False):
             body = page.inner_text("body")
             if faq < 6:
                 warn("guide FAQ", "%d details" % faq)
-            if "v2.0.0" not in body:
-                warn("guide version", "pill not v2.0.0")
+            if "v2.1.0" not in body:
+                warn("guide version", "pill not v2.1.0")
             sw, iw = page.evaluate(JS_SCROLL)
             if sw > iw + 1:
                 fail("guide 390 horizontal scroll", "%d > %d" % (sw, iw))

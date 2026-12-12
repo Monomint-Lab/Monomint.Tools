@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LeakFinder by MonoMint — app.js (v2.0.0)
+   LeakFinder by MonoMint — app.js (v2.1.0)   [2.1.0: 30초 퀵 진단 + 정밀 아코디언]
    Everything runs in this browser: no server, no account, no request carries
    what you typed. Item rows are drawn from the table below so that a person
    can add their own subscription, and every figure on the report is computed
@@ -11,6 +11,7 @@
   var STORE = 'monomint.leakfinder.v2';
   var STORE_WIZ = STORE + '.wizard';
   var STORE_CHK = STORE + '.checks';
+  var STORE_Q = STORE + '.quick';
   var RATE = 0.07;          /* invest assumption — stated, not advice */
   var DEP = 0.03;           /* deposit comparison */
   var GUIDE = { 1: 30, 2: 33, 3: 36, 4: 38 };   /* fixed-cost guideline, % of net income */
@@ -465,6 +466,24 @@
         ' 상위 3개만 정리해도 1년 <span class="mono">' + num(y) + '원</span>입니다. 통신 → 구독 → 멤버십 순서로 손대면 됩니다.';
     }
     $('#diagText').innerHTML = text;
+
+    var yEl = $('#expectedYearlySavings');
+    if (yEl) { yEl.textContent = num(y) + '원'; }
+    var tEl = $('#toggleYearLeakSummary');
+    if (tEl) {
+      tEl.innerHTML = '1년에 새는 돈 <b>' + num(y) + '원</b> (월 ' + num(t.save) + '원 × 12). ' +
+        '줄일 수 있는 돈을 다 줄였다고 가눴을 때 위 금액이 그대로 남습니다.';
+    }
+    var tw = $('#twitterShareBtn');
+    if (tw) {
+      tw.setAttribute('href', 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(
+        '내 고정비 누수 진단: 월 ' + num(t.save) + '원 새는 중 · 1년 ' + num(t.save * 12) + '원'));
+    }
+    var fb = $('#facebookShareBtn');
+    if (fb) {
+      fb.setAttribute('href', 'https://www.facebook.com/sharer/sharer.php?u=' +
+        encodeURIComponent(location.origin + location.pathname));
+    }
   }
 
   function paintBars(t) {
@@ -715,11 +734,325 @@
     }).join('');
   }
 
+  /* ======================================================================
+     30초 퀵 진단 — 금액 입력 없이 버튼 5개로 어림값을 낸다.
+     모든 값은 이 파일 안의 표에서 나오며, 근거는 페이지의 ‘계산 기준’에 적혀 있다.
+     ====================================================================== */
+  var QUICK_KEYS = ['fixed', 'subs', 'unused', 'check', 'habit'];
+  var QV = {
+    fixed: [
+      { base: 150000 }, { base: 320000 }, { base: 550000 }, { base: 850000 }, { base: 1200000 }
+    ],
+    subs: [{ n: 0 }, { n: 2 }, { n: 4 }, { n: 6 }, { n: 8 }],
+    unused: [{ n: 0 }, { n: 1 }, { n: 2.5 }, { n: 1.5 }],
+    check: [
+      { tel: 3000, ins: 0 }, { tel: 12000, ins: 6000 }, { tel: 20000, ins: 10000 }, { tel: 25000, ins: 12000 }
+    ],
+    habit: [
+      { spend: 54000, cut: 12000 }, { spend: 162000, cut: 36000 }, { spend: 351000, cut: 77000 }, { spend: 634500, cut: 140000 }
+    ]
+  };
+  var AVG_SUB = 9900;      /* 평균 구독료 — 안 쓰는 구독 1개당 */
+  var OVER_SUB = 2500;     /* 3개를 넘는 구독 1개당 겹침·방치 여지 */
+  var quick = { fixed: null, subs: null, unused: null, check: null, habit: null };
+
+  function quickAnswered() {
+    return QUICK_KEYS.filter(function (k) { return quick[k] !== null; }).length;
+  }
+
+  function quickTotals() {
+    var n = quickAnswered();
+    if (!n) { return null; }
+    var fixedBase = quick.fixed !== null ? QV.fixed[quick.fixed].base : 400000;
+    var parts = [];
+
+    if (quick.unused !== null) {
+      var u = QV.unused[quick.unused].n;
+      if (u > 0) {
+        parts.push({
+          key: 'unused', save: Math.round(u * AVG_SUB), u: u,
+          name: '안 쓰는 구독 ' + (u % 1 ? '2~3' : u) + '개 해지'
+        });
+      }
+    }
+    if (quick.subs !== null) {
+      var s = QV.subs[quick.subs].n;
+      var over = Math.max(0, s - 3);
+      if (over > 0) {
+        parts.push({
+          key: 'overlap', save: Math.round(over * OVER_SUB), s: s, over: over,
+          name: '구독 ' + s + '개 → 3개 이하로 정리'
+        });
+      }
+    }
+    if (quick.check !== null) {
+      var c = QV.check[quick.check];
+      if (c.tel + c.ins > 0) {
+        parts.push({
+          key: 'bill', save: c.tel + c.ins, tel: c.tel, ins: c.ins,
+          name: '통신·보험 요금 한 번 점검'
+        });
+      }
+    }
+    if (quick.habit !== null) {
+      var h = QV.habit[quick.habit];
+      if (h.cut > 0) {
+        parts.push({
+          key: 'habit', save: h.cut, spend: h.spend,
+          name: '커피·배달 횟수 줄이기'
+        });
+      }
+    }
+    if (quick.fixed !== null) {
+      var m = Math.round(fixedBase * 0.02);
+      if (m > 0) {
+        parts.push({ key: 'membership', save: m, name: '카드 연회비·멤버십 점검' });
+      }
+    }
+
+    parts.sort(function (a, b) { return b.save - a.save; });
+    var total = parts.reduce(function (a, p) { return a + p.save; }, 0);
+    var cap = Math.round(fixedBase * 0.30);
+    var capped = total > cap;
+    if (capped) { total = cap; }
+    var ratio = fixedBase > 0 ? total / fixedBase : 0;
+    var g = ratio < 0.09 ? 'S' : ratio < 0.15 ? 'A' : ratio < 0.22 ? 'B' : ratio < 0.30 ? 'C' : 'D';
+    return {
+      answered: n, total: total, capped: capped, ratio: ratio, grade: g,
+      parts: parts, top: parts.length ? parts[0] : null, fixedBase: fixedBase
+    };
+  }
+
+  var QUICK_CTA = {
+    unused: { label: '해지 실행 플랜 열기', tab: 3 },
+    overlap: { label: '해지 실행 플랜 열기', tab: 3 },
+    bill: { label: '알뜰폰 요금제 비교 ↗', href: 'https://www.mvnohub.kr/compare' },
+    habit: { label: '상세 리포트에서 정확히 보기', tab: 2 },
+    membership: { label: '카드·보험 항목 점검하기', tab: 1 }
+  };
+
+  function quickWhy(p, q) {
+    if (p.key === 'unused') {
+      return '평균 구독료 <b>' + num(AVG_SUB) + '원</b> × ' + (p.u % 1 ? '2~3' : p.u) +
+        '개로 계산했습니다. 결제일 전에 해지하면 이번 달부터 바로 줄어듭니다.';
+    }
+    if (p.key === 'overlap') {
+      return '구독 <b>' + p.s + '개</b> 중 3개를 넘는 ' + p.over +
+        '개는 한 달씩 돌려 쓰면 겹치지 않습니다. 1개당 <b>' + num(OVER_SUB) + '원</b>씩 잡았습니다.';
+    }
+    if (p.key === 'bill') {
+      return '점검 시기로 본 여지입니다. 통신 <b>' + num(p.tel) + '원</b>' +
+        (p.ins ? ' + 보험 <b>' + num(p.ins) + '원</b>' : '') +
+        '. 선택약정 만료·알뜰폰 비교만 해도 절반은 줄어듭니다.';
+    }
+    if (p.key === 'habit') {
+      return '월 커피·배달 지출을 약 <b>' + num(p.spend) + '원</b>으로 보고, 그중 약 22%를 줄일 수 있는 돈으로 잡았습니다.';
+    }
+    return '고정비의 약 2%는 연회비·멤버십처럼 잊고 있는 항목입니다. 1년에 한 번만 확인해도 되돌려 받습니다.';
+  }
+
+  function openDetail(open) {
+    var d = $('#detailMode');
+    if (!d) { return; }
+    if (open) { d.open = true; }
+  }
+  function detailOpen() {
+    var d = $('#detailMode');
+    return !!(d && d.open);
+  }
+
+  function quickRender(silent) {
+    var q = quickTotals();
+    var empty = $('#qrEmpty'), body = $('#qrBody');
+    var answered = quickAnswered();
+    var prog = $('#quickProgress');
+    $$('.quick-q').forEach(function (box) {
+      var k = box.getAttribute('data-q');
+      $$('.qbtn', box).forEach(function (b) {
+        b.setAttribute('aria-pressed', String(quick[k] !== null && Number(b.getAttribute('data-v')) === quick[k]));
+      });
+    });
+    if (prog) {
+      prog.textContent = answered === 5
+        ? '5 / 5 답변 · 아래 결과가 바로 반영됩니다'
+        : answered + ' / 5 답변 · 하나만 골라도 바로 결과가 나옵니다';
+    }
+    if (!q) {
+      if (empty) { empty.hidden = false; }
+      if (body) { body.hidden = true; }
+      paintBar(totals());
+      return;
+    }
+    if (empty) { empty.hidden = true; }
+    if (body) { body.hidden = false; }
+
+    var gLabel = gradeOf(q.total > 0 ? (q.grade === 'S' ? 95 : q.grade === 'A' ? 82 : q.grade === 'B' ? 70 : q.grade === 'C' ? 55 : 35) : null);
+    var badge = $('#qrGrade');
+    badge.textContent = q.grade;
+    badge.setAttribute('data-grade', q.grade);
+    badge.setAttribute('title', gLabel.name);
+    $('#qrMonth').textContent = num(q.total);
+    $('#qrYear').textContent = num(q.total * 12) + '원';
+    $('#qr10').textContent = num(future(q.total, 120)) + '원';
+    $('#qrRatio').textContent = '월 고정비의 ' + (q.ratio * 100).toFixed(1) + '%';
+
+    var top = q.top;
+    if (top) {
+      $('#qrCardTitle').textContent = top.name;
+      $('#qrCardSave').textContent = '−' + num(top.save) + '원/월';
+      $('#qrCardWhy').innerHTML = quickWhy(top, q) + ' ' + gLabel.name + ' 단계입니다.';
+      var cta = QUICK_CTA[top.key] || { label: '정밀 계산으로 보기', tab: 2 };
+      var foot = $('#qrCardFoot');
+      foot.innerHTML = cta.href
+        ? '<a class="mm-btn" href="' + cta.href + '" target="_blank" rel="noopener">' + esc(cta.label) + '</a>'
+        : '<button class="mm-btn" type="button" data-quick-go="' + cta.tab + '">' + esc(cta.label) + '</button>';
+    }
+    var rest = q.parts.slice(1);
+    $('#qrMore').innerHTML = rest.length
+      ? rest.map(function (p) {
+          return '<li><b>' + esc(p.name) + '</b><span>−' + num(p.save) + '원</span></li>';
+        }).join('')
+      : '<li><b>지금은 큰 누수가 보이지 않습니다.</b><span>유지</span></li>';
+
+    paintBar(totals());
+    if (!silent && answered === 5) { track('quick_complete', { app_id: 'leakfinder', grade: q.grade }); }
+  }
+
+  function saveQuick() {
+    try { localStorage.setItem(STORE_Q, JSON.stringify(quick)); } catch (e) { /* private mode */ }
+  }
+
+  /* 퀵 답변을 정밀 모델의 시작값으로 옮긴다 (금액은 청구서에 맞게 고치라는 전제). */
+  function seedFromQuick() {
+    var SUB_IDS = ['netflix', 'youtube', 'tving', 'wave', 'disney', 'watcha', 'aiapp', 'coupang', 'naver'];
+    var CUT_ORDER = ['aiapp', 'watcha', 'disney', 'wave', 'tving', 'coupang', 'naver', 'youtube', 'netflix'];
+    buildItems();
+    SUB_IDS.forEach(function (id) {
+      var it = byId(id);
+      if (it) { it.on = false; }
+    });
+    if (quick.subs !== null) {
+      var cnt = QV.subs[quick.subs].n;
+      SUB_IDS.slice(0, cnt).forEach(function (id) {
+        var it = byId(id);
+        if (it) { it.on = true; }
+      });
+    }
+    if (quick.unused !== null) {
+      var cut = Math.round(QV.unused[quick.unused].n);
+      CUT_ORDER.filter(function (id) {
+        var it = byId(id);
+        return it && it.on;
+      }).slice(0, cut).forEach(function (id) {
+        var it = byId(id);
+        if (it && it.act) { it.actOn = true; }
+      });
+    }
+    if (quick.check !== null) {
+      var c = QV.check[quick.check];
+      var mb = byId('mobile');
+      if (mb && c.tel >= 12000) { mb.actOn = true; }
+      if (c.ins > 0) {
+        ['carins', 'healthins'].forEach(function (id) {
+          var it = byId(id);
+          if (it) { it.on = true; it.actOn = true; }
+        });
+      }
+    }
+    if (quick.habit !== null) {
+      var cafe = [4, 12, 22, 45][quick.habit];
+      var del = [2, 6, 14, 24][quick.habit];
+      var ci = byId('cafe'), di = byId('delivery');
+      if (ci) { ci.on = true; ci.val = cafe; }
+      if (di) { di.on = true; di.val = del; }
+    }
+    renderItems();
+    update();
+    scheduleSave();
+    track('quick_seed', { app_id: 'leakfinder', answered: quickAnswered() });
+  }
+
+  function bindQuick() {
+    var root = $('#quick');
+    if (!root) { return; }
+    root.addEventListener('click', function (e) {
+      var btn = e.target.closest('.qbtn');
+      if (btn) {
+        var box = btn.closest('.quick-q');
+        var k = box.getAttribute('data-q');
+        if (QUICK_KEYS.indexOf(k) < 0) { return; }
+        var v = Number(btn.getAttribute('data-v'));
+        quick[k] = (quick[k] === v) ? null : v;   /* 한 번 더 누르면 해제 */
+        saveQuick();
+        quickRender();
+        track('quick_answer', { app_id: 'leakfinder', q: k, v: v });
+        return;
+      }
+      var go = e.target.closest('[data-quick-go]');
+      if (go) {
+        openDetail(true);
+        switchTab(Number(go.getAttribute('data-quick-go')), { scroll: true });
+      }
+    });
+    var detailBtn = $('#qrDetailBtn');
+    if (detailBtn) {
+      detailBtn.addEventListener('click', function () {
+        seedFromQuick();
+        openDetail(true);
+        switchTab(2, { scroll: true });
+        toast('퀵 답변을 시작값으로 넣었어요. 금액만 청구서에 맞게 고치세요.');
+      });
+    }
+    var copyQ = $('#qrCopyBtn');
+    if (copyQ) {
+      copyQ.addEventListener('click', function () {
+        var q = quickTotals();
+        if (!q || !q.top) { toast('먼저 위에서 답을 하나 골라 주세요.'); return; }
+        var lines = [
+          '[LeakFinder] 30초 퀵 진단 — ' + q.grade + ' 등급',
+          '예상 월 누수 ' + num(q.total) + '원 · 1년 ' + num(q.total * 12) +
+            '원 · 10년 7% 복리 ' + num(future(q.total, 120)) + '원',
+          '1순위: ' + q.top.name + ' (−' + num(q.top.save) + '원/월)'
+        ];
+        q.parts.slice(1, 3).forEach(function (p) { lines.push('· ' + p.name + ' (−' + num(p.save) + '원/월)'); });
+        lines.push(location.origin + location.pathname);
+        copyText(lines.join('\n')).then(function () {
+          toast('퀵 진단 결과를 복사했어요.');
+          track('share_result', { app_id: 'leakfinder', method: 'quick' });
+        }).catch(function () { toast('복사가 막혔어요. 화면을 길게 눌러 복사해 주세요.'); });
+      });
+    }
+    var dm = $('#detailMode');
+    if (dm) {
+      dm.addEventListener('toggle', function () { paintBar(totals()); });
+    }
+  }
+
   /* ---------- sticky bar ---------- */
   function paintBar(t) {
+    var el = $('#sumGrade');
+    if (!el) { return; }
+    var label = $('#sumLeakLabel');
+    if (!detailOpen()) {
+      var q = quickTotals();
+      if (!q) {
+        el.textContent = '–';
+        el.setAttribute('data-grade', '-');
+        if (label) { label.textContent = '월 누수'; }
+        $('#sumLeak').textContent = '–';
+        $('#sumSave').textContent = '–';
+        return;
+      }
+      el.textContent = q.grade;
+      el.setAttribute('data-grade', q.grade);
+      if (label) { label.textContent = '퀵 예상 누수'; }
+      $('#sumLeak').textContent = num(q.total) + '원';
+      $('#sumSave').textContent = num(q.top ? q.top.save : 0) + '원';
+      return;
+    }
+    if (label) { label.textContent = '월 누수'; }
     var s = scoreOf(t);
     var g = gradeOf(s ? s.score : null);
-    var el = $('#sumGrade');
     el.textContent = g.g;
     el.setAttribute('data-grade', g.g);
     $('#sumLeak').textContent = num(t.save) + '원';
@@ -1278,6 +1611,7 @@
 
   function bind() {
     bindItems();
+    bindQuick();
 
     $$('.tab').forEach(function (b) {
       b.addEventListener('click', function () { switchTab(Number(b.getAttribute('data-tab')), { scroll: false }); });
@@ -1294,15 +1628,39 @@
       });
     });
 
-    $('#sumCta').addEventListener('click', function () { switchTab(2, { scroll: true }); });
+    $('#sumCta').addEventListener('click', function () {
+      openDetail(true);
+      switchTab(2, { scroll: true });
+    });
     $('#toReport').addEventListener('click', function () { switchTab(2, { scroll: true }); });
+    var calcBtn = $('#calcBtn');
+    if (calcBtn) {
+      calcBtn.addEventListener('click', function () {
+        update();
+        switchTab(2, { scroll: true });
+        toast('계산을 마쳤어요. 결과는 ② 상세 리포트에 있습니다.');
+      });
+    }
 
     $$('.preset').forEach(function (b) {
       b.addEventListener('click', function () {
         var key = b.getAttribute('data-preset');
+        openDetail(true);
         applyPreset(key);
         track('preset_apply', { app_id: 'leakfinder', preset: key });
       });
+    });
+
+    /* 문구 복사 버튼 (해지 요청·절약 팁) */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-copy-text]');
+      if (!b) { return; }
+      copyText(b.getAttribute('data-copy-text')).then(function () {
+        var old = b.textContent;
+        b.textContent = '복사됨';
+        setTimeout(function () { b.textContent = old; }, 1500);
+        toast('문구를 복사했어요.');
+      }).catch(function () { toast('복사가 막혔어요. 문구를 길게 눌러 복사해 주세요.'); });
     });
 
     $('#incomeInput').addEventListener('input', function () {
@@ -1320,21 +1678,9 @@
       update(); scheduleSave();
     });
 
-    $('#resetBtn').addEventListener('click', function () {
-      buildItems();
-      state.custom = [];
-      state.income = 0;
-      state.hh = 1;
-      state.sim = null;
-      $('#incomeInput').value = '';
-      $('#household').value = '1';
-      renderItems();
-      update();
-      try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ }
-      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
-      toast('기본값으로 되돌렸어요.');
-      track('reset_app', { app_id: 'leakfinder' });
-    });
+    $('#resetBtn').addEventListener('click', doReset);
+    var resetBottom = $('#resetBottomBtn');
+    if (resetBottom) { resetBottom.addEventListener('click', doReset); }
 
     $('#customForm').addEventListener('submit', addCustom);
     $('#customCancel').addEventListener('click', function () {
@@ -1401,6 +1747,24 @@
     });
   }
 
+  function doReset() {
+    buildItems();
+    state.custom = [];
+    state.income = 0;
+    state.hh = 1;
+    state.sim = null;
+    QUICK_KEYS.forEach(function (k) { quick[k] = null; });
+    $('#incomeInput').value = '';
+    $('#household').value = '1';
+    renderItems();
+    quickRender(true);
+    update();
+    try { localStorage.removeItem(STORE); localStorage.removeItem(STORE_Q); } catch (e) { /* ignore */ }
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+    toast('기본값으로 돌렸어요.');
+    track('reset_app', { app_id: 'leakfinder' });
+  }
+
   function applyPreset(key) {
     var p = PRESETS[key];
     if (!p) { return; }
@@ -1433,6 +1797,14 @@
   function boot() {
     buildItems();
     try { wizardDone = JSON.parse(localStorage.getItem(STORE_WIZ) || '{}') || {}; } catch (e) { wizardDone = {}; }
+    try {
+      var sq = JSON.parse(localStorage.getItem(STORE_Q) || 'null');
+      if (sq && typeof sq === 'object') {
+        QUICK_KEYS.forEach(function (k) {
+          quick[k] = typeof sq[k] === 'number' ? sq[k] : null;
+        });
+      }
+    } catch (e) { /* 깨진 저장값은 무시 */ }
 
     var fromHash = false;
     var h = location.hash || '';
@@ -1454,11 +1826,14 @@
 
     renderItems();
     bind();
+    /* 공유 링크·프리셋처럼 리치트되는 진입은 정밀 모드를 펼친 채 시작한다 */
+    if (fromHash) { openDetail(true); }
     update();
+    quickRender(true);
     switchTab(1, { scroll: false });
 
     if (fromHash) { toast('공유받은 조건으로 계산했어요.'); }
-    track('app_start', { app_id: 'leakfinder', v: '2.0.0', from: fromHash ? 'share' : 'direct' });
+    track('app_start', { app_id: 'leakfinder', v: '2.1.0', from: fromHash ? 'share' : 'direct' });
   }
 
   if (document.readyState === 'loading') {
