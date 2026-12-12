@@ -80,6 +80,7 @@ style.css         페이지 레이아웃 (토큰·셸은 assets/brand.css)
 assets/brand.css  MonoMint 디자인 시스템 (Web-Arcade와 동일 파일)
 assets/icon.svg   아이콘
 tools/qa.py       배포 전 검증 (Playwright)
+.github/workflows/ci.yml  PR·main push마다 qa.py 자동 실행 (GitHub Actions)
 sitemap.xml · robots.txt · .nojekyll
 ```
 
@@ -89,6 +90,7 @@ python3 tools/qa.py           # 로컬 — exit 0 통과 / 1 P0 위반 / 2 관�
 python3 tools/qa.py --live    # 배포 후 라이브 확인
 python3 tools/qa.py --json    # 결과를 기계용으로 볼 때
 ```
+- 같은 `python3 tools/qa.py`(로컬 모드)가 **GitHub Actions CI**(`.github/workflows/ci.yml`)로 모든 PR과 `main` push에서 돌아갑니다. CI가 빨간색이면 머지·직접 푸시 금지. 로컬 통과 후에도 PR의 CI 결과를 확인하고 보고에 적습니다.
 
 **이 저장소 고유 규칙**
 - **점수식과 등급 경계가 제품 계약입니다.** 점수 = 100 − 누수율(최대 52, 습관 감축 제외) − 구독 밀도(18) − 습관 지출(14) − 통신비(8). 등급은 **S 88+ · A 78+ · B 64+ · C 48+ · D 48 미만**. 바꾸면 `index.html`의 "계산 기준", `guide.html` 08절, `README.md`의 "계산 규칙"을 **같은 커밋에서** 고칩니다. 화면과 가이드의 등급표가 어긋나면 P1.
