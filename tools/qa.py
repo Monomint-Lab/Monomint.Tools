@@ -22,6 +22,7 @@ import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VERSION = "v2.2.0"
 LIVE_BASE = "https://monomint-lab.github.io/Monomint.Tools/"
 
 LIB_DIRS = (
@@ -30,10 +31,10 @@ LIB_DIRS = (
 )
 
 PAGES = (
-    {"path": "", "label": "/", "pill": "v2.1.0"},
-    {"path": "guide.html", "label": "/guide.html", "pill": "v2.1.0"},
-    {"path": "privacy.html", "label": "/privacy.html", "pill": "v2.1.0"},
-    {"path": "terms.html", "label": "/terms.html", "pill": "v2.1.0"},
+    {"path": "", "label": "/", "pill": VERSION},
+    {"path": "guide.html", "label": "/guide.html", "pill": VERSION},
+    {"path": "privacy.html", "label": "/privacy.html", "pill": VERSION},
+    {"path": "terms.html", "label": "/terms.html", "pill": VERSION},
 )
 VIEWPORTS = ((390, 844), (320, 640), (1280, 900))
 MOBILE = (390, 320)
@@ -350,7 +351,7 @@ def run(live=False):
 
                 # pill
                 pill = page.evaluate(JS_PILL)
-                if pill != "v2.1.0":
+                if pill != VERSION:
                     fail("%dpx version pill" % w, str(pill))
 
                 detail["states"]["%d" % w] = st
@@ -628,6 +629,13 @@ def run(live=False):
             else:
                 ok("quick copy", "%d chars" % len(qclip))
 
+            # related tools block: 2 sister-tool links on https
+            rel = page.evaluate("() => Array.from(document.querySelectorAll('.related-list a')).map(a => a.href)")
+            if len(rel) != 2 or not all(h.startswith("https://monomint-lab.github.io/Monomint.Services/apps/") for h in rel):
+                fail("related tools", str(rel))
+            else:
+                ok("related tools", "2 links")
+
             # external links sane
             links = page.evaluate("() => Array.from(document.querySelectorAll('a[href]')).map(a => a.getAttribute('href'))")
             bad = [l for l in links if l in ("#", "") or (l.startswith("http") and not l.startswith("https"))]
@@ -679,8 +687,8 @@ def run(live=False):
             body = page.inner_text("body")
             if faq < 6:
                 warn("guide FAQ", "%d details" % faq)
-            if "v2.1.0" not in body:
-                warn("guide version", "pill not v2.1.0")
+            if VERSION not in body:
+                warn("guide version", "pill not " + VERSION)
             sw, iw = page.evaluate(JS_SCROLL)
             if sw > iw + 1:
                 fail("guide 390 horizontal scroll", "%d > %d" % (sw, iw))
