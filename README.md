@@ -1,4 +1,4 @@
-# Monomint.Tools — LeakFinder v2.1.0 (고정비·구독 누수 진단 · 30초 퀵 진단)
+# Monomint.Tools — LeakFinder v2.2.0 (고정비·구독 누수 진단 · 30초 퀵 진단)
 
 `https://monomint-lab.github.io/Monomint.Tools/`
 
