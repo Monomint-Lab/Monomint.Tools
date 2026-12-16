@@ -90,7 +90,7 @@ input[aria-invalid=true] { border-color: var(--mm-coral); }
 
 .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .seg button {
-  min-height: 48px; padding: 4px 2px;
+  min-height: 48px; padding: 4px 0; letter-spacing: -.03em;
   border: 1px solid var(--mm-line-2); border-radius: 12px;
   background: rgba(255, 255, 255, .03); color: #dfe7e4;
   font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap;

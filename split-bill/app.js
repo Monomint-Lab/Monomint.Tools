@@ -386,7 +386,7 @@
     };
   }
   function shareUrl() {
-    return location.href.split('#')[0] + '#' + C.encodeState(currentState());
+    return location.origin + location.pathname + location.search + '#' + C.encodeState(currentState());
   }
 
   function buildMessage(link) {
@@ -435,8 +435,7 @@
 
   function onCopy(kind) {
     if (!last) return;
-    var link = shareUrl();
-    try { history.replaceState(null, '', link); } catch (e) { /* file:// 등 */ }
+    var link = shareUrl();   // 주소창에는 넣지 않는다(광고·통계 스크립트가 읽지 못하게)
     var text = kind === 'msg' ? buildMessage(link) : link;
     copyText(text).then(function () {
       toast(t(kind === 'msg' ? 'copiedMsg' : 'copiedLink'));
@@ -446,8 +445,14 @@
   }
 
   // ---------- 공유 링크 열기 ---------------------------------------------------
-  function loadFromHash() {
-    var st = C.decodeState(location.hash);
+  // 주소창의 # 뒤는 head에서 이미 지웠다(window.SPLIT_HASH). 같은 탭에 새 링크를 붙여 넣으면 hashchange.
+  function takeHash() {
+    var h = location.hash;
+    if (h && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    return h;
+  }
+  function loadFromHash(hash) {
+    var st = C.decodeState(hash);
     if (!st) return false;
     if (st.m === 'e') {
       S.ev.t = st.t; S.ev.n = st.n;
@@ -473,7 +478,32 @@
   }
 
   // ---------- 언어 -------------------------------------------------------------
+  // ?lang=en → 저장된 선택 → 한국어
+  var LANG_KEY = 'monomint.splitbill.lang';
+  function pickLang() {
+    var m = /[?&]lang=(ko|en)\b/.exec(location.search);
+    if (m) return m[1];
+    try { var v = localStorage.getItem(LANG_KEY); if (v === 'ko' || v === 'en') return v; } catch (e) { /* 사생활 모드 */ }
+    return 'ko';
+  }
+  function mountLangButton() {
+    var slot = document.querySelector('[data-lang-slot]');
+    if (!slot) return;
+    var b = el('button', 'lang-btn');
+    b.type = 'button';
+    b.id = 'langBtn';
+    b.setAttribute('data-i18n', 'langBtn');
+    b.setAttribute('data-i18n-aria', 'langAria');
+    b.addEventListener('click', function () {
+      var next = I.getLang() === 'ko' ? 'en' : 'ko';
+      I.setLang(next);
+      try { localStorage.setItem(LANG_KEY, next); } catch (e) { /* 저장 안 돼도 화면은 바뀜 */ }
+      applyLang();
+    });
+    slot.appendChild(b);
+  }
   function applyLang() {
+    document.documentElement.lang = I.getLang();
     I.apply(document);
     document.title = t('title');
     renderPeople();
@@ -499,10 +529,12 @@
     $('addPay').addEventListener('click', addPay);
     $('copyMsg').addEventListener('click', function () { onCopy('msg'); });
     $('copyLink').addEventListener('click', function () { onCopy('link'); });
-    window.addEventListener('hashchange', loadFromHash);
+    window.addEventListener('hashchange', function () { loadFromHash(takeHash()); });
 
+    I.setLang(pickLang());
+    mountLangButton();
     applyLang();
-    loadFromHash();
+    loadFromHash(window.SPLIT_HASH || takeHash());
   }
 
   window.SplitApp = { state: S, compute: compute, buildMessage: function () { return buildMessage(shareUrl()); }, applyLang: applyLang };

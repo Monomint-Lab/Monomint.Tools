@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MonoMint.Tools (LeakFinder) — one verification run for the whole tool.
+"""MonoMint.Tools (LeakFinder + N빵 정산 계산기) — one verification run for the whole site.
 
     python3 tools/qa.py          # local: serves this folder over http.server
     python3 tools/qa.py --live   # https://monomint-lab.github.io/Monomint.Tools/
@@ -36,6 +36,16 @@ PAGES = (
     {"path": "privacy.html", "label": "/privacy.html", "pill": VERSION},
     {"path": "terms.html", "label": "/terms.html", "pill": VERSION},
 )
+# N빵 정산 계산기 (split-bill/) — 별도 앱이라 pill 버전이 따로 간다
+SPLIT_VERSION = "v1.0.0"
+SPLIT_PAGES = (
+    {"path": "split-bill/", "label": "/split-bill/", "pill": SPLIT_VERSION},
+    {"path": "split-bill/guide.html", "label": "/split-bill/guide.html", "pill": SPLIT_VERSION},
+)
+# 광고·통계 공통 태그가 부르는 곳. 이 밖으로 나가는 요청은 P0.
+SPLIT_ALLOWED_HOSTS = ("googletagmanager.com", "google-analytics.com", "googlesyndication.com",
+                       "doubleclick.net", "google.com", "adtrafficquality.google", "gstatic.com",
+                       "googleadservices.com", "fundingchoicesmessages.google.com")
 VIEWPORTS = ((390, 844), (320, 640), (1280, 900))
 MOBILE = (390, 320)
 
@@ -260,7 +270,7 @@ def run(live=False):
 
     try:
         # 1. HTTP ---------------------------------------------------------
-        for p in PAGES + ({"path": "sitemap.xml", "label": "/sitemap.xml", "pill": None},
+        for p in PAGES + SPLIT_PAGES + ({"path": "sitemap.xml", "label": "/sitemap.xml", "pill": None},
                           {"path": "robots.txt", "label": "/robots.txt", "pill": None}):
             code, err = http_status(base + p["path"])
             detail["http"].append({"url": base + p["path"], "status": code, "error": err})
@@ -696,11 +706,262 @@ def run(live=False):
                 fail("guide page errors", gerr[0])
             ctx.close()
             browser.close()
+
+        # 4. N빵 정산 계산기 (split-bill/) ----------------------------------
+        run_split(base, live, ok, fail, warn, detail)
     finally:
         if srv:
             srv.shutdown()
 
     return failures, warnings, rows, detail, time.time() - started
+
+
+JS_SPLIT = """
+() => {
+  const txt = s => { const e = document.querySelector(s); return e ? e.innerText.replace(/\\s+/g, ' ').trim() : ''; };
+  return {
+    lang: document.documentElement.lang,
+    empty: !document.getElementById('resEmpty').hidden,
+    body: !document.getElementById('resBody').hidden,
+    big: txt('#resBig'),
+    note: txt('#resNote'),
+    transfers: document.querySelectorAll('#transferList li').length,
+    list: txt('#transferList'),
+    totalErr: txt('#evTotalErr'),
+    countErr: txt('#evCountErr'),
+    disclaimer: txt('.disclaimer'),
+    copyLabel: txt('#copyMsg')
+  };
+}
+"""
+
+
+def run_split(base, live, ok, fail, warn, detail):
+    """N빵 정산 계산기: 계산 함수 단독 테스트 + 화면 경계값 + 복사·공유 왕복 + KO/EN."""
+    import subprocess
+    from urllib.parse import urlparse
+    from playwright.sync_api import sync_playwright
+
+    url = base + "split-bill/"
+    sd = detail.setdefault("split", {})
+
+    # (a) 계산 함수 단독 경계값 테스트 — 종료 코드 0이어야 한다
+    if not live:
+        test = os.path.join(ROOT, "split-bill", "tests", "calc.test.js")
+        try:
+            r = subprocess.run(["node", test], capture_output=True, text=True, timeout=120)
+            last = (r.stdout.strip().splitlines() or [""])[-1]
+            if r.returncode != 0:
+                fail("split calc tests", "exit %d %s" % (r.returncode, short_err(r.stderr or r.stdout)))
+            else:
+                ok("split calc tests", last)
+        except FileNotFoundError:
+            warn("split calc tests", "node not installed — not run")
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
+
+        # (b) 폭·탭·글자 크기·pill (KO/EN)
+        for lang in ("ko", "en"):
+            for w, h in VIEWPORTS:
+                ctx = browser.new_context(viewport={"width": w, "height": h})
+                page = ctx.new_page()
+                perr = []
+                page.on("pageerror", lambda e: perr.append(str(e)))
+                page.goto(url + "?lang=" + lang, wait_until="load")
+                page.wait_for_timeout(250)
+                page.fill("#evTotal", "1000000000")
+                page.fill("#evCount", "7")
+                page.click('#unitSeg button[data-unit="1000"]')
+                tag = "split %s %dpx" % (lang, w)
+                sw, iw = page.evaluate(JS_SCROLL)
+                page.click("#tab-multi")
+                page.wait_for_timeout(100)
+                sw2, _ = page.evaluate(JS_SCROLL)
+                if max(sw, sw2) > iw + 1:
+                    fail(tag + " horizontal scroll", "scrollWidth %d > %d" % (max(sw, sw2), iw))
+                else:
+                    ok(tag + " horizontal scroll", "%d/%d" % (max(sw, sw2), iw))
+                clipped = page.evaluate("""() => Array.from(document.querySelectorAll('button, label, .tabs [role=tab]'))
+                    .filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map(e => e.id || e.textContent.trim().slice(0, 12))""")
+                if clipped:
+                    fail(tag + " label overflow", str(clipped[:4]))
+                if w in MOBILE:
+                    smalls = page.evaluate(JS_TAPS)
+                    if smalls:
+                        fail(tag + " tap targets", "; ".join("%s %sx%s" % (s["el"], s["w"], s["h"]) for s in smalls[:6]))
+                    small_font = page.evaluate("""() => Array.from(document.querySelectorAll('main p, main li, main label, main button, main input, main legend, main span'))
+                        .filter(e => e.offsetParent && e.textContent.trim() && parseFloat(getComputedStyle(e).fontSize) < 16)
+                        .map(e => (e.className || e.tagName) + ' ' + getComputedStyle(e).fontSize)""")
+                    if small_font:
+                        fail(tag + " body text < 16px", str(small_font[:4]))
+                pill = page.evaluate(JS_PILL)
+                if pill != SPLIT_VERSION:
+                    fail(tag + " version pill", str(pill))
+                if perr:
+                    fail(tag + " page errors", perr[0])
+                ctx.close()
+
+        # (c) 경계값 · 복사 · 공유 링크 · 외부 요청 (390px, KO)
+        ctx = browser.new_context(viewport={"width": 390, "height": 844},
+                                  permissions=["clipboard-read", "clipboard-write"])
+        page = ctx.new_page()
+        errs, perrs, external = [], [], []
+        page.on("console", lambda m: errs.append(m.text) if m.type == "error" and "ERR_" not in m.text else None)
+        page.on("pageerror", lambda e: perrs.append(str(e)))
+        page.on("request", lambda r: external.append(r.url) if not r.url.startswith(base) else None)
+        page.goto(url + "?lang=ko", wait_until="load")
+        page.wait_for_timeout(300)
+
+        def even(total, count, unit="1"):
+            page.fill("#evTotal", total)
+            page.fill("#evCount", count)
+            page.click('#unitSeg button[data-unit="%s"]' % unit)
+            page.wait_for_timeout(80)
+            return page.evaluate(JS_SPLIT)
+
+        s0 = page.evaluate(JS_SPLIT)
+        if not s0["empty"] or s0["body"]:
+            fail("split boot", "result shown before input")
+
+        s = even("10000", "3")
+        if "3,334원" not in s["big"] or s["transfers"] != 2 or "3,333원" not in s["list"]:
+            fail("split 10,000÷3", "%s / %s" % (s["big"], s["list"]))
+        else:
+            ok("split 10,000÷3", s["big"])
+        s = even("10000", "3", "100")
+        if s["big"] != "3,400원" or "200원" not in s["note"]:
+            fail("split 10,000÷3 100원 올림", "%s / %s" % (s["big"], s["note"]))
+        else:
+            ok("split 10,000÷3 100원 올림", "3,400원 · 총무 차액 200원")
+        s = even("0", "4")
+        if s["big"] != "0원" or s["transfers"] != 0 or "낼 돈이 없어요" not in s["note"]:
+            fail("split 0÷4", "%s / %s / %s" % (s["big"], s["transfers"], s["note"]))
+        else:
+            ok("split 0÷4", "0원 · 송금 0건")
+        s = even("50000", "1")
+        if s["big"] != "50,000원" or s["transfers"] != 0 or "혼자" not in s["note"]:
+            fail("split 50,000÷1", "%s / %s" % (s["big"], s["note"]))
+        else:
+            ok("split 50,000÷1", "50,000원 · 송금 0건")
+        bad = []
+        for total, count, field in (("10000", "0", "countErr"), ("-1000", "3", "totalErr"),
+                                    ("1000.5", "3", "totalErr"), ("", "3", "totalErr"),
+                                    ("10000", "", "countErr"), ("1000000001", "3", "totalErr")):
+            s = even(total, count)
+            if not s[field] or s["body"]:
+                bad.append("%s/%s" % (total, count))
+        if bad:
+            fail("split invalid inputs", ", ".join(bad))
+        else:
+            ok("split invalid inputs", "0명·음수·소수·빈칸·10억 초과 → 안내 1줄, 계산 안 함")
+        if "참고용 계산" not in s["disclaimer"]:
+            fail("split disclaimer", s["disclaimer"])
+
+        # 정산 문구 복사 → 링크로 같은 결과
+        s = even("87000", "4")
+        page.click("#copyMsg")
+        page.wait_for_timeout(300)
+        clip = page.evaluate("() => navigator.clipboard.readText()")
+        link = clip.strip().splitlines()[-1] if clip else ""
+        if "→" not in clip or "#b=" not in link:
+            fail("split copy message", (clip or "")[:60])
+        else:
+            ok("split copy message", "%d lines" % len(clip.splitlines()))
+        p2 = ctx.new_page()
+        p2.goto(link, wait_until="load")
+        p2.wait_for_timeout(300)
+        if p2.evaluate(JS_SPLIT)["list"] != s["list"]:
+            fail("split share round-trip (even)", p2.evaluate(JS_SPLIT)["list"][:60])
+        else:
+            ok("split share round-trip (even)", s["big"])
+        if p2.evaluate("() => location.hash"):
+            fail("split hash cleared", "share fragment left in the address bar")
+        p2.close()
+
+        # 여럿이 나눠 냄
+        page.click("#tab-multi")
+        page.fill("#person-0", "민수")
+        page.fill("#person-1", "지연")
+        page.fill("#amount-0", "120000")
+        page.click("#addPay")
+        page.select_option("#payer-1", "1")
+        page.fill("#amount-1", "45001")
+        page.click("#payList li:nth-child(2) .chip:nth-child(3)")
+        page.wait_for_timeout(120)
+        m = page.evaluate("""() => ({
+            list: document.getElementById('transferList').innerText,
+            n: document.querySelectorAll('#transferList li').length,
+            bal: Array.from(document.querySelectorAll('#balanceList .bal-diff')).map(e => e.textContent)
+        })""")
+        if m["n"] < 1 or len(m["bal"]) != 3:
+            fail("split multi", str(m)[:80])
+        else:
+            ok("split multi", "%d transfers" % m["n"])
+        page.click("#copyLink")
+        page.wait_for_timeout(300)
+        mlink = page.evaluate("() => navigator.clipboard.readText()")
+        p3 = ctx.new_page()
+        p3.goto(mlink, wait_until="load")
+        p3.wait_for_timeout(300)
+        if p3.evaluate("() => document.getElementById('transferList').innerText") != m["list"]:
+            fail("split share round-trip (multi)", mlink[:60])
+        else:
+            ok("split share round-trip (multi)", "%d chars" % len(mlink))
+        p3.close()
+
+        # 영어 전환
+        page.click("#langBtn")
+        page.wait_for_timeout(150)
+        e = page.evaluate(JS_SPLIT)
+        if e["lang"] != "en" or e["copyLabel"] != "Copy message" or "₩" not in page.inner_text("#transferList"):
+            fail("split EN switch", "%s / %s" % (e["lang"], e["copyLabel"]))
+        else:
+            ok("split EN switch", "lang en · ₩")
+        page.click("#langBtn")
+
+        # 외부 요청: 공통 광고·통계 태그만, 별명·금액·# 뒤는 실리지 않음
+        hosts = sorted({urlparse(u).hostname or "" for u in external})
+        stray = [h for h in hosts if h and not any(h == a or h.endswith("." + a) for a in SPLIT_ALLOWED_HOSTS)]
+        leaked = [u for u in external if "#b=" in u or "%23b%3D" in u or "%EB%AF%BC%EC%88%98" in u or "120000" in u]
+        sd["external_hosts"] = hosts
+        if stray:
+            fail("split external requests", ", ".join(stray[:4]))
+        elif leaked:
+            fail("split data leak", leaked[0][:80])
+        else:
+            ok("split external requests", "%d host(s), all ad/analytics tags, no input data" % len(hosts))
+        if errs:
+            fail("split console errors", " | ".join(errs[:3]))
+        else:
+            ok("split console errors", "0")
+        if perrs:
+            fail("split page errors", " | ".join(perrs[:2]))
+        ctx.close()
+
+        # (d) 설명서
+        ctx = browser.new_context(viewport={"width": 390, "height": 844})
+        page = ctx.new_page()
+        gerr = []
+        page.on("pageerror", lambda e: gerr.append(str(e)))
+        page.goto(url + "guide.html", wait_until="load")
+        page.wait_for_timeout(250)
+        ld = page.evaluate("""() => Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(s => s.textContent)""")
+        try:
+            [json.loads(x) for x in ld]
+            ok("split guide JSON-LD", "%d block(s)" % len(ld))
+        except Exception as ex:
+            fail("split guide JSON-LD", short_err(str(ex)))
+        sw, iw = page.evaluate(JS_SCROLL)
+        if sw > iw + 1:
+            fail("split guide 390 horizontal scroll", "%d > %d" % (sw, iw))
+        page.click("#langBtn")
+        if page.evaluate("() => document.documentElement.lang") != "en":
+            fail("split guide EN", "lang not switched")
+        if gerr:
+            fail("split guide page errors", gerr[0])
+        ctx.close()
+        browser.close()
 
 
 def main():
