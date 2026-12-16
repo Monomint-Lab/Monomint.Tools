@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="description" content="모임 총액이나 여러 사람이 나눠 낸 영수증을 넣으면 누가 누구에게 얼마를 보내면 끝나는지 30초 안에 보여 주고, 단톡방에 붙일 정산 문구를 바로 복사합니다. 설치·로그인·서버 없음.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="N빵 정산 계산기 — 누가 누구에게 얼마 · MonoMint">
+<meta property="og:description" content="총액과 인원만, 또는 결제 건별로 넣으면 송금 목록과 단톡방 정산 문구가 바로 나옵니다.">
+<meta property="og:url" content="https://monomint-lab.github.io/Monomint.Tools/split-bill/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<title>N빵 정산 계산기 — 누가 누구에게 얼마 · MonoMint</title>
+<link rel="canonical" href="https://monomint-lab.github.io/Monomint.Tools/split-bill/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://monomint-lab.github.io/Monomint.Tools/split-bill/#app",
+  "name": "N빵 정산 계산기",
+  "alternateName": "Split the Bill",
+  "url": "https://monomint-lab.github.io/Monomint.Tools/split-bill/",
+  "description": "모임 총액이나 여러 사람이 나눠 낸 영수증을 넣으면 누가 누구에게 얼마를 보내면 끝나는지 보여 주고 단톡방 정산 문구를 복사하는 무료 도구.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any web browser (mobile or desktop)",
+  "inLanguage": ["ko", "en"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "MonoMint", "url": "https://monomint-lab.github.io/" }
+}
+</script>
+<!-- Google Analytics 4 (G-SLP33NQ8TS): page views only. page_location drops the
+     #b= share fragment so no name or amount ever reaches analytics. No events. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS', { page_location: location.origin + location.pathname });
+</script>
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg?v=1.0.0">
+<link rel="apple-touch-icon" href="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-192.png">
+<link rel="stylesheet" href="../assets/brand.css?v=1.0.0">
+<link rel="stylesheet" href="style.css?v=1.0.0">
+<!-- AdSense — same site tag as the other Tools pages (Auto ads). -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="skip">본문으로</a>
+
+<header class="mm-top">
+  <div class="mm-top-in">
+    <a class="mm-brand" href="https://monomint-lab.github.io/" aria-label="MonoMint 허브로" data-i18n-aria="brandAria">
+      <svg class="mm-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9"
+              stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span class="mm-brand-txt">
+        <b>Mono<span>Mint</span></b>
+        <i data-i18n="brandSub">SPLIT · N빵 정산</i>
+      </span>
+    </a>
+    <div class="mm-top-right">
+      <span class="mm-pill">v1.0.0</span>
+      <span class="lang-slot" data-lang-slot></span>
+      <a class="mm-navlink" href="guide.html" data-i18n="navGuide">가이드</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <section class="hero">
+    <h1 class="mm-h1" data-i18n-html="h1">N빵 정산,<br><em>누가 누구에게 얼마</em></h1>
+    <p class="lede" data-i18n="lede">총액과 인원만, 또는 결제 건별로 넣으면 송금 목록과 단톡방 정산 문구가 바로 나와요.</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="정산 방식" data-i18n-aria="tabsAria">
+    <button type="button" role="tab" id="tab-even" aria-controls="panel-even" aria-selected="true" data-i18n="tabEven">간단 N빵</button>
+    <button type="button" role="tab" id="tab-multi" aria-controls="panel-multi" aria-selected="false" tabindex="-1" data-i18n="tabMulti">여럿이 나눠 냄</button>
+  </div>
+
+  <!-- ============ 기능 1: 간단 N빵 ============ -->
+  <section class="panel card" id="panel-even" role="tabpanel" aria-labelledby="tab-even">
+    <div class="field">
+      <label for="evTotal" data-i18n="evTotal">총액 (원)</label>
+      <input id="evTotal" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 87,000" data-i18n-ph="evTotalPh" aria-describedby="evTotalErr">
+      <p class="err" id="evTotalErr" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="evCount" data-i18n="evCount">인원 (명)</label>
+      <input id="evCount" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 4" data-i18n-ph="evCountPh" aria-describedby="evCountErr">
+      <p class="err" id="evCountErr" role="alert"></p>
+    </div>
+    <div class="field">
+      <p class="label" id="unitLabel" data-i18n="evUnit">1인 금액 단위</p>
+      <div class="seg" role="group" aria-labelledby="unitLabel" id="unitSeg">
+        <button type="button" data-unit="1" aria-pressed="true" data-i18n="unit1">1원</button>
+        <button type="button" data-unit="10" aria-pressed="false" data-i18n="unit10">10원↑</button>
+        <button type="button" data-unit="100" aria-pressed="false" data-i18n="unit100">100원↑</button>
+        <button type="button" data-unit="1000" aria-pressed="false" data-i18n="unit1000">1,000원↑</button>
+      </div>
+      <p class="hint" data-i18n="evUnitHint">1원: 남는 몇 원은 앞사람부터 1원씩 더 · ↑: 올림, 남는 돈은 총무 몫</p>
+    </div>
+  </section>
+
+  <!-- ============ 기능 2: 여러 명이 나눠 낸 정산 ============ -->
+  <section class="panel card" id="panel-multi" role="tabpanel" aria-labelledby="tab-multi" hidden>
+    <h2 class="sub" data-i18n="muPeople">함께한 사람 (별명만)</h2>
+    <p class="hint" data-i18n="muPeopleHint">실명·계좌번호·전화번호는 적지 마세요. "민수", "A" 같은 별명이면 충분해요.</p>
+    <ol class="people" id="peopleList"></ol>
+    <p class="err" id="peopleErr" role="alert"></p>
+    <button type="button" class="mm-btn mm-btn--ghost add" id="addPerson" data-i18n="muAddPerson">+ 사람 추가</button>
+
+    <h2 class="sub" data-i18n="muPays">결제 건</h2>
+    <p class="hint" data-i18n="muPaysHint">술 안 마신 사람·중간에 빠진 사람은 그 건에서 체크만 빼면 돼요.</p>
+    <ol class="pays" id="payList"></ol>
+    <p class="err" id="payErr" role="alert"></p>
+    <button type="button" class="mm-btn mm-btn--ghost add" id="addPay" data-i18n="muAddPay">+ 결제 건 추가</button>
+  </section>
+
+  <!-- ============ 결과 ============ -->
+  <section class="result card" id="result" aria-labelledby="resTitle" aria-live="polite">
+    <h2 class="sr-only" id="resTitle" data-i18n="resTitle">정산 결과</h2>
+    <p class="res-empty" id="resEmpty" data-i18n="resEmpty">금액과 인원을 넣으면 바로 계산돼요.</p>
+    <div id="resBody" hidden>
+      <p class="res-k" id="resK"></p>
+      <p class="res-big" id="resBig"></p>
+      <p class="res-note" id="resNote"></p>
+      <ul class="transfers" id="transferList"></ul>
+      <ul class="balances" id="balanceList"></ul>
+      <div class="actions">
+        <button type="button" class="mm-btn" id="copyMsg" data-i18n="copyMsg">정산 문구 복사</button>
+        <button type="button" class="mm-btn mm-btn--ghost" id="copyLink" data-i18n="copyLink">링크 복사</button>
+      </div>
+    </div>
+    <p class="disclaimer" data-i18n="disclaimer">참고용 계산이며 실제 송금 전 금액을 확인하세요.</p>
+  </section>
+
+  <!-- 광고 1칸: 결과 아래. 광고 자리 번호가 발급되면 이 안에 ins 태그를 넣는다(그때까지 숨김). -->
+  <aside class="ad-slot" id="adSlot" aria-label="광고" hidden></aside>
+
+  <section class="related card" aria-labelledby="relTitle">
+    <h2 id="relTitle" data-i18n="relTitle">모임 돈 계산이 끝났다면</h2>
+    <a class="rel-link" href="https://monomint-lab.github.io/Monomint.Services/apps/gift-money/">
+      <b data-i18n="relGiftT">경조사비·명절 용돈 가이드</b>
+      <span data-i18n="relGiftD">축의금·조의금·세뱃돈, 얼마가 적당한지 30초 확인</span>
+    </a>
+  </section>
+
+  <footer class="mm-foot">
+    <p class="mm-foot-line" data-i18n-html="footLine"><b>MonoMint</b> by Carpe.diem — 서버 없음 · 입력값 수집 없음</p>
+    <p class="mm-foot-note" data-i18n="footNote">입력한 이름·금액은 이 브라우저 안에서만 계산되고, 공유 링크의 # 뒤에만 담깁니다.</p>
+    <p class="mm-foot-links">
+      <a href="guide.html" data-i18n="navGuide">가이드</a>
+      <span aria-hidden="true">·</span>
+      <a href="../privacy.html" data-i18n="footPrivacy">개인정보처리방침</a>
+      <span aria-hidden="true">·</span>
+      <a href="../terms.html" data-i18n="footTerms">이용약관</a>
+      <span aria-hidden="true">·</span>
+      <a href="../" data-i18n="footLeak">고정비 누수 진단기</a>
+    </p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="calc.js?v=1.0.0"></script>
+<script src="i18n.js?v=1.0.0"></script>
+<script src="app.js?v=1.0.0"></script>
+</body>
+</html>
