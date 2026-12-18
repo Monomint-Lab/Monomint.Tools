@@ -34,7 +34,7 @@ CSV 내보내기까지 나오는 무료 도구.
 | `privacy.html` · `terms.html` | 개인정보처리방침 · 이용약관 (AdSense 심사용) |
 | `tools/qa.py` | Playwright 검증 (로컬/라이브, 퀵 진단 포함) |
 | `.github/workflows/ci.yml` | PR·`main` push마다 `python3 tools/qa.py` 자동 실행 (GitHub Actions) |
-| `split-bill/` | N빵 정산 계산기 v1.0.0 (아래 절) |
+| `split-bill/` | N빵 정산 계산기 v1.0.1 (아래 절) |
 | `sitemap.xml` · `robots.txt` | 검색엔진 |
 
 ## 검증
@@ -62,7 +62,7 @@ LeakFinder는 390·320·1280px에서 HTTP 200, 콘솔·페이지 에러 0, 가�
 - 요금 기본값은 2026년 12월 공시 기준. 가정값(재약정 −8,000원, 자동차보험 −10%, 실손 −15%)은 화면에 "가정"으로 표시.
 - 결제일 기본값은 예시이며 .ics 알림에 쓰인다.
 
-## N빵 정산 계산기 v1.0.0 (`split-bill/`)
+## N빵 정산 계산기 v1.0.1 (`split-bill/`)
 
 `https://monomint-lab.github.io/Monomint.Tools/split-bill/` · 영문명 Split the Bill · 2026-12-16 추가(번호 1216-8)
 

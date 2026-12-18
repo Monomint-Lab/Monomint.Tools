@@ -37,7 +37,7 @@ PAGES = (
     {"path": "terms.html", "label": "/terms.html", "pill": VERSION},
 )
 # N빵 정산 계산기 (split-bill/) — 별도 앱이라 pill 버전이 따로 간다
-SPLIT_VERSION = "v1.0.0"
+SPLIT_VERSION = "v1.0.1"
 SPLIT_PAGES = (
     {"path": "split-bill/", "label": "/split-bill/", "pill": SPLIT_VERSION},
     {"path": "split-bill/guide.html", "label": "/split-bill/guide.html", "pill": SPLIT_VERSION},
