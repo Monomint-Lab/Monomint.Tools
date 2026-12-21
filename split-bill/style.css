@@ -203,6 +203,10 @@ input[aria-invalid=true] { border-color: var(--mm-coral); }
   .actions { grid-template-columns: 1fr; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .toast { transition: none; }
+}
+
 /* ---------- guide ---------- */
 .doc h1 { margin: 0 0 10px; word-break: keep-all; }
 .doc h2 { margin: 30px 0 8px; font-size: 20px; font-weight: 800; color: var(--mm-ink); word-break: keep-all; }

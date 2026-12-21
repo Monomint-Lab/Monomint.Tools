@@ -9,27 +9,32 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MonoMint">
-<meta property="og:title" content="N빵 정산 계산기 가이드 · MonoMint">
+<meta property="og:title" content="N빵 정산 계산기 가이드 — 나머지·총무 차액·송금 목록 · MonoMint">
 <meta property="og:description" content="나머지 1원 규칙, 총무 차액, 송금 목록 만드는 법, 입력 범위와 개인정보.">
 <meta property="og:url" content="https://monomint-lab.github.io/Monomint.Tools/split-bill/guide.html">
 <meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="N빵 정산 계산기 가이드 · MonoMint">
+<meta name="twitter:description" content="나머지 1원 규칙, 총무 차액, 송금 목록 만드는 법, 입력 범위와 개인정보.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
 <title>N빵 정산 계산기 가이드 — 나머지·총무 차액·송금 목록 · MonoMint</title>
 <link rel="canonical" href="https://monomint-lab.github.io/Monomint.Tools/split-bill/guide.html">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "inLanguage": "ko",
   "mainEntity": [
-    { "@type": "Question", "name": "나누어떨어지지 않으면 남는 돈은 누가 내나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "1원 단위로 나누고 남는 몇 원은 앞사람부터 1원씩 더 냅니다. 10,000원을 3명이 나누면 3,334원·3,333원·3,333원이고 합은 정확히 10,000원입니다." } },
-    { "@type": "Question", "name": "100원 단위로 올리면 남는 돈은 어떻게 되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "모두 같은 금액을 내고, 올림으로 생긴 차액은 총무가 더 받습니다. 10,000원을 3명이 100원 단위로 나누면 1인 3,400원, 총무 차액은 200원입니다." } },
-    { "@type": "Question", "name": "여러 사람이 나눠 냈을 때 송금은 몇 번 하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "가장 많이 보내야 할 사람이 가장 많이 받아야 할 사람에게 먼저 보내는 방식으로 송금 목록을 만듭니다. 송금은 사람 수보다 많아야 1건 적습니다." } },
-    { "@type": "Question", "name": "입력한 이름과 금액은 어디에 저장되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "브라우저 안에서만 계산하고 서버에 저장하지 않습니다. 공유 링크는 주소의 # 뒤에만 담기며, 광고·통계 요청에는 실리지 않습니다." } },
+    { "@type": "Question", "name": "송금 앱으로 바로 보낼 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 송금·결제 연동은 하지 않습니다. 정산 문구를 복사해 단톡방에 붙이고, 각자 쓰는 앱으로 보내면 됩니다." } },
     { "@type": "Question", "name": "새로 고침하면 입력이 사라지나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "네. 어디에도 저장하지 않기 때문입니다. 다시 보려면 '링크 복사'로 만든 링크를 열면 같은 정산 결과가 나옵니다." } }
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 어디에도 저장하지 않기 때문입니다. 다시 보려면 \"링크 복사\"로 만든 링크를 열면 같은 정산 결과가 나옵니다." } },
+    { "@type": "Question", "name": "외화도 계산되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아직은 원(₩) 정수만 계산합니다. 영어 화면에서도 원으로 표시합니다." } },
+    { "@type": "Question", "name": "총무가 꼭 1번이어야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "간단 N빵에서는 1번이 총무입니다. 여러 명이 나눠 낸 경우에는 결제 건마다 낸 사람을 따로 고르면 됩니다." } },
+    { "@type": "Question", "name": "결과를 그대로 믿어도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "참고용 계산이며 실제 송금 전 금액을 확인하세요." } }
   ]
 }
 </script>

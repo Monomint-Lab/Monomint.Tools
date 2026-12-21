@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LeakFinder by MonoMint — app.js (v2.1.0)   [2.1.0: 30초 퀵 진단 + 정밀 아코디언]
+   LeakFinder by MonoMint — app.js (v2.2.0)   [v2.1.0: 30초 퀵 진단 + 정밀 아코디언]
    Everything runs in this browser: no server, no account, no request carries
    what you typed. Item rows are drawn from the table below so that a person
    can add their own subscription, and every figure on the report is computed
@@ -477,7 +477,8 @@
     var tw = $('#twitterShareBtn');
     if (tw) {
       tw.setAttribute('href', 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(
-        '내 고정비 누수 진단: 월 ' + num(t.save) + '원 새는 중 · 1년 ' + num(t.save * 12) + '원'));
+        '내 고정비 누수 진단: 월 ' + num(t.save) + '원 새는 중 · 1년 ' + num(t.save * 12) + '원') +
+        '&url=' + encodeURIComponent(shareUrl()));
     }
     var fb = $('#facebookShareBtn');
     if (fb) {
@@ -497,7 +498,7 @@
       if (!row) { return; }
       $('.bar-now', row).style.width = (c.now / max * 100) + '%';
       $('.bar-save', row).style.width = (c.save / max * 100) + '%';
-      $('.bar-val', row).innerHTML = c.save > 0 ? num(c.save) + '<i>원</i>' : '<i style="color:#6f7a77">0원</i>';
+      $('.bar-val', row).innerHTML = c.save > 0 ? num(c.save) + '<i>원</i>' : '<i style="color:#7f8a87">0원</i>';
       row.setAttribute('aria-label', c.name + ' 고정비 ' + num(c.now) + '원 중 ' + num(c.save) + '원 절감 가능');
     });
   }
@@ -540,7 +541,7 @@
       grid += '<line x1="' + L + '" y1="' + yy + '" x2="' + (L + iw) + '" y2="' + yy +
         '" stroke="rgba(255,255,255,.07)" stroke-width="1"/>';
       grid += '<text x="' + (L - 5) + '" y="' + (parseFloat(yy) + 3).toFixed(1) +
-        '" fill="#6f7a77" font-size="8.5" text-anchor="end" font-family="ui-monospace,monospace">' +
+        '" fill="#7f8a87" font-size="8.5" text-anchor="end" font-family="ui-monospace,monospace">' +
         num(Math.round(maxV * y / 10000)) + '만</text>';
     });
     var xTicks = '';
@@ -1127,7 +1128,8 @@
     if (opts && opts.scroll) {
       var tabs = $('#tabs');
       var top = tabs.getBoundingClientRect().top + window.pageYOffset - 104;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      var smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
     }
     if (opts && opts.focus) { $('#tab-' + n).focus(); }
     track('tab_view', { app_id: 'leakfinder', tab: n });
@@ -1167,7 +1169,8 @@
       });
     }
     if (Array.isArray(data.c)) {
-      state.custom = data.c.slice(0, 30).map(function (c, i) { return makeCustom(c.n, c.k, c.a, c.d, c.o !== 0, c.x === 1, 'c-h' + i); });
+      state.custom = data.c.slice(0, 30).filter(function (c) { return c && typeof c === 'object'; })
+        .map(function (c, i) { return makeCustom(c.n, c.k, c.a, c.d, c.o !== 0, c.x === 1, 'c-h' + i); });
       hit = hit || state.custom.length > 0;
     }
     if (data.inc) { state.income = Math.max(0, parseInt(data.inc, 10) || 0); }
@@ -1176,12 +1179,19 @@
   }
 
   function makeCustom(name, cat, amount, day, on, cancelable, id) {
+    /* 공유 링크·저장값은 사람이 고칠 수 있으므로 숫자와 이름을 여기서 한 번 더 다듬는다 */
+    var amt = Number(amount);
+    if (!isFinite(amt) || amt < 0) { amt = 0; }
+    amt = clamp(Math.round(amt), 0, 2000000);
+    var d = parseInt(day, 10);
+    if (!isFinite(d) || d < 1 || d > 28) { d = 0; }
+    var nm = String(name == null ? '' : name).replace(/\s+/g, ' ').trim().slice(0, 24);
     return {
-      id: id, cat: CAT_NAMES[cat] ? cat : 'ott', name: String(name).slice(0, 24) || '내 항목',
-      note: '직접 추가한 항목', type: 'money', def: amount, min: 0, max: 2000000, step: 100,
-      unit: 0, on: !!on, val: amount, actOn: !!cancelable, custom: true,
+      id: id, cat: CAT_NAMES[cat] ? cat : 'ott', name: nm || '내 항목',
+      note: '직접 추가한 항목', type: 'money', def: amt, min: 0, max: 2000000, step: 100,
+      unit: 0, on: !!on, val: amt, actOn: !!cancelable, custom: true,
       act: cancelable ? { mode: 'cancel', label: '해지' } : null,
-      bill: !!(day >= 1 && day <= 28), day: day || 1,
+      bill: d >= 1 && d <= 28, day: d || 1,
       links: []
     };
   }
@@ -1482,7 +1492,7 @@
       x.fillText('−' + num(savingOf(it)) + '원', 1000, y);
       x.textAlign = 'left';
     });
-    x.fillStyle = '#5d6865';
+    x.fillStyle = '#7f8a87';
     x.font = '400 20px ' + KR;
     x.fillText('서버 없음 · 입력값은 기기에서만 계산 · 요금은 2026년 12월 기준', 80, 1290);
     x.font = '400 19px ' + MONO;
@@ -1536,16 +1546,30 @@
   /* ---------- custom items ---------- */
   function addCustom(e) {
     if (e) { e.preventDefault(); }
-    var name = ($('#customName').value || '').trim();
+    var name = ($('#customName').value || '').replace(/\s+/g, ' ').trim();
     var cat = $('#customCat').value;
-    var amount = parseInt(($('#customAmount').value || '').replace(/[^0-9]/g, ''), 10) || 0;
-    var day = parseInt(($('#customDay').value || '').replace(/[^0-9]/g, ''), 10) || 0;
+    var rawAmt = ($('#customAmount').value || '').trim();
+    var rawDay = ($('#customDay').value || '').trim();
+    var adig = rawAmt.replace(/[,\s₩원]/g, '');
+    var amount = 0;
+    var day = 0;
     var cancelable = $('#customCancelable').checked;
     var msg = $('#customMsg');
     if (!name) { msg.textContent = '이름을 넣어 주세요.'; $('#customName').focus(); return; }
+    if (/^-/.test(rawAmt)) { msg.textContent = '월 금액은 0원 이상으로 넣어 주세요.'; $('#customAmount').focus(); return; }
+    if (adig !== '') {
+      if (!/^\d+$/.test(adig)) { msg.textContent = '월 금액은 숫자만 넣어 주세요.'; $('#customAmount').focus(); return; }
+      amount = parseInt(adig, 10);
+    }
     if (amount <= 0) { msg.textContent = '월 금액을 1원 이상 넣어 주세요.'; $('#customAmount').focus(); return; }
+    if (amount > 2000000) { msg.textContent = '월 금액은 2,000,000원까지 넣을 수 있어요.'; $('#customAmount').focus(); return; }
+    var ddig = rawDay.replace(/[\s일]/g, '');
+    if (ddig !== '') {
+      if (/^-/.test(ddig)) { msg.textContent = '결제일은 1~28 사이 숫자로 넣어 주세요.'; $('#customDay').focus(); return; }
+      if (!/^\d+$/.test(ddig)) { msg.textContent = '결제일은 1~28 사이 숫자로 넣어 주세요.'; $('#customDay').focus(); return; }
+      day = clamp(parseInt(ddig, 10), 1, 28);
+    }
     if (state.custom.length >= 30) { msg.textContent = '직접 추가는 30개까지 가능합니다.'; return; }
-    if (day > 28) { day = 28; }
     var id = 'c' + Date.now();
     state.custom.push(makeCustom(name, cat, amount, day, true, cancelable, id));
     renderItems();
@@ -1627,10 +1651,11 @@
 
     root.addEventListener('blur', function (e) {
       var el = e.target;
-      if (el.getAttribute && el.getAttribute('data-role') === 'num') {
+      var role = el.getAttribute && el.getAttribute('data-role');
+      if (role === 'num' || role === 'day') {
         var row = el.closest('.item');
         var it = row && byId(row.getAttribute('data-id'));
-        if (it) { el.value = fmtInput(it.val); }
+        if (it) { el.value = role === 'num' ? fmtInput(it.val) : String(it.day); }
       }
     }, true);
 
@@ -1767,7 +1792,10 @@
     /* checklist — kept apart from the amounts so a reset does not clear it */
     var checks = $$('.check-list input');
     var checkState = {};
-    try { checkState = JSON.parse(localStorage.getItem(STORE_CHK) || '{}') || {}; } catch (e) { checkState = {}; }
+    try {
+      checkState = JSON.parse(localStorage.getItem(STORE_CHK) || '{}');
+      if (!checkState || typeof checkState !== 'object' || Array.isArray(checkState)) { checkState = {}; }
+    } catch (e) { checkState = {}; }
     checks.forEach(function (c, i) {
       if (checkState[i]) { c.checked = true; }
       c.addEventListener('change', function () {
@@ -1826,12 +1854,16 @@
   /* ---------- boot ---------- */
   function boot() {
     buildItems();
-    try { wizardDone = JSON.parse(localStorage.getItem(STORE_WIZ) || '{}') || {}; } catch (e) { wizardDone = {}; }
+    try {
+      wizardDone = JSON.parse(localStorage.getItem(STORE_WIZ) || '{}');
+      if (!wizardDone || typeof wizardDone !== 'object' || Array.isArray(wizardDone)) { wizardDone = {}; }
+    } catch (e) { wizardDone = {}; }
     try {
       var sq = JSON.parse(localStorage.getItem(STORE_Q) || 'null');
       if (sq && typeof sq === 'object') {
         QUICK_KEYS.forEach(function (k) {
-          quick[k] = typeof sq[k] === 'number' ? sq[k] : null;
+          var v = sq[k];
+          quick[k] = (typeof v === 'number' && Math.floor(v) === v && v >= 0 && v < QV[k].length) ? v : null;
         });
       }
     } catch (e) { /* 깨진 저장값은 무시 */ }
@@ -1863,7 +1895,7 @@
     switchTab(1, { scroll: false });
 
     if (fromHash) { toast('공유받은 조건으로 계산했어요.'); }
-    track('app_start', { app_id: 'leakfinder', v: '2.1.0', from: fromHash ? 'share' : 'direct' });
+    track('app_start', { app_id: 'leakfinder', v: '2.2.0', from: fromHash ? 'share' : 'direct' });
   }
 
   if (document.readyState === 'loading') {
