@@ -10,6 +10,7 @@ Needs only Python 3 and Playwright (sync API, Chromium); no other package.
 """
 
 import argparse
+import base64
 import functools
 import json
 import os
@@ -364,6 +365,16 @@ def run(live=False):
                 if pill != VERSION:
                     fail("%dpx version pill" % w, str(pill))
 
+                # prefers-reduced-motion: transition durations collapse to 0
+                if w == 390:
+                    page.emulate_media(reduced_motion="reduce")
+                    tr = page.evaluate("() => Math.max.apply(null, getComputedStyle(document.querySelector('.qbtn')).transitionDuration.split(',').map(x => parseFloat(x) || 0))")
+                    if tr and tr > 0:
+                        fail("390px reduced motion", ".qbtn transition %.2fs under reduce" % tr)
+                    else:
+                        ok("390px reduced motion", "transition off")
+                    page.emulate_media(reduced_motion="no-preference")
+
                 detail["states"]["%d" % w] = st
                 ctx.close()
             browser.close()
@@ -388,6 +399,11 @@ def run(live=False):
                 page.wait_for_timeout(350)
                 s = page.evaluate(JS_STATE)
                 preset_states[key] = s
+                psw, piw = page.evaluate(JS_SCROLL)
+                if psw > piw + 1:
+                    fail("preset %s horizontal scroll" % key, "%d > %d" % (psw, piw))
+                else:
+                    ok("preset %s horizontal scroll" % key, "%d/%d" % (psw, piw))
                 if not s["tab2"]:
                     fail("preset %s" % key, "report tab not shown")
                 if not s["leak"] or s["leak"] in ("0", "–"):
@@ -564,6 +580,40 @@ def run(live=False):
                 fail("reset", "hash not cleared")
             else:
                 ok("reset", "rows %s, hash cleared" % s["rows"])
+
+            # 직접 추가: 2,000,000원을 넘는 금액은 계산하지 않고 안내 1문장
+            page.click("#tab-1")
+            page.wait_for_timeout(200)
+            if not page.evaluate("() => document.getElementById('customAdd').open"):
+                page.click("#customAdd summary")
+            page.fill("#customName", "한도초과")
+            page.fill("#customAmount", "99999999999999")
+            page.click("#customForm button[type=submit]")
+            page.wait_for_timeout(250)
+            if page.evaluate("() => document.querySelectorAll('#itemsRoot .item').length") != 20:
+                fail("custom max amount", "oversized custom item was added")
+            elif not page.inner_text("#customMsg").strip():
+                fail("custom max amount", "no message shown")
+            else:
+                ok("custom max amount", page.inner_text("#customMsg"))
+
+            # 깨진 공유 링크(직접 추가 금액이 숫자가 아님)가 NaN·오류를 만들지 않는다
+            bad_state = base64.urlsafe_b64encode(json.dumps(
+                {"v": 2, "c": [{"n": "x", "k": "ott", "a": "abc", "d": 5, "o": 1, "x": 1}]}
+            ).encode("utf-8")).decode("ascii").rstrip("=")
+            pbad = ctx.new_page()
+            bad_errs = []
+            pbad.on("pageerror", lambda e: bad_errs.append(str(e)))
+            pbad.goto(base + "#s=" + bad_state, wait_until="load")
+            pbad.wait_for_timeout(400)
+            bad_body = pbad.inner_text("body")
+            if "NaN" in bad_body or not pbad.inner_text("#monthLeak").strip():
+                fail("share bad state", "NaN or empty leak")
+            elif bad_errs:
+                fail("share bad state", bad_errs[0])
+            else:
+                ok("share bad state", "non-numeric custom amount ignored safely")
+            pbad.close()
 
             # sticky summary on scroll
             page.evaluate("() => window.scrollTo(0, 2200)")
